@@ -4,13 +4,13 @@ This round follows the user's request to clean the project and improve performan
 
 ## Cleanup
 
-- Removed21 obsolete generated Windows test builds from `.codex/opening-optimization-20261012/standalone-vNNN`, releasing37,986,717,549 bytes (37.99GB decimal). Each directory was resolved and checked to remain inside that exact generated root, matched to a successful build report and executable, checked for links and unexpected source/evidence files, and inventoried before removal. Latest historical `standalone-v165`, all reports, videos, raw capture frames, source files, saves and compiler caches remain intact. Downloads is outside the cleanup scope. These removed compiled outputs can be recreated from source; they are not archived binary copies.
+- Removed21 obsolete generated Windows test builds from `LOCAL_OUTPUT/opening-optimization-20261012/standalone-vNNN`, releasing37,986,717,549 bytes (37.99GB decimal). Each directory was resolved and checked to remain inside that exact generated root, matched to a successful build report and executable, checked for links and unexpected source/evidence files, and inventoried before removal. Latest historical `standalone-v165`, all reports, videos, raw capture frames, source files, saves and compiler caches remain intact. Downloads is outside the cleanup scope. These removed compiled outputs can be recreated from source; they are not archived binary copies.
 - Archived13 unreferenced recovery scenes and their metadata outside the project at `ProjectCleanupArchive/Dark-Brine-Rot-20261018/Assets/_Recovery/`. The existing cleanup tool hash-verifies backups before calling AssetDatabase.DeleteAsset. They remain recoverable. Do not restore recovery scenes wholesale over the current authored scenes.
 - Moved the remaining root-level `Story1Eyelids.cs` into `Assets/Scripts/Story/Chapter1/` using AssetDatabase.MoveAsset, retaining its GUID and content.
 - Moved three superseded native v214 pose folders (GetUp, ProneDodge, Overhead) from `Assets/Resources/Encounter/v214/` to `Assets/ArtArchive/Encounter/v214/`. Runtime source and serialized dependencies were checked before moving; current v215 replacements remain at their original paths. All six recognized files and GUIDs are preserved. The FBX sources and ownership markers remain available for editing/history. These unused models are no longer implicitly included through Resources; no new Player package size was measured this round.
 - Removed an unused `finalSplash` field/assignment that caused a compiler warning. No behavior depended on it.
 
-Plans, executable hashes and completed removals are recorded in `.codex/project-cleanup-20261018/generated-build-cleanup-*.json`. Resource moves are recorded in `archived-resources.json`. External recovery archive contains its own `asset-cleanup-plan.json` and original file hashes.
+Plans, executable hashes and completed removals are recorded in `LOCAL_OUTPUT/project-cleanup-20261018/generated-build-cleanup-*.json`. Resource moves are recorded in `archived-resources.json`. External recovery archive contains its own `asset-cleanup-plan.json` and original file hashes.
 
 ## Runtime work
 
@@ -52,6 +52,6 @@ Final take `cleanup-v223-final-30`:1,573 actual-camera frames through Pursuit, r
 - Existing Editor returns to stopped Story1. No scene files or build-scene configuration were changed.
 - This task updates the Unity project and does not rebuild or replace anything in Downloads. The previously used executable path was absent at the final check; this cleanup performs no file operations in Downloads and does not restore potentially intentional external changes.
 
-Final artifacts: `.codex/project-cleanup-20261018/` (inventory, cleanup manifests, dependency audit, geometry test, comparison and final source snapshot). Final movie: `.codex/encounter-redesign-20261017/cleanup-v223-final-30/tutorial-review.mp4`. All before/intermediate/final takes are retained.
+Final artifacts: `LOCAL_OUTPUT/project-cleanup-20261018/` (inventory, cleanup manifests, dependency audit, geometry test, comparison and final source snapshot). Final movie: `LOCAL_OUTPUT/encounter-redesign-20261017/cleanup-v223-final-30/tutorial-review.mp4`. All before/intermediate/final takes are retained.
 
 Full hull-fragmentation physics spikes and island CPU/GPU frame-time acceptance remain outside this focused optimization's verified results. No project-wide performance approval is claimed.

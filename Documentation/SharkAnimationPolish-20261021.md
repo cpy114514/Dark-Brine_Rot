@@ -4,7 +4,7 @@ The user requested the same record/review/polish process used for the twin blade
 
 ## Recorded findings and revision
 
-The baseline is a complete native-camera recording, `baseline-30`, under `.codex/shark-animation-polish-20261021/`. It contains2534 observed frames/2533 camera frames through Finished,70HP, two real tutorial hits, three cinematic contacts and9 native plank fractures. Subsequent records and comparisons remain beside it. These are deterministic simulation recordings, not hardware FPS measurements.
+The baseline is a complete native-camera recording, `baseline-30`, under `LOCAL_OUTPUT/shark-animation-polish-20261021/`. It contains2534 observed frames/2533 camera frames through Finished,70HP, two real tutorial hits, three cinematic contacts and9 native plank fractures. Subsequent records and comparisons remain beside it. These are deterministic simulation recordings, not hardware FPS measurements.
 
 Observed major defects in consecutive final-camera frames:
 
@@ -49,7 +49,7 @@ Compared at aligned simulation windows: pursuit entry shark step39.70→3.12m; s
 
 Consecutive final-camera sheets reviewed at swimming/side bite, climb, overhead, prone/get-up, throw/catch, feint/tail and flight. The prone actor is clearer near the end of shot34. **Remaining presentation defect:** around Duel10.35–10.6s a high crest washes over the actual support and obscures much of the actor; raising the lens does not fix immersion at the subject. Some foreground wreckage also remains prominent. Do not label this fully clear, clipping-free, AAA quality or human FINAL approval. This checkpoint accepts targeted movement continuity and contact preservation only; a further support/crest pass is required for complete prone-shot readability.
 
-Movies: `.codex/shark-animation-polish-20261021/accepted-30/SahurShark-accepted-30.mp4` (full route, silent) and `.codex/shark-animation-polish-20261021/SahurShark-BeforeAfter-v237.mp4` (aligned comparison). Frozen source hashes are in `frozen-source-sha256.json`; final verification includes the independent low-step replay. Original-size/native fracture/contact requirements are mandatory; artistic approval remains with the user.
+Movies: `LOCAL_OUTPUT/shark-animation-polish-20261021/accepted-30/SahurShark-accepted-30.mp4` (full route, silent) and `LOCAL_OUTPUT/shark-animation-polish-20261021/SahurShark-BeforeAfter-v237.mp4` (aligned comparison). Frozen source hashes are in `frozen-source-sha256.json`; final verification includes the independent low-step replay. Original-size/native fracture/contact requirements are mandatory; artistic approval remains with the user.
 
 ## Preservation
 

@@ -43,7 +43,7 @@ Crash!!!
 
 ## 证据与工具
 
-本地证据目录：`.codex/editor-stability-20261102/`。
+本地证据目录：`LOCAL_OUTPUT/editor-stability-20261102/`。
 
 - `normal-launch-arguments.json`、`normal-start.json`、`final-edit-mode.json`：无强制参数启动、实际 API 与最终场景状态。
 - `play-*-smoke.json`、`play-*-settled.json`：三轮 Play 检查与原生运行状态。

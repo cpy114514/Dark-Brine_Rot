@@ -5,6 +5,6 @@
 - HUD bars resize a simple rectangle instead of cropping sprite UVs. Positive amounts retain a visible pixel cell; zero disables the fill and leaves the track.
 - No stamina costs, regeneration, or combat behavior changed.
 
-Verification: compilation passed. `Tools/VerifyStaminaPixel.cs` builds the actual HUD in an isolated overlay during Play, captures normal and pixel modes at 100%, 50%, 1%, and 0%, and checks layout, native text, and restored pixel preference. `.codex/stamina-pixel/native.json` contains 28 passing checks. Image analysis in `image-checks.json` confirms decreasing visible fill and no fill at zero in both modes. Current Play session remains running at time scale 0, Pixel Style enabled.
+Verification: compilation passed. `Tools/VerifyStaminaPixel.cs` builds the actual HUD in an isolated overlay during Play, captures normal and pixel modes at 100%, 50%, 1%, and 0%, and checks layout, native text, and restored pixel preference. `LOCAL_OUTPUT/stamina-pixel/native.json` contains 28 passing checks. Image analysis in `image-checks.json` confirms decreasing visible fill and no fill at zero in both modes. Current Play session remains running at time scale 0, Pixel Style enabled.
 
 During the existing Play session, script recompilation also exposed null references in CombatImpactVisuals and NailongHealthBar. Full scene validation requires restarting Play; the isolated HUD captures were validated independently.

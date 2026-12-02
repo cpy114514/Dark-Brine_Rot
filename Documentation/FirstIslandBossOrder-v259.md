@@ -65,9 +65,9 @@ objective text fitting its card, and Nailong's world label returning to HP.
 
 Evidence and replay helper:
 
-- `.codex/boss-order-v259/result.json`
-- `.codex/boss-order-v259/fresh-session-reload.json`
-- `.codex/boss-order-v259/checkpoint-roundtrip.json`
+- `LOCAL_OUTPUT/boss-order-v259/result.json`
+- `LOCAL_OUTPUT/boss-order-v259/fresh-session-reload.json`
+- `LOCAL_OUTPUT/boss-order-v259/checkpoint-roundtrip.json`
 - `Tools/VerifyBossOrderV259.cs`
 
 The first fixture run lacked the player health normally installed by the gameplay

@@ -8,11 +8,11 @@ The v022 forward/reverse paddle Actions are active, replacing the rejected v021 
 
 Native propulsion requires the right sole to be outside the real board footprint, submerged in the sampled ocean, and the left sole to remain within 3 cm of actual support. Stroke phase is shared by the clip and rigidbody force. Recovery coasts. Longitudinal drag is reduced only for eligible narrow surfboards; lateral resistance, gravity, vertical buoyancy and ocean waves are retained.
 
-Evidence: `.codex/encounter-v022/native-paddle-contact-verification.json`. All 86 observed paddling samples had valid left support, maximum error 1.392 mm. The 26 water-engaged samples had left error at most 1.093 mm, the right sole at least 14.967 cm outside the board, and at least 1.445 cm below the actual water surface. There was no unsupported or over-deck propulsion in this take.
+Evidence: `LOCAL_OUTPUT/encounter-v022/native-paddle-contact-verification.json`. All 86 observed paddling samples had valid left support, maximum error 1.392 mm. The 26 water-engaged samples had left error at most 1.093 mm, the right sole at least 14.967 cm outside the board, and at least 1.445 cm below the actual water surface. There was no unsupported or over-deck propulsion in this take.
 
-Native traversal passed: actual forward/reverse acceleration, steering during a right-hand light attack, physical braking, jumping with inherited board velocity, fast continuous swimming, automatic climbing of a moving board edge, and broken-support release. Evidence: `.codex/encounter-v022/traversal-supported-verification.json`; continuous native movie: `.codex/encounter-v011-controls/v022-real-supported-paddle/native-controls-review.mp4`.
+Native traversal passed: actual forward/reverse acceleration, steering during a right-hand light attack, physical braking, jumping with inherited board velocity, fast continuous swimming, automatic climbing of a moving board edge, and broken-support release. Evidence: `LOCAL_OUTPUT/encounter-v022/traversal-supported-verification.json`; continuous native movie: `LOCAL_OUTPUT/encounter-v011-controls/v022-real-supported-paddle/native-controls-review.mp4`.
 
-An actual 10.24 × 2.91 × 17.04 m hull section rejected throttle, steering and rider ownership while remaining an ordinary movement/combat platform. Evidence: `.codex/encounter-v020/large-platform-verification.json`. The large-platform and traversal fixtures isolate genuine released hull meshes only during tests; production choreography does not stage debris.
+An actual 10.24 × 2.91 × 17.04 m hull section rejected throttle, steering and rider ownership while remaining an ordinary movement/combat platform. Evidence: `LOCAL_OUTPUT/encounter-v020/large-platform-verification.json`. The large-platform and traversal fixtures isolate genuine released hull meshes only during tests; production choreography does not stage debris.
 
 ## Safe cinematic ownership
 
@@ -20,9 +20,9 @@ A native airborne test exposed stale/proximity-based grounding at handoff. Cinem
 
 Current native evidence:
 
-- `.codex/encounter-v024/airborne-handoff.json`: jump motion continued after low-health request; takeover waited for water entry and captured Swimming with the actual downward velocity.
-- `.codex/encounter-v024/charged-handoff.json`: a genuinely held right-hand charge remained active until the bounded safe handoff, claimed after 1.0181 seconds, with BoardRiding context.
-- `.codex/encounter-v024/unconfirmed-tail.json`: withholding the final contact window returned movement and attacks to the playable fight, retained positive health, and produced no invented defeat or unconscious state.
+- `LOCAL_OUTPUT/encounter-v024/airborne-handoff.json`: jump motion continued after low-health request; takeover waited for water entry and captured Swimming with the actual downward velocity.
+- `LOCAL_OUTPUT/encounter-v024/charged-handoff.json`: a genuinely held right-hand charge remained active until the bounded safe handoff, claimed after 1.0181 seconds, with BoardRiding context.
+- `LOCAL_OUTPUT/encounter-v024/unconfirmed-tail.json`: withholding the final contact window returned movement and attacks to the playable fight, retained positive health, and produced no invented defeat or unconscious state.
 
 ## Encounter action revisions still under review
 
@@ -35,13 +35,13 @@ Outstanding: current normal, water/low-health and low-frame-rate full encounter 
 
 ## Native planning and caudal contact, 2026-10-09
 
-v025 separates hypothetical anatomical route checks from the four live solid shark capsules. Four fixed enabled trigger planning proxies remain far below the world; native ComputePenetration still uses the real anatomy dimensions and original mesh shapes. An exact capsule AABB broad phase rejects only nonoverlapping bounds. Native 90-pose comparison across three original shark Actions matched all 71 blocked and 19 clear classifications; maximum equivalent aggregate depth difference was 0.078 mm. Microbenchmark 47.51 to 31.38 ms is evidence for this check only, not a whole-game FPS claim. Disabled planning capsules were rejected because Unity returned incorrect zero overlaps; the enabled implementation is active. See `.codex/encounter-v025/planning-geometry-verification.json`.
+v025 separates hypothetical anatomical route checks from the four live solid shark capsules. Four fixed enabled trigger planning proxies remain far below the world; native ComputePenetration still uses the real anatomy dimensions and original mesh shapes. An exact capsule AABB broad phase rejects only nonoverlapping bounds. Native 90-pose comparison across three original shark Actions matched all 71 blocked and 19 clear classifications; maximum equivalent aggregate depth difference was 0.078 mm. Microbenchmark 47.51 to 31.38 ms is evidence for this check only, not a whole-game FPS claim. Disabled planning capsules were rejected because Unity returned incorrect zero overlaps; the enabled implementation is active. See `LOCAL_OUTPUT/encounter-v025/planning-geometry-verification.json`.
 
-v026 permits the real Tail_Tip bone and its fully weighted visible fin vertex to comply within an existing near contact. It rotates at most 5 degrees, moves the vertex at most 15 cm, and rejects wood penetration. Distant misses remain misses, actual contact tolerance remains 5 cm, and the shark root/body is unchanged. An isolated native test closed an actual 7.5 cm vertex gap and preserved an 80 cm miss. This is a geometry proof, not full encounter acceptance: `.codex/encounter-v026/tail-compliance-verification.json`.
+v026 permits the real Tail_Tip bone and its fully weighted visible fin vertex to comply within an existing near contact. It rotates at most 5 degrees, moves the vertex at most 15 cm, and rejects wood penetration. Distant misses remain misses, actual contact tolerance remains 5 cm, and the shark root/body is unchanged. An isolated native test closed an actual 7.5 cm vertex gap and preserved an 80 cm miss. This is a geometry proof, not full encounter acceptance: `LOCAL_OUTPUT/encounter-v026/tail-compliance-verification.json`.
 
-Current v026 full water take failed early/reversal contacts and exposed a capsized broad support: torso reached 2.408 m below the water at 5.63 s, support tilt 167.5 degrees. The final tail did genuinely contact and the horizontal unconscious body remained held with wave motion, but this does not accept the preceding film. Game and side sheets were reviewed; all five continuous movies are encoded under `.codex/encounter-v026-tail-fin-water`.
+Current v026 full water take failed early/reversal contacts and exposed a capsized broad support: torso reached 2.408 m below the water at 5.63 s, support tilt 167.5 degrees. The final tail did genuinely contact and the horizontal unconscious body remained held with wave motion, but this does not accept the preceding film. Game and side sheets were reviewed; all five continuous movies are encoded under `LOCAL_OUTPUT/encounter-v026-tail-fin-water`.
 
-Current v026 low-frame-rate take also failed contacts. Native 518 frames averaged 102.87 ms (9.72 FPS); foot error 2.35 mm, sliding 2.71 mm, and actual timber collision held, but three contact cues missed. No lethal hit was invented. All five movies are encoded under `.codex/encounter-v026-current-lowfps`; game and side sheets show the missed counter/finish and repeated late frames after the film returns control, not a defeat.
+Current v026 low-frame-rate take also failed contacts. Native 518 frames averaged 102.87 ms (9.72 FPS); foot error 2.35 mm, sliding 2.71 mm, and actual timber collision held, but three contact cues missed. No lethal hit was invented. All five movies are encoded under `LOCAL_OUTPUT/encounter-v026-current-lowfps`; game and side sheets show the missed counter/finish and repeated late frames after the film returns control, not a defeat.
 
 ## v027 supported combat blocking
 

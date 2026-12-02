@@ -12,7 +12,7 @@ The existing complete arm/body animation still runs; there is no replacement mad
 
 ## Review evidence
 
-Evidence is retained in `.codex/draw-retrieve-v254/`. `ReviewRetrieveV254.cs` samples the original Humanoid action at 60 Hz on a temporary prefab instance inside the existing Editor. It uses the fitted weapon capsule against the actual posed skin triangles assigned primarily to torso/head/upper legs; normal grasping-arm contact is excluded. Native mesh baking compensates renderer scale before applying its world matrix. Earlier diagnostic takes which applied that scale twice, or hid the weapon renderer, are rejected and do not establish acceptance.
+Evidence is retained in `LOCAL_OUTPUT/draw-retrieve-v254/`. `ReviewRetrieveV254.cs` samples the original Humanoid action at 60 Hz on a temporary prefab instance inside the existing Editor. It uses the fitted weapon capsule against the actual posed skin triangles assigned primarily to torso/head/upper legs; normal grasping-arm contact is excluded. Native mesh baking compensates renderer scale before applying its world matrix. Earlier diagnostic takes which applied that scale twice, or hid the weapon renderer, are rejected and do not establish acceptance.
 
 - `baseline-correct-scale`: 23 of 73 samples intersect, deepest surface gap approximately −0.135 m.
 - `grip-pivot-correct-scale`: pivot correction alone still intersects in 20 samples.

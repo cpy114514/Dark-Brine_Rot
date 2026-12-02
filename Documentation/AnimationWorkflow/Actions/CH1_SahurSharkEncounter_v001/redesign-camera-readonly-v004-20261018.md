@@ -4,7 +4,7 @@
 
 ## Enabled query correction: confirmed
 
-The earlier lens sphere had `enabled=false` during `Physics.ComputePenetration`. The integration owner ran `Tools/AuditCameraLensV217.cs` in the original Unity6000.3.23f1 Editor, port7800. Retained `.codex/encounter-redesign-20261017/camera-lens-v217.json` records disabled query **false, penetration0**; enabled query **true, penetration.549999952m**. The disabled sphere could therefore silently fail to repel the camera in this actual installed version. Unity's current6000.3 example explicitly requires both colliders enabled: [official ComputePenetration reference](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/computepenetration).
+The earlier lens sphere had `enabled=false` during `Physics.ComputePenetration`. The integration owner ran `Tools/AuditCameraLensV217.cs` in the original Unity6000.3.23f1 Editor, port7800. Retained `LOCAL_OUTPUT/encounter-redesign-20261017/camera-lens-v217.json` records disabled query **false, penetration0**; enabled query **true, penetration.549999952m**. The disabled sphere could therefore silently fail to repel the camera in this actual installed version. Unity's current6000.3 example explicitly requires both colliders enabled: [official ComputePenetration reference](https://docs.unity.com/en-us/engine/6000.3/script-reference/unityengine/physics/computepenetration).
 
 Current source enables the hidden sphere during the query and disables it in `finally`; its physical object remains far below the scene. This addresses the measured API precondition and preserves cleanup. The method accepts explicit poses without physically moving the referenced scene colliders, as documented in the same official reference.
 
@@ -41,4 +41,4 @@ Subsequent integration-owner update: the water query has now received the enable
 - Shot34 f1039–1055 shows no recurrence of the previous huge timber panel over the lens, but the large animal still occludes prone/back spacing. A subsequently authored earlier outboard bank and delayed yaw are pending their next recording and cannot be judged from these old path frames.
 - Shot2/3 are absent after rigging exceptions. The failed take cannot certify ship/leap contact, even though later stages completed.
 
-Evidence: `.codex/encounter-redesign-20261017/sixteenth-rigging-15/shot-0.jpg`, `shot-25.jpg`, `shot-34.jpg`, `frames.json`, and separately parsed `clearance.json` (1335 rows, zero true lens-inside flags). Scope is these inspected views and metrics; it does not establish whole-body or weapon penetration freedom.
+Evidence: `LOCAL_OUTPUT/encounter-redesign-20261017/sixteenth-rigging-15/shot-0.jpg`, `shot-25.jpg`, `shot-34.jpg`, `frames.json`, and separately parsed `clearance.json` (1335 rows, zero true lens-inside flags). Scope is these inspected views and metrics; it does not establish whole-body or weapon penetration freedom.

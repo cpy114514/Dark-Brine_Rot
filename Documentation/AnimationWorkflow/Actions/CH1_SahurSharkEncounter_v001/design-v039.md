@@ -42,7 +42,7 @@ water/air/climb/dense wreck/no neighbours/broken support and held floating defea
 
 ## Evidence and protection
 
-Current save and source backups: `.codex/opening-optimization-20261012/backups/`.
+Current save and source backups: `LOCAL_OUTPUT/opening-optimization-20261012/backups/`.
 Restore this current save after stopping each verification, never an older save.
 Baseline editor (1440p): `profile-before.json` in the same directory. Film mean
 30.56ms, p99 324.37ms, maximum 2495.99ms. These are not standalone 1080p results.

@@ -31,4 +31,4 @@ The map's average frame cost fell by 73%. Counted rendering triangles, including
 - `VerifyStory1WreckFinale.Verify(true, false, true, false)`: 202 ship fragments, water combat, timed finale, four Sahur counters and three shark counters, lost stick, lethal finish without respawn, and unconscious/unarmed island handoff. Audio remains muted after the scene change.
 - Inspected the forest and map images. Test runs restore the user's save; the Editor is left stopped on MainMenu.
 
-Raw comparisons: `.codex/performance/whole-game-before.json` and `whole-game-after-ao.json`. Visual checks: `.codex/performance/visuals/`. `ProfileWholeGame.Run` is the repeatable Editor benchmark. `BuildBalancedFoliage.Run` rebuilds missing middle-distance assets while Play Mode is stopped.
+Raw comparisons: `LOCAL_OUTPUT/performance/whole-game-before.json` and `whole-game-after-ao.json`. Visual checks: `LOCAL_OUTPUT/performance/visuals/`. `ProfileWholeGame.Run` is the repeatable Editor benchmark. `BuildBalancedFoliage.Run` rebuilds missing middle-distance assets while Play Mode is stopped.

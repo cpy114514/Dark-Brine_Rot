@@ -2,7 +2,7 @@
 
 2026-10-18, America/Vancouver. Stage reviewed: BLOCKING, v214 runtime in retained take `eleventh-full-30`. This does not review the pending v215 integration or certify final visual quality.
 
-Design reference: `redesign-20261017.md`. Evidence: `.codex/encounter-redesign-20261017/eleventh-full-30/frames.json`, `result.json`, `deck-gaps.json`, actual game-camera PNGs and generated shot sheets. The recording has 2661 frames at capture rate 30; its `clock` is the cumulative encounter simulation clock, not video playback time or local phase time. Slow motion and tutorial pauses account for those differences. I inspected shot sheets 4, 5, 20–25, 30–43 and full-size PNGs listed below. I did not run Unity/Blender, watch the MP4 at normal speed, or reconstruct hidden three-dimensional clearances. No runtime files were changed by this review.
+Design reference: `redesign-20261017.md`. Evidence: `LOCAL_OUTPUT/encounter-redesign-20261017/eleventh-full-30/frames.json`, `result.json`, `deck-gaps.json`, actual game-camera PNGs and generated shot sheets. The recording has 2661 frames at capture rate 30; its `clock` is the cumulative encounter simulation clock, not video playback time or local phase time. Slow motion and tutorial pauses account for those differences. I inspected shot sheets 4, 5, 20–25, 30–43 and full-size PNGs listed below. I did not run Unity/Blender, watch the MP4 at normal speed, or reconstruct hidden three-dimensional clearances. No runtime files were changed by this review.
 
 ## Required corrections
 

@@ -76,4 +76,4 @@ Unity 6000.3.23f1 / URP / Windows / NVIDIA RTX 4060，PC 画质，1920×1080，4
 
 使用 [第一岛环境系统与资源维护说明](Island1EnvironmentMaintenance-20261107.md)。云条纹和装饰碰撞上一轮修复仍保留，本轮未重新改云，补齐了碰撞烘焙同步。云采样噪声及原有 Editor 图形警告仍是独立后续事项。5 小时后的续作定时已设置；当前可完成的工作没有刻意留给定时任务。
 
-证据根目录：`.codex/environment-unification-20261107/`。基线、过程图、原材质备份、场景快照、依赖图和测试 JSON 均保留。
+证据根目录：`LOCAL_OUTPUT/environment-unification-20261107/`。基线、过程图、原材质备份、场景快照、依赖图和测试 JSON 均保留。

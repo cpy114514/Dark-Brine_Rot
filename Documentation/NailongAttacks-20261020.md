@@ -22,7 +22,7 @@ New complete non-looping humanoid clips are stored under `Assets/Resources/BossC
 
 ## Verification
 
-Used only the existing Unity 6000.3.23f1 Editor, port7800. Evidence is in `.codex/nailong-attacks-20261020/`.
+Used only the existing Unity 6000.3.23f1 Editor, port7800. Evidence is in `LOCAL_OUTPUT/nailong-attacks-20261020/`.
 
 - **31 contract checks passed** in `Tools/TestNailongAttacksV228.cs`: safe windup, one release despite repeated ticks/stale six-shot data, Rampage single release, queued-shot interruption, exact ballistic movement at10/30/60Hz, native capsule hits once at each rate, visible apex, duplicate hurtbox safety, a thin wall blocking a full one-second simulation step, unchanged fixed ground-wave damage and jump dodge, no extra roar-visual damage, complete humanoid clips, exact configurable cue mapping and pool reuse.
 - **1,000 warmed projectile and water-visual updates allocated0 managed bytes**. This is a component allocation check, not a whole-game FPS measurement.

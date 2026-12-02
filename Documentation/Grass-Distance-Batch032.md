@@ -41,6 +41,6 @@ All26 protected hashes match. All982 original native registry kinds/values and t
 
 Build/restoration results are recorded in `AUTO_QA/Evidence/batch032/build.json`, `build-cleanup.json` and `final-audit.json`. Only one existing Editor is used. No standalone FPS, mobile/XR or full active-combat acceptance is implied by a successful Windows build or sampled view.
 
-Original scenes, fresh save/backup and native preferences are restored; exact final counts/hashes are in proof. Private snapshots, the build and rejected captures stay in `.codex/grass032`. Existing unrelated ChickenBro awareness/duck prefab changes are preserved and excluded from this checkpoint, as are unrelated Plastic settings/Recovery files and606 missing-plant references.
+Original scenes, fresh save/backup and native preferences are restored; exact final counts/hashes are in proof. Private snapshots, the build and rejected captures stay in `LOCAL_OUTPUT/grass032`. Existing unrelated ChickenBro awareness/duck prefab changes are preserved and excluded from this checkpoint, as are unrelated Plastic settings/Recovery files and606 missing-plant references.
 
 Only this batch's source/helper/docs/evidence manifest is synced. Local Plastic remains212 with published patches pending; no workspace update. Use a scoped shelveset/server-side merge and preserve independent external work. Next: qualify standalone cost of extended full grass and investigate the Editor reload ownership observation in isolation.

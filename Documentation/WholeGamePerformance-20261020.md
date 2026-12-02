@@ -17,13 +17,13 @@ This pass targets lower-spec Windows hardware while preserving visible coverage,
 - `BuildGrassRenderMeshesV226`: all four layouts match the source position/normal/UV arrays, triangle indices, material slots, topology and bounds exactly.
 - `VerifyGrassRenderingV226`: 25,673 renderers, 12 paired normal-rendered views (shore, forest, panorama, eight turns and a second camera). All final views match the reference pixels exactly. Reference rendering uses the original full meshes individually. Unrelated tree LOD/cache changes are settled and held identical within each pair. This was rerun after extracting the submission driver into its own MonoScript and persisting its execution order.
 - Lifecycle checks restore mesh, material, original render flags, shadows and occlusion for 25,795 entries. Reenable rebuilds the same count, with zero unsuppressed batch members.
-- Final source compilation and runtime acceptance completed with zero console errors. Earlier diagnostic/tool failures are retained in `.codex/whole-game-performance-20261019/` and are not acceptance results.
+- Final source compilation and runtime acceptance completed with zero console errors. Earlier diagnostic/tool failures are retained in `LOCAL_OUTPUT/whole-game-performance-20261019/` and are not acceptance results.
 
 ## Measurement
 
 Existing Unity 6000.3.23f1 Editor, i5-14400F / RTX 4060, 32 GB RAM, 2560×1440 Game View, PC quality, render scale 1. Frame cap/VSync are removed only during tests and restored afterward. Each steady window runs 4.5 seconds at a fixed camera. Screenshots use normal rendered frames, rather than manual `Camera.Render`, which can omit transient instanced submissions.
 
-Live results, raw frames/counters, draw counts and limitations are in `.codex/whole-game-performance-20261019/comparison.json`. CPU allocation diagnostics and full Profiler captures are separated from the final normal-timing pass. A frozen-time A/B isolates changing cloud/wave phases; its timing is rendering evidence, not gameplay FPS.
+Live results, raw frames/counters, draw counts and limitations are in `LOCAL_OUTPUT/whole-game-performance-20261019/comparison.json`. CPU allocation diagnostics and full Profiler captures are separated from the final normal-timing pass. A frozen-time A/B isolates changing cloud/wave phases; its timing is rendering evidence, not gameplay FPS.
 
 | Live view | Before average ms (median of 3 runs) | After average ms | Before P95 ms | After P95 ms |
 | --- | ---: | ---: | ---: | ---: |
@@ -50,6 +50,6 @@ Some Editor runs show large intermittent allocation/GC spikes in the ocean or af
 
 Only the existing Editor was used. No standalone Player/build, low-end physical-machine test, second Editor launch, commit, push or automation. User save was protected before Play and restored after each run; final hash is `3EA875D36D67463D847BDDB30494E75A689A349F1416A89AB60110931EE864A5`. Always back up newer human progress before future tests.
 
-The dirty in-memory Story1 scene is preserved without save/reload/discard. No source animation/controller, shark scale, combat input/damage or contact geometry changes. Sources and Library backups, final source hashes, native reference images and diagnostics are under `.codex/whole-game-performance-20261019/`.
+The dirty in-memory Story1 scene is preserved without save/reload/discard. No source animation/controller, shark scale, combat input/damage or contact geometry changes. Sources and Library backups, final source hashes, native reference images and diagnostics are under `LOCAL_OUTPUT/whole-game-performance-20261019/`.
 
 Opening-specific v225 spikes, cold shader/loading hitches, long-session behavior, arbitrary moving foliage/third-party camera integrations and actual lower-spec/release performance remain outside this acceptance. Profiling tools are under `Tools/` and are not included as runtime game scripts.

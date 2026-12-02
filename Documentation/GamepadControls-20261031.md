@@ -39,9 +39,9 @@
 
 ## 验证与证据
 
-- Unity 6000.3.23f1 原生运行：`.codex/gamepad036/native-4/result.json`，51 项检查通过，包含真实角色的模拟量移动、奔跑、跳跃、闪避、近战命中、蓄力、旋转、锁定、治疗、武器切换、格挡、步枪瞄准/开火/换弹、装备导航、暂停/地图、提示切换和键鼠回归。
-- `.codex/gamepad036/menus-verified/result.json`：28 项输入、设备提示与实际主菜单检查通过，包含确认进入设置、返回、距离单位以及教学/技能提示。
-- 全开场手柄回放：`.codex/gamepad036/opening-pad/review.json`，通过，3021 帧；键鼠回放：`opening-keyboard/review.json`，通过，3084 帧。两者均完成 8.02 秒掌舵、全部教学、2 次教学命中、3 次演出接触与跳水后续，最终 70 HP；无运行错误。
+- Unity 6000.3.23f1 原生运行：`LOCAL_OUTPUT/gamepad036/native-4/result.json`，51 项检查通过，包含真实角色的模拟量移动、奔跑、跳跃、闪避、近战命中、蓄力、旋转、锁定、治疗、武器切换、格挡、步枪瞄准/开火/换弹、装备导航、暂停/地图、提示切换和键鼠回归。
+- `LOCAL_OUTPUT/gamepad036/menus-verified/result.json`：28 项输入、设备提示与实际主菜单检查通过，包含确认进入设置、返回、距离单位以及教学/技能提示。
+- 全开场手柄回放：`LOCAL_OUTPUT/gamepad036/opening-pad/review.json`，通过，3021 帧；键鼠回放：`opening-keyboard/review.json`，通过，3084 帧。两者均完成 8.02 秒掌舵、全部教学、2 次教学命中、3 次演出接触与跳水后续，最终 70 HP；无运行错误。
 - 已核对手柄教学提示为 LS / RT / LT / RB / A / B，帧记录无未解析模板；冻结源文件哈希见 `source-sha256.json`。装备画面见 `native-4/controller-gear.png`。
 
 验证使用真实 Unity Input System 事件和虚拟手柄驱动原生角色及 UI；没有连接实物手柄，因此尚未验证具体硬件的手感、驱动和无线连接。PlayStation/Switch 的名称检查使用测试设备布局，不能代替实物兼容性测试。

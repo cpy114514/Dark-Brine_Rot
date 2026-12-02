@@ -8,4 +8,4 @@ Hardened seven jump-review scripts outside Assets. They now arm cleanup before m
 
 Native regression in the current menu: simulated Stop callback and exception teardown both pass. A disposable disabled backup device exercises re-enable behavior; real hardware was never disabled for this regression. Synthetic test devices are removed, current real devices restored, and the exact original device roster retained. This verifies cleanup logic without stopping the user's Play session. Actual recompile/domain reload and physical keyboard gameplay input were not forced during this repair; user confirmation remains requested.
 
-Evidence: .codex/input-recovery-v271/before.json, repaired.json, cleanup-regression.json. No production runtime/scene/animation bindings changed by this repair.
+Evidence: LOCAL_OUTPUT/input-recovery-v271/before.json, repaired.json, cleanup-regression.json. No production runtime/scene/animation bindings changed by this repair.

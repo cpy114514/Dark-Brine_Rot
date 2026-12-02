@@ -15,7 +15,7 @@
 
 `Tools/ReviewMechanicalClaws070.cs` 在第一岛真实 Environment + Lighting 中使用原 Sahur、飞机 Prefab 和正常致死伤害路径触发。只预置临时会话的前置 Boss 战完成状态，没有重新打完完整 Boss 战。
 
-- `.codex/mechanical-claws070/pass-a/result.json`：30Hz 固定模拟步长，726 帧，155 张原生画面；抓取、爬升、第二岛释放、睁眼、起身、对话、恢复移动全部通过。暂停冻结、物品/武器/弹药转移、单一可控制角色通过，错误/异常 0。爬升手部目标最大误差约 0.047mm（这不是逐三角形穿插认证）。
+- `LOCAL_OUTPUT/mechanical-claws070/pass-a/result.json`：30Hz 固定模拟步长，726 帧，155 张原生画面；抓取、爬升、第二岛释放、睁眼、起身、对话、恢复移动全部通过。暂停冻结、物品/武器/弹药转移、单一可控制角色通过，错误/异常 0。爬升手部目标最大误差约 0.047mm（这不是逐三角形穿插认证）。
 - 同目录 `mechanical-detail-0.png`、`mechanical-detail-1.png` 为实际机械臂近景，已人工查看；另查看正式镜头的 grasp、climb、island-pass、release 帧，确认连接结构和释放后的分离。
 - `interrupt/result.json`：60Hz 抓取后禁用演出，角色控制/碰撞恢复，专属机械臂网格与材质清理，错误 0。
 - `Tools/VerifyMechanicalClaws070.cs` → `geometry.json`：左右朝向、±35°侧倾、三种开合状态共18种采样，网格仍归属飞机，数值有效，安装点距机体三角面不超过7.5cm。
@@ -23,6 +23,6 @@
 
 ## 回退与工作区
 
-两个原文件副本保存在 `.codex/mechanical-claws070/source-before/`，恢复时对应复制回原位置；不要用 Git HEAD 覆盖其他尚未提交的任务成果。最终源码哈希见 `validated-source.json`。
+两个原文件副本保存在 `LOCAL_OUTPUT/mechanical-claws070/source-before/`，恢复时对应复制回原位置；不要用 Git HEAD 覆盖其他尚未提交的任务成果。最终源码哈希见 `validated-source.json`。
 
 测试后已停止 Play，恢复原五个第一岛场景、键盘/鼠标和治疗包偏好。`restored.json` 确认人类存档逐字节一致。没有修改场景/动画/Prefab资源，没有重新打包下载目录的旧 exe，没有提交或推送。

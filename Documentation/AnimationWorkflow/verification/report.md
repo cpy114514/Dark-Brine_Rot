@@ -1,6 +1,6 @@
 # Blender and Unity animation workflow verification
 
-Codex was connected through the mcp-blender addon to inspect and operate Blender during workflow setup. The October 2026 check used Blender 5.2.2, Python 3.12 and Unity 6000.3.23f1. The seven top-level skills were discovered by the Codex app server. Twenty-one configured Blender tools were visible to Codex. The original setup record is archived with the installation details. [Workflow README](../README.md) · [Original verification](https://github.com/cpy114514/Dark-Brine_Rot/blob/2d2a862bba490081ab4e8607dba4b35bb73bce8b/Documentation/AnimationWorkflow/verification/report.md) · [Recorded skill discovery](https://github.com/cpy114514/Dark-Brine_Rot/blob/2d2a862bba490081ab4e8607dba4b35bb73bce8b/Documentation/AnimationWorkflow/verification/codex-discovery.json)
+The October 2026 setup check used Blender 5.2.2, Python 3.12, Unity 6000.3.23f1 and the Blender MCP addon. The connection exposed 21 configured Blender tools. [Workflow README](../README.md)
 
 | Check | Result |
 | --- | --- |

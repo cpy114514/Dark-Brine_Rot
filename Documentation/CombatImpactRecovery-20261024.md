@@ -25,13 +25,13 @@ At 100 maximum HP, a 30 raw hostile hit resolves to 18 HP; a 6 raw hit resolves 
 
 ## Actual verification
 
-Evidence: `.codex/combat-recovery-20261023/acceptance.json`.
+Evidence: `LOCAL_OUTPUT/combat-recovery-20261023/acceptance.json`.
 
 115 Editor checks pass: 26 damage/recovery/feedback, 13 twin guard/rush/rifle/camera, 9 material/death cleanup, 8 swept-hit/freeze/ownership/performance contracts, 19 real mouse/Ctrl input checks, and 40 opening charge/contact/geometry checks. Native input completes all three club stages and a real charged contact; an actual Ctrl recovery press now produces the existing air flip. Rifle engine impact resolves exactly 30 expected damage and one rifle event. The hurt layer remains active after switching to the rifle controller.
 
 The final authored reaction was verified against the evaluated controller and rendered pose, rather than only testing a nonzero weight: chest rotation changes about 32.59 degrees at a held 0.85 layer weight at the sampled peak, with the upper skin moving in the backward direction. This is a held calibration pose; the normal runtime envelope peaks lower and recovers. Bake-space centroid distances are diagnostic and are not claimed as collision-body displacement.
 
-The final silent native recording is `.codex/combat-recovery-20261023/final-controller-layer/CombatFeel-v245.mp4`. It shows real heavy, club and twin combo contacts plus received impacts and recovery. Reviewed temporal received-hit frames in `final-player-hurt-review.jpg`. The attacks and VFX remain based on real contacts; whiffs do not invent hits. The native contact observer records 15 confirmed events including received damage.
+The final silent native recording is `LOCAL_OUTPUT/combat-recovery-20261023/final-controller-layer/CombatFeel-v245.mp4`. It shows real heavy, club and twin combo contacts plus received impacts and recovery. Reviewed temporal received-hit frames in `final-player-hurt-review.jpg`. The attacks and VFX remain based on real contacts; whiffs do not invent hits. The native contact observer records 15 confirmed events including received damage.
 
 Warmed 200-impact Editor batch: 3.4467ms total and 0 managed bytes; 4 AudioSources and 3 persistent particle systems remain bounded. This excludes initialization and does not establish Player FPS or audible mix approval. The complete final opening records 2,891 steps, original shark scale 3, two tutorial contacts, three film contacts, real wood fracture, 70HP finish and zero sampled shark/timber intersections across 79 independent later-film probes.
 

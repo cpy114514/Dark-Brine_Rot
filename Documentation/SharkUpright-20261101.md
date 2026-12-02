@@ -10,7 +10,7 @@ The root was usually unbanked. Pitching the actor toward the counterattack while
 
 ## Accepted targeted revision
 
-Evidence: `.codex/shark041/after-stabilized/`.
+Evidence: `LOCAL_OUTPUT/shark041/after-stabilized/`.
 
 - Existing Editor compiled successfully. Full native 30 Hz capture: 3,044 consecutive frames, eight-second helm included, real virtual-controller tutorial input, both confirmed tutorial hits, all three native cinematic contacts, 70 remaining health and zero recorder errors.
 - Console inspection retained four `Converting invalid MinMaxAABB` assertions from `BrineVfxGeometry.ContactWake` initialization. That effects source was not changed by this task; the recorder's zero-error result does not mean the whole project's console is clean.
@@ -26,6 +26,6 @@ Review method: inspected front and both three-quarter native rig renders, the fu
 
 ## Provenance and restoration
 
-Fresh pre-task source revisions: `.codex/shark041/source-before/`. Final source bytes and SHA-256 manifest: `.codex/shark041/source-after/` and `source-sha256.json`. Original animation clips, FBXs, rig, Avatar, materials and source scenes were not rewritten. Rejected recordings remain in `before`, `after-eye-line` and `final` (the latter is the rejected interpolation experiment; **after-stabilized is the accepted take**).
+Fresh pre-task source revisions: `LOCAL_OUTPUT/shark041/source-before/`. Final source bytes and SHA-256 manifest: `LOCAL_OUTPUT/shark041/source-after/` and `source-sha256.json`. Original animation clips, FBXs, rig, Avatar, materials and source scenes were not rewritten. Rejected recordings remain in `before`, `after-eye-line` and `final` (the latter is the rejected interpolation experiment; **after-stabilized is the accepted take**).
 
 The original clean Story1 scene was restored, stopped and unpaused. Physical keyboard/mouse are enabled and synthetic replay devices removed. The fresh human save and its backups were byte-identical before restoration; SHA-256 comparison is retained in `restore-proof.json`. No new Editor, Player build, commit or push. Other pending grass, guidance, effects, controller and character work is preserved.

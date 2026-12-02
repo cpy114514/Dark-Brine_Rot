@@ -39,7 +39,7 @@ Unity 6000.3.23f1，URP。岛二的新增布置保存在 Second Island 场景的
 
 ## 本机证据与回退
 
-验证记录和同机位 PNG 位于 `.codex/model-refinement`。其中 `comparisons` 为截图对照，`island2/player-overlook.png` 为角色实景。木棍原资源、角色原材质、Capri 网格和长腿鸭 Prefab 的备份分别在 `stick`、`hero-surfaces`、`duck`。岛二场景保存在工作区。开工前与完成后的场景快照分别在 `island2/Second Island.before.unity` 与 `island2/Second Island.after.unity`，两份均包含此前已有的岛二工作。Git 回退点记录资产和复建工具，岛二场景文件保留在工作区以分隔此前已有的场景改动。
+验证记录和同机位 PNG 位于 `LOCAL_OUTPUT/model-refinement`。其中 `comparisons` 为截图对照，`island2/player-overlook.png` 为角色实景。木棍原资源、角色原材质、Capri 网格和长腿鸭 Prefab 的备份分别在 `stick`、`hero-surfaces`、`duck`。岛二场景保存在工作区。开工前与完成后的场景快照分别在 `island2/Second Island.before.unity` 与 `island2/Second Island.after.unity`，两份均包含此前已有的岛二工作。Git 回退点记录资产和复建工具，岛二场景文件保留在工作区以分隔此前已有的场景改动。
 
 岛二单项回退用原生 Unity 命令 `unity command run_script --file Tools/BuildSecondIslandCloudSea.cs --entry BuildSecondIslandCloudSea.Remove`。该命令要求打开已保存的岛二场景，按根节点移除这一批布置。需要重新应用时使用同一工具的 `BuildSecondIslandCloudSea.Run`。布置复用了工作区已有的 `Assets/Resources/SecondIslandRealism` 道具。
 
@@ -49,13 +49,13 @@ Unity 6000.3.23f1，URP。岛二的新增布置保存在 Second Island 场景的
 
 **鸡哥与鹅。** 从两者现有 FBX 在 Blender 烘出原姿势的 UV 位置图，用它分开相近颜色的表面。鸡哥保留夸张银发与黑白服装，银发压低过曝并带冷色，衣料、皮靴和脸部采用不同光泽。鹅保留原头身比例与白羽，胸羽、颈部细绒、喙、脚蹼和眼睛分开控制。两者使用新的 2K 颜色和 1K 光泽贴图，保留生产法线图与材质 GUID。
 
-生产网格仍为鸡哥 499,918 面 / 28 骨、鹅 499,972 面 / 19 骨。第一岛用同机位比较正、侧、背、跑步和各自两种攻击，确认骨骼矩阵相等，原 Avatar 和鸟类受击盒可用。鸡哥替换贴图后的 Unity 对象内存近似持平。鹅新增 1K BC7 光泽，带完整 Mipmap 的纹理数据约 1.33 MiB，Unity Editor 这次采样的对象内存多约 2.67 MiB。截图位于 `.codex/model-refinement/comparisons/ChickenBro.png` 与 `BullyGoose.png`。
+生产网格仍为鸡哥 499,918 面 / 28 骨、鹅 499,972 面 / 19 骨。第一岛用同机位比较正、侧、背、跑步和各自两种攻击，确认骨骼矩阵相等，原 Avatar 和鸟类受击盒可用。鸡哥替换贴图后的 Unity 对象内存近似持平。鹅新增 1K BC7 光泽，带完整 Mipmap 的纹理数据约 1.33 MiB，Unity Editor 这次采样的对象内存多约 2.67 MiB。截图位于 `LOCAL_OUTPUT/model-refinement/comparisons/ChickenBro.png` 与 `BullyGoose.png`。
 
 **船骸。** 打开原 `ship_g_fractured_v002.blend` 精修甲板、船壳和小碎片的木材断面。修复 175 个网格的 9,284 个侧面，其中 4,549 面原 UV 退化为线。沿切口朝向重新投影木纹，并恢复切口的硬边法线。原材质和贴图沿用，顶点与三角索引逐项相等，21,504 个三角面与约 6.41 MiB 的 Unity 网格对象内存一致。原网格 GUID、拼装尺寸和碰撞几何沿用。
 
-序章实景进入鲨鱼战斗，本次生成 214 个碎片、31 块木板。采样的入口木板与船壳仍有碰撞网格，同帧碰撞缓存回归通过。近景和开场实景对照在 `.codex/model-refinement/comparisons/shipwreck-detail.png` 与 `shipwreck-edges.png`。正式存档和已打开场景通过隔离 Play 的还原核对。
+序章实景进入鲨鱼战斗，本次生成 214 个碎片、31 块木板。采样的入口木板与船壳仍有碰撞网格，同帧碰撞缓存回归通过。近景和开场实景对照在 `LOCAL_OUTPUT/model-refinement/comparisons/shipwreck-detail.png` 与 `shipwreck-edges.png`。正式存档和已打开场景通过隔离 Play 的还原核对。
 
-两名敌人的材质备份位于 `.codex/model-refinement/flock`，船骸逐网格备份在 `.codex/model-refinement/wreck/mesh-backups`。Blender 工作文件在 `ArtSource/ModelRefinement`。复建船骸需要先取得 v002 的 `fragments.json`，再运行 `refine_wreck_edges.py` 和 `RefineShipWreckEdges.Install`。若从旧工具重新导入船骸，要再执行该步骤恢复已修断面。
+两名敌人的材质备份位于 `LOCAL_OUTPUT/model-refinement/flock`，船骸逐网格备份在 `LOCAL_OUTPUT/model-refinement/wreck/mesh-backups`。Blender 工作文件在 `ArtSource/ModelRefinement`。复建船骸需要先取得 v002 的 `fragments.json`，再运行 `refine_wreck_edges.py` 和 `RefineShipWreckEdges.Install`。若从旧工具重新导入船骸，要再执行该步骤恢复已修断面。
 
 后续待处理的范围包括其他 Boss、已审计的环境模型，以及需要逐角色验证的近景网格优化。本批对鸡哥和鹅的工作集中在材质，三角面数沿用生产网格。
 
@@ -65,13 +65,13 @@ Unity 6000.3.23f1，URP。岛二的新增布置保存在 Second Island 场景的
 
 Blender 对两个表面方向采样的最大距离约为源模型空间 4.4 毫米，95% 顶点距离约 0.75 毫米。游戏武器的缩放为 2，最大值换算约 8.8 毫米。Unity 同姿态比较中，包围范围偏差约 0.76 毫米，手与握持点偏差为零。检查了三面、两次挥击、闪避和近景。Unity Profiler 网格对象内存约 17.12 → 2.38 MiB，三角面减少约 70.5%。两张贴图含 Mipmap 的 BC7 纹理数据合计约 0.67 MiB。
 
-八戒的生产 Prefab 更新了武器 Mesh 引用。原碰撞和 9 骨绑定通过核对。实景战斗回归通过了兽形冲锋、尾扫、玩家近战伤害、半血变身、人形挥耙伤害、反应闪避、死亡及 Continue。前后对照在 `.codex/model-refinement/comparisons/bajie-rake.png`，战斗记录在 `bajie-rake/combat-regression.json`。
+八戒的生产 Prefab 更新了武器 Mesh 引用。原碰撞和 9 骨绑定通过核对。实景战斗回归通过了兽形冲锋、尾扫、玩家近战伤害、半血变身、人形挥耙伤害、反应闪避、死亡及 Continue。前后对照在 `LOCAL_OUTPUT/model-refinement/comparisons/bajie-rake.png`，战斗记录在 `bajie-rake/combat-regression.json`。
 
 **黄眉。** 在源 FBX 的 Blender 工作副本中，分别处理头部和躯干皮肤、黄袈裟、蓝色织金、饰物及两种朱漆佛像。金属遮罩来自原贴图颜色，法线的凹凸参与粗糙度。七张 512² BC7 贴图含 Mipmap 的纹理数据约为 2.33 MiB，编辑器对象内存的本次采样约为 4.67 MiB。身体仍用生产的 276,424 三角面和 340 骨蒙皮。
 
-同灯光工作室比较了正、侧、背、横扫和面部近景，骨骼矩阵逐项相同。岛二实景逐项运行横扫、砸杖、掌印和金轮，全部到达收招，半血 Invocation 和第二阶段死亡也通过。横扫、砸杖与金轮在本次站位测试中对玩家造成伤害，掌印完成了发射与收招。对照位于 `.codex/model-refinement/comparisons/huang-mei.png`，实景动作与记录在 `huang/runtime-*.png`、`huang/runtime-regression.json`。
+同灯光工作室比较了正、侧、背、横扫和面部近景，骨骼矩阵逐项相同。岛二实景逐项运行横扫、砸杖、掌印和金轮，全部到达收招，半血 Invocation 和第二阶段死亡也通过。横扫、砸杖与金轮在本次站位测试中对玩家造成伤害，掌印完成了发射与收招。对照位于 `LOCAL_OUTPUT/model-refinement/comparisons/huang-mei.png`，实景动作与记录在 `huang/runtime-*.png`、`huang/runtime-regression.json`。
 
-两个 Blender 工作文件在 `ArtSource/ModelRefinement/ZhuBaJie` 与 `HuangMei`。钉耙的 Blender 副本保留原网格作参考，Unity 继续使用生产武器骨架。原 Prefab 与两张武器材质的备份在 `.codex/model-refinement/bajie-rake`，黄眉七张原材质备份在 `huang`。两个 Boss 的源 FBX、原动画文件和场景快照均可用于追溯。
+两个 Blender 工作文件在 `ArtSource/ModelRefinement/ZhuBaJie` 与 `HuangMei`。钉耙的 Blender 副本保留原网格作参考，Unity 继续使用生产武器骨架。原 Prefab 与两张武器材质的备份在 `LOCAL_OUTPUT/model-refinement/bajie-rake`，黄眉七张原材质备份在 `huang`。两个 Boss 的源 FBX、原动画文件和场景快照均可用于追溯。
 
 本批之后仍待逐项精修的资源包括飞鳄、鲨鱼、猪武士及其余环境模型。审计中猪武士身体和卡布奇诺刀刃没有切线，两者当前材质都没有连接法线贴图。本批按已确认问题处理资源。环境 Prefab 的总面数包含多个 LOD，后续按实景生效的网格评估。
 
@@ -81,6 +81,6 @@ Blender 对两个表面方向采样的最大距离约为源模型空间 4.4 毫�
 
 飞鳄的生产网格沿用 25,030 三角面和 9 个材质槽。工作室同灯光比较了四个角度。第一岛的验证使用生产 Prefab，并将测试实例放入临时运行时场景以隔离战斗进度。依次运行高空轰炸、低空冲刺、导弹、喷火、二阶段齐射和交叉轰炸，检查真实飞行和每次反击窗口。累计产生 14 枚炸弹、11 枚导弹和 7 处火区，死亡状态通过。
 
-Blender 工作文件在 `ArtSource/ModelRefinement/Bombardino`。对照与记录在 `.codex/model-refinement/comparisons/bombardino.png`、`bombardino/runtime-regression.json`，三张原材质备份在 `bombardino/*.mat.before`。新材质接入原资源 GUID。
+Blender 工作文件在 `ArtSource/ModelRefinement/Bombardino`。对照与记录在 `LOCAL_OUTPUT/model-refinement/comparisons/bombardino.png`、`bombardino/runtime-regression.json`，三张原材质备份在 `bombardino/*.mat.before`。新材质接入原资源 GUID。
 
 当前已完成的批次均已留有本地回退点。鲨鱼、猪武士和其余环境资源仍待针对实际问题逐项处理。

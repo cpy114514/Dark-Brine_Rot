@@ -47,7 +47,7 @@ Nailong 的 PhaseAnimation、HitReaction 从原有 Awake 按需添加，改为�
 
 新 Boss 应在 Prefab 根节点配置 Ending、combatBehaviours、attackColliders、bossAnimator/vulnerableState 或 weakVisual、interactionRange 和动作状态名。必须支持现有 Health/NailongHealth 之一；其他生命组件需要先接入延迟死亡契约。剧情 Boss 明确设为 Scripted。
 
-`Tools/ConfigureBossExecutions.cs` 是一次性原生资产迁移工具；已配置 Prefab 会跳过，不覆盖后续 Inspector 调整。正常维护直接使用 Inspector，不重复迁移。原文件备份保存在 `.codex/boss-execution-20261107/`，未删改历史证据。
+`Tools/ConfigureBossExecutions.cs` 是一次性原生资产迁移工具；已配置 Prefab 会跳过，不覆盖后续 Inspector 调整。正常维护直接使用 Inspector，不重复迁移。原文件备份保存在 `LOCAL_OUTPUT/boss-execution-20261107/`，未删改历史证据。
 
 ## 已执行验证
 
@@ -61,17 +61,17 @@ Nailong 的 PhaseAnimation、HitReaction 从原有 Awake 按需添加，改为�
 6. 最终回归记录 `passed=true`，捕获 Error/Exception 为 0。Test Runner 发现 0 项，不能宣称 Unity Test Runner 测试通过；以上为实际执行的专项验证脚本。
 7. 退出自建 Play 后五个第一岛场景路径/dirty 与基线一致、均干净，活动场景为 Main；无处决临时 focus。正式 save.json 和 .bak 的 SHA256 与开始前一致。未保存 Play 状态、未广泛应用 Prefab 覆盖。
 
-结果：`.codex/boss-execution-20261107/health-verification.json`、`play-result.json`、`final-editor-state.json`、`final-saves.json`。失败尝试也保留在同目录。
+结果：`LOCAL_OUTPUT/boss-execution-20261107/health-verification.json`、`play-result.json`、`final-editor-state.json`、`final-saves.json`。失败尝试也保留在同目录。
 
 ## 截图
 
-实际悬浮提示（`.codex/boss-execution-20261107/Stick-prompt.png`）
+实际悬浮提示（`LOCAL_OUTPUT/boss-execution-20261107/Stick-prompt.png`）
 
-木棒演出（`.codex/boss-execution-20261107/Stick-action.png`）
+木棒演出（`LOCAL_OUTPUT/boss-execution-20261107/Stick-action.png`）
 
-双刀演出（`.codex/boss-execution-20261107/CapriTwinBlades-action.png`）
+双刀演出（`LOCAL_OUTPUT/boss-execution-20261107/CapriTwinBlades-action.png`）
 
-修复站位与枪口后的步枪演出（`.codex/boss-execution-20261107/M4A1-action.png`）
+修复站位与枪口后的步枪演出（`LOCAL_OUTPUT/boss-execution-20261107/M4A1-action.png`）
 
 ## 尚未验收
 

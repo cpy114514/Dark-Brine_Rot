@@ -2,7 +2,7 @@
 
 ## Completed native continuous review v099
 
-Actual swimming admission, original Editor only, new v097 tail clips and v098 camera/fallback fixes. Four encoded movies and contact sheet: `.codex/opening-optimization-20261012/native-paired-v099/`. This is offline native review at 30 recorded FPS / 60 source FPS, not performance evidence.
+Actual swimming admission, original Editor only, new v097 tail clips and v098 camera/fallback fixes. Four encoded movies and contact sheet: `LOCAL_OUTPUT/opening-optimization-20261012/native-paired-v099/`. This is offline native review at 30 recorded FPS / 60 source FPS, not performance evidence.
 
 Five real contacts passed: [0.021587, 0, 0.007418, 0, 0] m. Final heavy-tail contact failed at 1.853741 m. No fabricated final impact; the encounter used exhaustion instead. Zero new-v086 natural-neighbour transfers. 614 frames rather than a complete successful 625-frame main-film take because of the honest fallback. Not complete choreography approval.
 

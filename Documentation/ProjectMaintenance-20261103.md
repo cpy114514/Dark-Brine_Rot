@@ -2,11 +2,11 @@
 
 ## 已完成的清理
 
-删除 `.codex` 中 9 份已被后续测试版本替代的 Windows Player 输出，共 3,339 个文件、24,559,325,643 字节（24.56 GB）。范围为 performance019/022/023/024 的旧 player，以及 grass027/028、origami029、comic030、art031 的 build/player。
+删除 `LOCAL_OUTPUT` 中 9 份已被后续测试版本替代的 Windows Player 输出，共 3,339 个文件、24,559,325,643 字节（24.56 GB）。范围为 performance019/022/023/024 的旧 player，以及 grass027/028、origami029、comic030、art031 的 build/player。
 
 每个目录均与成功构建报告中的可执行文件路径匹配，检查绝对路径、目录链接、运行进程及意外源文件，并在删除前两次核对 SHA256 清单。构建报告、截图、录像、项目快照和源资源保留；sync033、grass032、performance023/adaptive-build、performance024/final-build、performance025 和 standalone-v165 的 Player 保留。没有清空 Library 或着色器缓存。
 
-工具：`Tools/CleanupSupersededPlayers.ps1`。本次 Plan/Apply 已执行完毕，清单和结果位于 `.codex/project-maintenance-20261103/player-cleanup-*.json`；该脚本针对这批明确目录，不用于无差别清理。
+工具：`Tools/CleanupSupersededPlayers.ps1`。本次 Plan/Apply 已执行完毕，清单和结果位于 `LOCAL_OUTPUT/project-maintenance-20261103/player-cleanup-*.json`；该脚本针对这批明确目录，不用于无差别清理。
 
 ## 运行时修改
 
@@ -31,7 +31,7 @@ Unity CLI 1.0.0-beta.15（已检查为最新），使用现有 Unity 6000.3.23f1
 
 资源审计前后完全一致：8 个构建场景、1,749 条场景依赖的路径/GUID、806 个 Resources 路径/GUID。4,291 个 metadata GUID 无重复，无孤立 metadata；Git 检查确认 Assets/ProjectSettings/Packages 中非 C# 文件无变化。原有五个打开的场景保持相同根节点数量、活动场景和未修改状态。
 
-证据目录：`.codex/project-maintenance-20261103/`，包括 `verification.json`、`asset-integrity.json`、`dependency-comparison.json` 和清理清单。完整的前后资源列表位于 `.codex/cleanup/dependencies-20261103-before.json` 与 `dependencies-20261103-after.json`。
+证据目录：`LOCAL_OUTPUT/project-maintenance-20261103/`，包括 `verification.json`、`asset-integrity.json`、`dependency-comparison.json` 和清理清单。完整的前后资源列表位于 `LOCAL_OUTPUT/cleanup/dependencies-20261103-before.json` 与 `dependencies-20261103-after.json`。
 
 ## 已有问题
 

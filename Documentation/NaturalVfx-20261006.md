@@ -29,4 +29,4 @@ Validation through the running Unity Editor:
 - `Tools/CaptureNaturalVfxGameplay.cs`: real ship-impact preview, with save bytes restored afterwards.
 - User save SHA256 remains `8D8664A0E3EEA197CD5FA6D48D998783932DB75077DE62CEC62AC628DC725B57`.
 
-Local visual inspection files are under `.codex/vfx/visuals`. Sound remains disabled. This change has not been packaged into a standalone player build; measured particle reductions do not imply an equivalent overall frame-rate increase.
+Local visual inspection files are under `LOCAL_OUTPUT/vfx/visuals`. Sound remains disabled. This change has not been packaged into a standalone player build; measured particle reductions do not imply an equivalent overall frame-rate increase.

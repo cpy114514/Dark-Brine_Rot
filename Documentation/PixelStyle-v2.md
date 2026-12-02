@@ -31,4 +31,4 @@ Validation on the installed Unity 6000.3.23f1 / URP 17.3.0:
 - The native text crop is byte-identical between normal and Pixel Style screenshots.
 - Both shaders compile without messages; no new runtime/render errors occurred during validation. User preferences and the pre-existing unsaved CombatTest workspace were preserved; no scene was saved or reloaded.
 
-Evidence: `.codex/pixel-style-v2/native.json`, `pixel-analysis.json`, `acceptance.json`, `normal.png`, `pixel-style.png` and `world-pixel.png`. These supersede the historical v260 pixel-mode captures. No standalone performance benchmark was run for this revision.
+Evidence: `LOCAL_OUTPUT/pixel-style-v2/native.json`, `pixel-analysis.json`, `acceptance.json`, `normal.png`, `pixel-style.png` and `world-pixel.png`. These supersede the historical v260 pixel-mode captures. No standalone performance benchmark was run for this revision.

@@ -60,7 +60,7 @@ v069; never rerun installers over it. Native normal1080p gameplay regression is
 about to run in the original Editor; inspect actual status/results. Body exposure,
 contact reliability and final continuous art acceptance are still pending.
 
-Evidence: .codex/opening-optimization-20261012/native-paired-v075 and-v076,
+Evidence: LOCAL_OUTPUT/opening-optimization-20261012/native-paired-v075 and-v076,
 framing-v075.json/framing-v076.json, ending-v075.json, shark-source-v078,
 bite-import-v078.json. Source: ArtSource/Encounter/v078/shark-bite-v078.blend,
 source-audit.json, source-review.json and exported FBX/manifest.

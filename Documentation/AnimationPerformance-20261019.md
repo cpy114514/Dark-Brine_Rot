@@ -15,7 +15,7 @@ Existing Unity6000.3.23f1 Editor/7800 only. Baseline and final runs use30Hz dete
 | Duel native solid pass P95 | 44.08ms | 31.15ms |
 | Duel Main Thread P95 | 106.87ms | 48.22ms |
 
-The400ms exit preparation was confirmed by its dedicated marker, then moved into bounded preparation and reused. The tail index's cold construction was distributed before impact. Baseline pursuit averaged25.67ms in NativeSolids versus41.45ms Main Thread and1.22ms Physics.Simulate. Raw comparisons are `profile-comparison.json` plus `before-30/`, `instrumented-before-30/`, the retained intermediate takes and `final-after-30/` under `.codex/animation-performance-20261019/`.
+The400ms exit preparation was confirmed by its dedicated marker, then moved into bounded preparation and reused. The tail index's cold construction was distributed before impact. Baseline pursuit averaged25.67ms in NativeSolids versus41.45ms Main Thread and1.22ms Physics.Simulate. Raw comparisons are `profile-comparison.json` plus `before-30/`, `instrumented-before-30/`, the retained intermediate takes and `final-after-30/` under `LOCAL_OUTPUT/animation-performance-20261019/`.
 
 Full-frame performance is **not universally accepted**: final no-image Editor Main Thread maxima still reach278.59ms in Crush and209.71ms in Pursuit; final native-solids maximum105.75ms in Pursuit. PhysX layouts, time origin, startup/render/Editor work and cache warming vary between takes. Some intermediate medians were worse and are retained. Do not interpret the30Hz stepping, encoded video smoothness, isolated marker reductions or capture timings as a delivered30/60FPS guarantee. Windows-player/GPU/GC budgets still need a separate permitted measurement. No second Editor or Player was launched.
 

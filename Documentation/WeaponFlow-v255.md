@@ -14,7 +14,7 @@ The rifle exposes a single `IsAiming` state from RMB, valid locomotion, sprint i
 
 ## Verification status
 
-Native input and pose evidence is recorded under `.codex/weapon-flow-v255/`. The original human Play session was saved with `GameSaveManager.SaveCurrentGame` before stopping for compilation; the prior disk save is retained separately. Prior pending source hashes and copies of all edited files were captured before changes. Temporary tests run through the existing Editor only, with a save-excluded actor, native Input System events and no manual movement/attack Update calls.
+Native input and pose evidence is recorded under `LOCAL_OUTPUT/weapon-flow-v255/`. The original human Play session was saved with `GameSaveManager.SaveCurrentGame` before stopping for compilation; the prior disk save is retained separately. Prior pending source hashes and copies of all edited files were captured before changes. Temporary tests run through the existing Editor only, with a save-excluded actor, native Input System events and no manual movement/attack Update calls.
 
 The old `VerifyChargeSprintInput` fixture could not settle its actor on its floor and is not counted as a passing baseline. The prefab retains a world placement (including z = 850) which must be reset before placing the isolated actor on its test floor. Rejected early takes retain the failed grounding evidence; a temporary diagnostic also had duplicate anonymous-property names and was corrected before successful execution. These tooling failures do not establish a gameplay pass.
 

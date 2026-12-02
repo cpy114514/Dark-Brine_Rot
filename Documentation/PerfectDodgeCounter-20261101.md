@@ -22,7 +22,7 @@ New partial files isolate the player's step and counter logic. Existing AI chang
 
 ## Verification and review
 
-Accepted takes: `.codex/perfect-dodge043/final-60/` and `final-30/`.
+Accepted takes: `LOCAL_OUTPUT/perfect-dodge043/final-60/` and `final-30/`.
 
 Both native input takes pass **24 checks each, 48 total, with zero captured runtime errors**. Each produces seven perfect steps and four counters. Checks include unchanged early ordinary roll; facing/range/cover rejection; the widened 0.25 s incoming cue; startup protection against a real hostile health call; buffered fresh mouse press; approximately two metres of actual capsule movement; attacker-facing before contact; real club/twin-blade damage exactly once; gamepad dodge/normal attack; expiry; external-control cleanup; no repeated reward from one strike; actual loadout grip/hitboxes; and a real native Nailong windup, imminent hit forecast and player-input perfect step/counter. The controlled melee test attacker advances 0.25 m with its strike; weapon reach is not enlarged to manufacture a hit.
 
@@ -34,6 +34,6 @@ Earlier takes remain for provenance. Several early failures were fixture setup/i
 
 The user explicitly authorized coordination with the concurrent VFX chat. Its task050 granted an exclusive interval using `editor-handoff050.txt`. The originally observed Story1 setup is retained in `initial-scene-setup.json`; the latest clean **Environment + Lighting** handoff state was separately protected and restored after the tests. The human save matched the initial snapshot throughout and was verified byte-identical at release; proof is in `restore-proof.json`. Physical keyboard/mouse are enabled, replay devices removed, original input settings/flags and healing preferences restored, and the editor returned stopped/unpaused before `editor-released043.txt` was written. No task050 backup or scene was overwritten.
 
-Fresh source/controller backups: `.codex/perfect-dodge043/source-before/`. Frozen accepted bytes and hashes: `source-after/`, `source-sha256.json`; acceptance data: `acceptance.json`. No source scene/prefab rewrite, new Editor/Player, shipping build, commit or push.
+Fresh source/controller backups: `LOCAL_OUTPUT/perfect-dodge043/source-before/`. Frozen accepted bytes and hashes: `source-after/`, `source-sha256.json`; acceptance data: `acceptance.json`. No source scene/prefab rewrite, new Editor/Player, shipping build, commit or push.
 
 Final generic-enemy regression: a previous strike's victim set must not reject the next attack's windup; it rejects consumed victims only while the current damage window is active. The isolated native Animator/EnemyAttack preview-scene assertion passed both branches (`generic-cycle-regression.json`) after the one-line guard correction. Final native compilation completed without errors. All preview objects were destroyed; Environment + Lighting remained stopped/unpaused. The additional coordinated interval was released through `editor-final-guard-released043.txt`. The two captured input takes precede this generic-only correction; the targeted assertion verifies the correction separately.

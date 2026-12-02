@@ -59,7 +59,7 @@ immediate fire rejection during progress reset without losing ammo, snapshot
 roundtrip, static pickup persistence and outside-island compatibility. No runtime
 errors in this verification.
 
-Evidence: `.codex/moving-charge-rifle-v261/`.
+Evidence: `LOCAL_OUTPUT/moving-charge-rifle-v261/`.
 Helpers: `Tools/InspectChargeV261.cs`, `Tools/TestWeaponFlowV261.cs`,
 `Tools/VerifyRifleUnlockV261.cs`.
 

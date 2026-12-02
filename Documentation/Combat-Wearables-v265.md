@@ -19,7 +19,7 @@ User scope: resume running after the twin-blade rush; slightly increase Nailong 
 
 ## Verification status
 
-Evidence root `.codex/combat-v265/`. Actual native input tests, source and native animation sheets, UI tests and save audits are retained there. Final acceptance is recorded in `acceptance.json` when complete. Earlier failed takes and intermediate visual fits are not final results.
+Evidence root `LOCAL_OUTPUT/combat-v265/`. Actual native input tests, source and native animation sheets, UI tests and save audits are retained there. Final acceptance is recorded in `acceptance.json` when complete. Earlier failed takes and intermediate visual fits are not final results.
 
 Blender MCP at localhost:9876 was unavailable; the existing working Blender 5.2.2 completed authoring, previews, validation and FBX export without downloading or replacing the installation. Source work is versioned under `ArtSource/Combat/v265/`; stage is SECOND PASS, not human artistic FINAL approval.
 

@@ -12,7 +12,7 @@ This removes the hard whole-patch switch; it does not make natural wind, perspec
 
 ## Native evidence
 
-Evidence: `AUTO_QA/Evidence/batch027/proof.json`, PNGs, JSON records and native-frame video encodings. Private snapshots/raw frames/build are in `.codex/grass027`; do not overwrite them.
+Evidence: `AUTO_QA/Evidence/batch027/proof.json`, PNGs, JSON records and native-frame video encodings. Private snapshots/raw frames/build are in `LOCAL_OUTPUT/grass027`; do not overwrite them.
 
 | Check | Accepted result |
 |---|---|

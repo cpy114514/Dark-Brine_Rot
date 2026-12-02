@@ -18,7 +18,7 @@ Existing Editor only. No scene/prefab/controller serialization edits, second Edi
 
 ## Evidence and limitations
 
-Evidence root: `.codex/shark-direction-20261023/`.
+Evidence root: `LOCAL_OUTPUT/shark-direction-20261023/`.
 
 - `baseline-30`: 2535 native rows, 2534 gameplay-camera frames, full route at 70HP; two tutorial contacts and three cinematic contacts, real wood fracture. Original climb has zero visible mixer ownership. One shark transition also has a 14.97m native separation correction in this layout; retained as a failure rather than suppressing its check.
 - Initial isolated `source` rendering did not refresh skinned geometry; `baked-source` / v2 used inconsistent bake scale. They are rejected preview experiments. Use **`calibration` and `normalized`** only: scale-aware native baked skinned geometry, actual weapon transforms, front/side views. `normalized` samples 20 actions / 180 poses / two views, including original/revised walk and climb, swim variants and the full roll. Do not interpret head bowing for an overhead or face-up unconscious drift as reversed locomotion.
@@ -39,8 +39,8 @@ Review method is actual consecutive frames and contact sheets, including native 
 
 Actual inspected evidence: `normalized/forward-comparison.jpg`; final `poses-walk-{front,side,game}`, `poses-dodge-*`, `poses-climb-*`, `poses-overhead-*`, `poses-rear-dodge-*`, `poses-get-up-throw-*`, `poses-tail-flight-*`; consecutive native transition sheets from `AnalyzeSharkAnimationV241.py`. Debug front/side renders temporarily isolate the actual live actor's render layer in a try/finally, restoring it before the gameplay camera renders. They do not replace the action, drive bones or remove obstacles from the real game. Sheets label actual captured frame/clip/stage and cannot cross the climb/duel camera-heading boundary when selecting nearby detail frames.
 
-Review outcome: **accepted for this targeted direction/ownership repair**, reviewer Codex,2026-10-23. Forward gait, climb ownership and roll recovery are observed improved; overhead downswing, rear turn/prone, stand/throw and tail flight retain their approved direction intent in the inspected actual poses. No invented numeric art scores or human FINAL approval. Readability still needs work where wave crests or foreground timber obscure the low gameplay camera; posing/support polish outside these corrections is not certified.
+Review outcome: **accepted for this targeted direction/ownership repair**, automated review, 2026-10-23. Forward gait, climb ownership and roll recovery are observed improved; overhead downswing, rear turn/prone, stand/throw and tail flight retain their approved direction intent in the inspected actual poses. No invented numeric art scores or human FINAL approval. Readability still needs work where wave crests or foreground timber obscure the low gameplay camera; posing/support polish outside these corrections is not certified.
 
-Silent full gameplay-camera video: `.codex/shark-direction-20261023/final-30/SahurShark-final-30.mp4`. The MP4 is encoded from native frames without interpolation. Contact sheets/consecutive frames were reviewed; normal-speed audiovisual review is not claimed.
+Silent full gameplay-camera video: `LOCAL_OUTPUT/shark-direction-20261023/final-30/SahurShark-final-30.mp4`. The MP4 is encoded from native frames without interpolation. Contact sheets/consecutive frames were reviewed; normal-speed audiovisual review is not claimed.
 
 Original user-saved Story1 file is byte-identical to the fresh backup (SHA256f13d1a3d625c04acf199c0713dde07f17fb25ddfd2329024bc514422c94f0c4d). Human save was backed up again this turn and restored **after confirmed Stop** (SHA2568c65d7bcabe0c563aad31ed60e0bee2ac363d93edb721826986062b035357000); diagnostic test save is retained separately. Existing Editor ends stopped,unpaused,original Story1 clean. Earlier uncommitted melee work remains. No commit/push/build/UVCS operation or scheduling.

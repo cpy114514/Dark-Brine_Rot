@@ -4,7 +4,7 @@
 
 Blender 原 16 骨鲨鱼 rig 的版本副本 `ArtSource/Encounter/v003/shark-breach-v003.blend` 新增 60 FPS、帧 1–193 的单 Action `CH1_SharkBreach_v003`；旧 Actions 与骨名保留。源仅持有局部骨骼动作，整体跃水弧线由 Unity 同一时钟控制。
 
-已实看 `.codex/encounter-v003/blender-breach/` 的侧面前摇帧 31、腾跃帧 91 和三分之四下扎帧 127。尾链动作有递进与恢复、鳍在空中展开，下颌攻势后合拢；未观察到明显网格撕裂。该视图不含水面、Sahur 或木板，尚不能证明跃水尺度、落脚和镜头构图，接受 SECOND PASS 隔离导出，继续真实 Unity 检查。
+已实看 `LOCAL_OUTPUT/encounter-v003/blender-breach/` 的侧面前摇帧 31、腾跃帧 91 和三分之四下扎帧 127。尾链动作有递进与恢复、鳍在空中展开，下颌攻势后合拢；未观察到明显网格撕裂。该视图不含水面、Sahur 或木板，尚不能证明跃水尺度、落脚和镜头构图，接受 SECOND PASS 隔离导出，继续真实 Unity 检查。
 
 ## Unity 实际制作与修订
 
@@ -28,6 +28,6 @@ Unity 6000.3.23f1 原场景 Play Mode，实际完整运行：
 
 高度/波浪观测改在执行顺序 2000 的 LateUpdate 进行，紧随真正的影片姿势采样，避免异步工具在 Animator 引擎评估与影片 LateUpdate 之间读取未最终呈现的姿势。不是移除水线断言：实际渲染前的水线、暂停姿势和结局仍逐帧检查。
 
-结果分别位于 `.codex/encounter-v003-final-release/verification.json`、`.codex/encounter-v003-water/verification.json`、`.codex/finale-pose-hold-20261007/v003-final-hold.json`。最终游戏录像为 `.codex/encounter-v003-final-release/encounter-gameplay.mp4`，同目录保留 front/side/three-quarter-review.mp4。录像只包含 20.8 秒自动交手，未伪装为玩家操作。
+结果分别位于 `LOCAL_OUTPUT/encounter-v003-final-release/verification.json`、`LOCAL_OUTPUT/encounter-v003-water/verification.json`、`LOCAL_OUTPUT/finale-pose-hold-20261007/v003-final-hold.json`。最终游戏录像为 `LOCAL_OUTPUT/encounter-v003-final-release/encounter-gameplay.mp4`，同目录保留 front/side/three-quarter-review.mp4。录像只包含 20.8 秒自动交手，未伪装为玩家操作。
 
 停止 Editor 后恢复本次制作开始时的当前用户存档，SHA256 与备份一致：`603DE433CED02BCCDE45826C1982AC276ADE663811ADD1AE5C21A2FFC3109839`。保留原始 rig、旧 Actions 和用户其他未提交修改，未提交或推送。

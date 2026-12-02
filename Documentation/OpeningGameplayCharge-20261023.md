@@ -15,7 +15,7 @@ User requested that the opening's charged attack match ordinary Sahur gameplay. 
 
 `Tools/AuditOpeningChargeV242.cs` passes49 asset/controller/mask contracts: all three existing controllers share the normal charge/release clip; every humanoid mask flag matches the cinematic resource; the left arm and root are excluded.
 
-Native input/camera/geometry verification is recorded under `.codex/opening-charge-20261023/`. Deterministic simulation rate is not hardware FPS. Previous v241 direction/ownership fixes and user scene/save changes are preserved.
+Native input/camera/geometry verification is recorded under `LOCAL_OUTPUT/opening-charge-20261023/`. Deterministic simulation rate is not hardware FPS. Previous v241 direction/ownership fixes and user scene/save changes are preserved.
 
 
 First `native-30`: shared charge animation,1.8s hold,actual0.39-phase hit and all13 charge checks pass, but the independent film geometry check rejects one tail-contact frame (body envelope gap-0.5784m). Water-exit planning temporarily sampled the unconscious clip and restored only the base Guard, losing the live right-arm charge layer (weight1→0; right upper arm61.60deg/right hand71.07deg jump). Preserve the charge layer's exact weight/time while restoring the prior base sample, before rendering or further contact work. The rejected take and probes are retained. Add explicit contact-frame layer and right-arm continuity checks for the final replay.

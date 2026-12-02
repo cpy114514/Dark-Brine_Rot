@@ -28,4 +28,4 @@ Limits / continuation
 - Original goose model/prefab/installer and eight unrelated tracked edits were already uncommitted at entry. Preserve them. The checkpoint includes only this task's new revision assets/helper/reports and precise patches against the pre-existing untracked prefab/installer. Do not blanket-add the original goose or push unrelated work. The working prefab/installer are already updated locally; full goose publication waits for integration of its pre-existing baseline.
 - No Plastic update/checkin or GitHub push for this focused revision. Original workspace remains subject to batch033 Plastic safeguards.
 
-Evidence: AUTO_QA/Evidence/batch034. Private original snapshots and rejected takes: .codex/goose034. Accepted preview: goose-before-after.mp4.
+Evidence: AUTO_QA/Evidence/batch034. Private original snapshots and rejected takes: LOCAL_OUTPUT/goose034. Accepted preview: goose-before-after.mp4.

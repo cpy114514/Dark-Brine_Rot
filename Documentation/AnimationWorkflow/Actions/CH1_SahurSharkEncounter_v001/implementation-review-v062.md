@@ -21,7 +21,7 @@ The controller before this revision is preserved at
 Assets/Resources/Encounter/v062/PreviousSahurGameplay.controller. The original
 controller, FBX clips, rig, Avatar and walk/run/roll assets were not overwritten.
 
-Native verification in .codex/opening-optimization-20261012:
+Native verification in LOCAL_OUTPUT/opening-optimization-20261012:
 
 - light-animation-v062.json: PASS. Nine samples covering all three stationary
   clips match the original controller exactly across humanoid bone local

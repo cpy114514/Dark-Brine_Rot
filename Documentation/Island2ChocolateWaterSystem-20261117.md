@@ -55,8 +55,8 @@
 - 静态检查和截图：`Tools/InspectIsland2WaterSystem.cs` → `Validate` / `Capture` / `FloatingConfections`。
 - 隔离存档的 Play 检查：`VerifyIsland2WaterSystem.Prepare()` 和 `VerifyIsland2Audio.Prepare()`。
 - 完整重建装饰根后，再运行水系 Builder；水系 Builder 可反复使用。音效安装脚本已优先识别新的连接河道。
-- 原场景本地备份：`.codex/island2-water-system/before/Second Island.unity`。
-- 实际 Play 截图和数据：`.codex/island2-water-system/playtest/`。水流单独渲染比较图为 `*-surface-a.png` / `*-surface-b.png`。
-- 审计和地形数据：`.codex/island2-water-system/terrain.csv`、`route.csv`、`build.json`、`validation.json`。
+- 原场景本地备份：`LOCAL_OUTPUT/island2-water-system/before/Second Island.unity`。
+- 实际 Play 截图和数据：`LOCAL_OUTPUT/island2-water-system/playtest/`。水流单独渲染比较图为 `*-surface-a.png` / `*-surface-b.png`。
+- 审计和地形数据：`LOCAL_OUTPUT/island2-water-system/terrain.csv`、`route.csv`、`build.json`、`validation.json`。
 
 所有修改保留在当前工作区，没有提交或上传。原有无关改动被保留。

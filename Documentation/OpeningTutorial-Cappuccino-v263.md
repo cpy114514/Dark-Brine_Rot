@@ -23,6 +23,6 @@ Unity Editor 6000.3.23f1, using the existing Editor only. Compilation succeeded 
 - Final replay: 3,497 native 30 Hz frames, 3 confirmed cinematic contacts, 2 confirmed tutorial strikes, 70 HP at the end, no runtime errors. Contact sheet visually reviewed. Camera-rendered evidence does not include the screen-space overlay; tutorial prompts are also recorded as runtime beat text.
 - Existing campaign save was captured after explicitly saving the user's active play session and stopping it. It remained byte-identical throughout the isolated tests. Original five-scene workspace restored.
 
-Evidence: `.codex/tutorial-cap-v263/boss-result.json`, `acceptance.json`, `observation.json`, `opening-final/review.json`, and `tutorial-final-sheet.jpg`. The pilot replay caught the legacy timer bypass; its 11.45-second handoff is superseded by the final replay.
+Evidence: `LOCAL_OUTPUT/tutorial-cap-v263/boss-result.json`, `acceptance.json`, `observation.json`, `opening-final/review.json`, and `tutorial-final-sheet.jpg`. The pilot replay caught the legacy timer bypass; its 11.45-second handoff is superseded by the final replay.
 
 The existing uncommitted v262 animation/camera/contact changes and ProjectSettings changes were preserved. No commit, push or Windows build was requested for this pass. Native frame capture is a functional animation check, not an FPS benchmark.

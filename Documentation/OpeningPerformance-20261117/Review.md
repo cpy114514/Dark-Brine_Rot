@@ -25,7 +25,7 @@
 
 ## Unity 接入与原版留存
 
-Story1 场景里没有 PlayableDirector 或原生 Timeline 资产。开场由 `Story1OpeningDirector`、动画 PlayableGraph、鲨鱼采样和脚本相机调度。在既有资源缓存和动画图内接入新 Humanoid 片段 `CH1_SahurDeckFidget_v279`。船上木棍继续固定于右手骨骼，Sahur 的脚继续按真实甲板求支撑。Sahur 的原 Blender 工程、骨架和 v247 FBX 都留存。旧脚本和原版逐帧录像备份位于 `.codex/opening-performance-20261117/before-source` 与 `.codex/opening-performance-20261117/before`。
+Story1 场景里没有 PlayableDirector 或原生 Timeline 资产。开场由 `Story1OpeningDirector`、动画 PlayableGraph、鲨鱼采样和脚本相机调度。在既有资源缓存和动画图内接入新 Humanoid 片段 `CH1_SahurDeckFidget_v279`。船上木棍继续固定于右手骨骼，Sahur 的脚继续按真实甲板求支撑。Sahur 的原 Blender 工程、骨架和 v247 FBX 都留存。旧脚本和原版逐帧录像备份位于 `LOCAL_OUTPUT/opening-performance-20261117/before-source` 与 `LOCAL_OUTPUT/opening-performance-20261117/before`。
 
 修改集中在动作采样、姿势衔接和接触轨迹。保留剧情顺序、场景、角色、镜头调用和开场 0–5 的六个原切镜时刻。现有相机会继续跟随角色胸口或鲨鱼，构图会随姿势和模型的实际位置自然响应。冲击材质、船体碎裂和黑幕沿用原触发。
 

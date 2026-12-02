@@ -4,7 +4,7 @@ Status: read-only source/evidence review. The next take and bounds probe are pen
 
 ## Retained near-pass evidence
 
-Source: `.codex/encounter-redesign-20261017/sixteenth-rigging-15/near-pass.json`, `frames.json`, and auxiliary `near-pass-audit/top-004.png` / `side-004.png`.
+Source: `LOCAL_OUTPUT/encounter-redesign-20261017/sixteenth-rigging-15/near-pass.json`, `frames.json`, and auxiliary `near-pass-audit/top-004.png` / `side-004.png`.
 
 The 46 recorder rows contain 23 distinct diagnostic clocks (46.2253265–49.1586151). The intermediate frame repeats are cached values, not additional geometry samples. Three distinct clocks have negative conservative skull-envelope gaps. At clock 47.42531 (frames 1029–1030), the smallest gap is **−2.75610328 m**, exactly the skull capsule radius; its axis/triangle witness points coincide at approximately (1142.879, 3.626, 1124.031). Chest and hips envelope gaps there are +.5293 m and +.8991 m. The welded source topology reports closed and the diagnostic reports no inside uncertainty.
 
@@ -30,7 +30,7 @@ It records each native hero SkinnedMeshRenderer's renderer world/local bounds, s
 
 If native/baked bounds disagree substantially, explain and validate the vertex world space before changing clearance thresholds. If the same reconstruction pattern is wrong for the hero, audit the shark Contact reconstruction too; do not assume the error affects only the three-region diagnostic.
 
-Minimal follow-up actual mesh confirmation is outlined in `.codex/encounter-redesign-20261017/mesh-confirmation-plan-v217.md`: save same-frame posed native meshes around the worst sample; test actual triangle/triangle crossings with tolerance and actual-vertex containment against reliable closed topology; retain triangle IDs/witness points; distinguish capsule empty-space overlap from demonstrated rendered-surface interpenetration.
+Minimal follow-up actual mesh confirmation is outlined in `LOCAL_OUTPUT/encounter-redesign-20261017/mesh-confirmation-plan-v217.md`: save same-frame posed native meshes around the worst sample; test actual triangle/triangle crossings with tolerance and actual-vertex containment against reliable closed topology; retain triangle IDs/witness points; distinguish capsule empty-space overlap from demonstrated rendered-surface interpenetration.
 
 ## Water source review after parent corrections
 

@@ -10,7 +10,7 @@ For every completed change affecting animation, swimming, wreck buoyancy or thei
 6. Check normal and low render rates, pause, water/ground admission and held unconscious float as applicable. Simulation-clock captures are functional evidence, not a performance benchmark.
 7. Stop the diagnostic run, preserve its test save separately, restore the protected latest human save, and verify its hash. Keep the existing rig, Avatar, source/history and unsubmitted work. Do not commit/push.
 
-Current reusable tools: `Tools/ReviewFloatSwimV211.cs`, `Tools/TraceSharkSwimV211.cs`, `Tools/AnimationPipeline/encode_float_swim_v211.py`. Tool C# runs ephemerally via the live Editor's `run_script`; it is outside Assets. Outputs are in `.codex/chase-entry-20261014/<take>/`. The JSON records actual frame clocks, including admission and exits; use these clocks for review sheets rather than assuming every last frame belongs to the main fight.
+Current reusable tools: `Tools/ReviewFloatSwimV211.cs`, `Tools/TraceSharkSwimV211.cs`, `Tools/AnimationPipeline/encode_float_swim_v211.py`. Tool C# runs ephemerally via the live Editor's `run_script`; it is outside Assets. Outputs are in `LOCAL_OUTPUT/chase-entry-20261014/<take>/`. The JSON records actual frame clocks, including admission and exits; use these clocks for review sheets rather than assuming every last frame belongs to the main fight.
 
 For paired reviews, pass the capture directory containing `review.json` and the numbered view frames to the [paired review encoder](../../Tools/AnimationPipeline/encode_paired_review.py).
 

@@ -44,7 +44,7 @@ Weapon detection now samples the entire moving club, including the middle, rathe
 
 ## Actual verification
 
-Artifacts: `.codex/combat-feel-20261018/`.
+Artifacts: `LOCAL_OUTPUT/combat-feel-20261018/`.
 
 - `tests.json`: 19 native Editor checks, including actual mouse combo/charge input, miss, heavy contact, attack-layer stop, Ctrl charge/recovery cancels, blocked/armored/dead results, overlapping stops, ownership/disable restoration, unchanged global time, and exact camera return. Native footage samples were rendered from the gameplay camera. A miss by an individual combo stage is preserved when the weapon does not contact the target.
 - `contracts.json`: 8 additional checks. A thin target crossing the middle of a fast sweep takes exactly one hit across repeated scans and multiple hurtboxes; a new swing can hit again. Manual Cappuccino posing remains visually held, repeated Nailong recoil stays bounded, and pause/mute/ownership cleanup pass.

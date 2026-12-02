@@ -14,7 +14,7 @@ Only production source changed in this request: `Assets/Scripts/Story/Chapter1/S
 
 ## Actual evidence
 
-Artifacts: `.codex/finale-admission-20261014/`. `Tools/ReviewFinaleAdmission20261014.cs` loads Story1 in the existing Play Mode, initiates the real fracture, leaves the actor and debris to normal gameplay physics, and waits for production takeover. Fixed-step recordings are functional evidence, not measured game FPS.
+Artifacts: `LOCAL_OUTPUT/finale-admission-20261014/`. `Tools/ReviewFinaleAdmission20261014.cs` loads Story1 in the existing Play Mode, initiates the real fracture, leaves the actor and debris to normal gameplay physics, and waits for production takeover. Fixed-step recordings are functional evidence, not measured game FPS.
 
 | Run | Result |
 |---|---|
@@ -27,6 +27,6 @@ Artifacts: `.codex/finale-admission-20261014/`. `Tools/ReviewFinaleAdmission2026
 
 ## Protection and current state
 
-**NEW human save authority:** at this request's start the save was already newer than DA0. SHA256 **853AB760C2638AA1AE0300DF8C3676299FFEC1ABE3CC8F440960612B878E91BD**, `.codex/finale-admission-20261014/save-before.json`. Each diagnostic save was preserved separately; this fresh snapshot was restored AFTER each confirmed Stop, including the final alternate run. Never restore earlier DA0/AB/51C snapshots over it; preserve any newer human progress on subsequent turns.
+**NEW human save authority:** at this request's start the save was already newer than DA0. SHA256 **853AB760C2638AA1AE0300DF8C3676299FFEC1ABE3CC8F440960612B878E91BD**, `LOCAL_OUTPUT/finale-admission-20261014/save-before.json`. Each diagnostic save was preserved separately; this fresh snapshot was restored AFTER each confirmed Stop, including the final alternate run. Never restore earlier DA0/AB/51C snapshots over it; preserve any newer human progress on subsequent turns.
 
 Compilation completed without errors. Own tests/recorders have ended. Existing sole Editor stopped; no scene saves, checkin/push, new Editor/Player or network changes. Full broader animation objective remains incomplete as above and v208; continue from this source, not a pre-admission or pre-camera backup.

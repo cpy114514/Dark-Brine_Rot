@@ -4,7 +4,7 @@
 
 Current native trial: `RunReviewV199` is RUNNING in the sole Unity Editor 6000.3.23f1, PID16920, Pipeline7800. This Editor was opened only after process inventory and Editor.log confirmed that the former Editor22012 had exited. No second Editor or standalone Player was launched. Do not duplicate the recording or edit Assets before it finishes.
 
-The original human save at this continuation's start was SHA256 DA0FFBB38D301E72633F8830CCACCD5DA78F6A658E93CFF77822E7D791D20E84. Authority: `.codex/animation-continuation-20261014/save-before.json`. Preserve any genuinely newer human progress. Diagnostic saves185–196 were retained separately, and this original was restored after each confirmed stop. Restore it again AFTER stopping199 before any yield. Never restore older AB/51C snapshots.
+The original human save at this continuation's start was SHA256 DA0FFBB38D301E72633F8830CCACCD5DA78F6A658E93CFF77822E7D791D20E84. Authority: `LOCAL_OUTPUT/animation-continuation-20261014/save-before.json`. Preserve any genuinely newer human progress. Diagnostic saves185–196 were retained separately, and this original was restored after each confirmed stop. Restore it again AFTER stopping199 before any yield. Never restore older AB/51C snapshots.
 
 ## Active changes and measured limits
 
@@ -23,7 +23,7 @@ Native189 current controls PASS: actual released original thin hull isolated onl
 
 ## Full runs and acceptance
 
-Artifacts are `.codex/animation-continuation-20261014/`.
+Artifacts are `LOCAL_OUTPUT/animation-continuation-20261014/`.
 
 Original171/097 baseline185: full625frames,4hero/1shark, reversal missed1.075m, others<=46.839mm; feet1.236mm/slide1.263mm. All four movies encoded and key sheet inspected; foreground timber hides action around11s. It predates the CPU budget.
 

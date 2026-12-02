@@ -24,7 +24,7 @@ The initial `island-before/` setup interrupted arrival without fully releasing i
 - **32 contracts pass** in `Tools/TestNailongReadabilityV229.cs`, including the new radius assertion plus the prior single-release,10/30/60Hz ballistic hit, thin-wall sweep, duplicate-hit, interruption, jumpable-ring, cue-mapping and pool-reuse checks.1000 warm projectile/visual updates still allocate0 managed bytes.
 - Both shaders report **zero compiler messages**, and the final Console has **zero errors**. Production-source whitespace checks pass.
 
-Evidence: `.codex/nailong-readability-20261020/`. `summary.json` records native framing, health and projected diameter. `Nailong_Readability_v229.mp4` is encoded directly from the revised native frames, at10fps sampling; this sampling rate is not a measurement of game FPS. No synthesized/interpolated frames are used.
+Evidence: `LOCAL_OUTPUT/nailong-readability-20261020/`. `summary.json` records native framing, health and projected diameter. `Nailong_Readability_v229.mp4` is encoded directly from the revised native frames, at10fps sampling; this sampling rate is not a measurement of game FPS. No synthesized/interpolated frames are used.
 
 This turn does not replace other attack animations or repeat low-end hardware, release-build, extended multi-boss or all-weather testing. The no-scene-texture fallback was strengthened in the shader, but its prior isolated v228 render checks were not repeated in the island recording. The source now provides stronger defaults; do not rerun the v228 installer to reset the materials to its old faint settings.
 

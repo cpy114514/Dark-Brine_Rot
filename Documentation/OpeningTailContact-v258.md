@@ -26,7 +26,7 @@ exit planning are unchanged.
 - Corrected complete Editor replay at 30 simulation Hz: 2,669 frames; two real
   tutorial hits; three film contacts; tail hit, airborne motion, splash and
   unconscious drift all observed. Final tail gap 5.56 mm; 70 HP; no runtime errors.
-- Evidence: `.codex/tail-fix-v258/before.json` and `precise-30.json`.
+- Evidence: `LOCAL_OUTPUT/tail-fix-v258/before.json` and `precise-30.json`.
 - Actual Windows x64 Mono release replay at 60 simulation Hz: 5,267 frames,
   two tutorial hits and three film contacts; tail registered once at a 3.30 mm
   gap, followed by flight, splash and drift; 70 HP; zero runtime errors.
@@ -43,7 +43,7 @@ exit planning are unchanged.
   devices are now isolated inside the replay process and pause/menu state is
   logged; the replacement full replay completed with no menus open. Production
   pause behavior was not changed.
-- Windows report: `.codex/tail-fix-v258/tail-review-v258-60b.json`; images in
+- Windows report: `LOCAL_OUTPUT/tail-fix-v258/tail-review-v258-60b.json`; images in
   `windows-images/`; build report and assembly fingerprint in the same folder.
   The human save's SHA-256 remained identical before/after standalone testing.
 - Final artifact:

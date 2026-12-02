@@ -24,4 +24,4 @@ campaign save. Final Play Mode result: 8 m/s sailing; pause data unchanged;
 old wake expires after stopping; no shader errors; no new console exceptions.
 Render capture overhead is not a gameplay performance measurement.
 
-Preview and before/after images: .codex/ship-foam-20261007/.
+Preview and before/after images: LOCAL_OUTPUT/ship-foam-20261007/.

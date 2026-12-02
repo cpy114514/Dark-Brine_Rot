@@ -2,7 +2,7 @@
 
 本地归档路径相对于项目根目录。
 
-后续重做已保存到同一 Prefab。下面保留首次摆放的证据，现行构图、数量和路线验证见 沉船重做记录（`.codex/island-shipwreck-redesign-20261107/review.md`）。
+后续重做已保存到同一 Prefab。下面保留首次摆放的证据，现行构图、数量和路线验证见 沉船重做记录（`LOCAL_OUTPUT/island-shipwreck-redesign-20261107/review.md`）。
 
 ## 实际修改
 
@@ -18,7 +18,7 @@
 
 主船首保留原船的船锚、栏杆、甲板和弯曲船壳，使用原来的拼接关系，整体倾斜并将下部埋入沙地/浅水。附近有脱落的船壳、甲板、木制细节和潮线碎片簇，搭配原有礁石、碎石、漂木与海藻。干湿变化来自现有海岸湿沙、潮线和局部入水高度，没有改色原船材质，也没有新增贴图或全局特效。
 
-首轮实机检查发现两类问题，已小步修正：散落甲板过长且翘离沙面，改用更小的原始碎片并分簇贴地；一块船壳在北侧视角呈现竖直大矩形，改用原甲板碎片并调整邻近船壳埋深。过程截图保留在 `.codex/island-shipwreck-20261107/first-review`、`second-review`、`third-review`。
+首轮实机检查发现两类问题，已小步修正：散落甲板过长且翘离沙面，改用更小的原始碎片并分簇贴地；一块船壳在北侧视角呈现竖直大矩形，改用原甲板碎片并调整邻近船壳埋深。过程截图保留在 `LOCAL_OUTPUT/island-shipwreck-20261107/first-review`、`second-review`、`third-review`。
 
 ## 资产来源与故事一致性
 
@@ -28,7 +28,7 @@
 - 岛上直接复用上述网格、子碎片和 `Props/Ship/Materials/acmat_*.mat` 共享材质，采用开场船体 `.lossyScale * .01 = 2` 的构件尺度。没有重新建模整艘船，也没有复制开场的运动、战斗或浮力组件。
 - 岛上原先少量 `Island1Decoration` 船木仍保留；新地标使用原船材质，不替换那些旧构图数据。
 
-开场场景、原船、碎片库及其依赖的文件哈希在修改前记录，交付时核对；没有保存或修改 Story1。源列表和哈希见 `.codex/island-shipwreck-20261107/fragments.json`、`opening-source-hashes.json`。
+开场场景、原船、碎片库及其依赖的文件哈希在修改前记录，交付时核对；没有保存或修改 Story1。源列表和哈希见 `LOCAL_OUTPUT/island-shipwreck-20261107/fragments.json`、`opening-source-hashes.json`。
 
 ## 实机画面
 
@@ -70,4 +70,4 @@ Unity 6000.3.23f1 / URP / NVIDIA RTX 4060；Environment + Lighting 的 Editor Pl
 
 本轮没有修改天空、云、Bloom、草地提交或内存稳定性代码。先前 199 个装饰实体碰撞保留，新地标另有 18 个。云采样噪声/条纹复查及既有 Editor Graphics Ring Buffer 警告仍是独立事项，未将本次沉船摆放当作它们的修复。
 
-完整证据：`.codex/island-shipwreck-20261107/`。没有删除旧场景、历史证据或用户文件。
+完整证据：`LOCAL_OUTPUT/island-shipwreck-20261107/`。没有删除旧场景、历史证据或用户文件。

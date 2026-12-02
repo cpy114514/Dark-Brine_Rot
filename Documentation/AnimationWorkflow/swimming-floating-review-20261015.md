@@ -13,7 +13,7 @@ Targeted swimming/buoyancy repairs implemented and recorded in the original runn
 
 ## Actual consecutive Unity recordings
 
-All artifacts: `.codex/chase-entry-20261014/<take>/`. Each has the full game-camera MP4, original consecutive frames/clock mapping, result/hydro/heading JSON and source hashes. The low-rate take also has front, side and three-quarter movies plus a five-second isolated unconscious-float fixture. That fixture suppresses the automatic shore fade; it is not evidence of a five-second visible pause in the normal story. The30Hz run uses natural water admission and the random combat deadline; the10Hz run explicitly places the actor on an existing dry mesh before normal admission. No boards are fabricated/repositioned for a shot.
+All artifacts: `LOCAL_OUTPUT/chase-entry-20261014/<take>/`. Each has the full game-camera MP4, original consecutive frames/clock mapping, result/hydro/heading JSON and source hashes. The low-rate take also has front, side and three-quarter movies plus a five-second isolated unconscious-float fixture. That fixture suppresses the automatic shore fade; it is not evidence of a five-second visible pause in the normal story. The30Hz run uses natural water admission and the random combat deadline; the10Hz run explicitly places the actor on an existing dry mesh before normal admission. No boards are fabricated/repositioned for a shot.
 
 | Take | Full20.8s | All6 real contacts | Max gap mm | Foot mm | Slide mm | Standing chest min above water m |
 | --- | --- | --- | --- | --- | --- | --- |

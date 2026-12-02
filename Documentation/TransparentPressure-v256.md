@@ -18,7 +18,7 @@ Inspector controls expose visibility and impact lifetime. Existing combat profil
 
 ## Verification record
 
-Evidence, backups and previous pending-source hashes are under `.codex/pressure-vfx-v256/`. The current human Play session was saved before compilation and its campaign/save bytes are retained for restoration. The native fixture uses the existing Editor, a save-excluded actor and real queued movement/charge/fire input, then resolves confirmed hits against a test damage receiver. Test results, image comparisons and remaining limits are appended after execution.
+Evidence, backups and previous pending-source hashes are under `LOCAL_OUTPUT/pressure-vfx-v256/`. The current human Play session was saved before compilation and its campaign/save bytes are retained for restoration. The native fixture uses the existing Editor, a save-excluded actor and real queued movement/charge/fire input, then resolves confirmed hits against a test damage receiver. Test results, image comparisons and remaining limits are appended after execution.
 
 `native-60-02/result.json` passes 43 assertions over 1,397 native frames at a fixed 60 Hz. It rechecks the preceding moving charge / partial blade rush / rifle input behavior, then verifies actual rush and jump-chop landing hooks, resolved light/heavy/blocked contacts and their damage, exactly one light/block front versus two heavy fronts, zero actor particle systems, same-frame and sustained-hit bounds, unchanged renderer instances, expiry, pause, disable cleanup, far culling, visibility zero, missing-scene-texture fallback, and successful referenced shader compilation. Pause did not advance wave lifetime; no new effect objects were created by the stress bursts.
 

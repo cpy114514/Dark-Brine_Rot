@@ -1,6 +1,6 @@
 # Read-only integrated review — v002
 
-2026-10-18, America/Vancouver. Stage: BLOCKING. Take: `.codex/encounter-redesign-20261017/twelfth-v215-30/`, 2642 consecutive actual-camera frames, capture rate30, Finished. Runtime now includes v215 overhead/prone/getup, corrected climb timing/facing and catch handoff, revised crush/prone cameras and real-mesh water exit/drift avoidance. Design remains `redesign-20261017.md`.
+2026-10-18, America/Vancouver. Stage: BLOCKING. Take: `LOCAL_OUTPUT/encounter-redesign-20261017/twelfth-v215-30/`, 2642 consecutive actual-camera frames, capture rate30, Finished. Runtime now includes v215 overhead/prone/getup, corrected climb timing/facing and catch handoff, revised crush/prone cameras and real-mesh water exit/drift avoidance. Design remains `redesign-20261017.md`.
 
 Read-only review of actual PNGs, `frames.json`, `result.json` and current runtime. No Unity/Blender calls or runtime edits. Images were inspected as stills/consecutive selected frames, not claimed as normal-speed MP4 playback. This review supersedes v001 only for corrections actually observed in this take. Frame numbers are PNG indices; `clock` is cumulative encounter simulation time, including slow-motion effects and excluding tutorial waiting.
 

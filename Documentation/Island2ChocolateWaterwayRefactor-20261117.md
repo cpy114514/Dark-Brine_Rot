@@ -4,7 +4,7 @@
 
 河面的流纹现在按烘焙的沿程时间向下游移动。湖口使用固定出流方向，岸边保留低速回流。北崖瀑布沿真实崖面加速，到了外缘分成三股落入云层。沿用现有河床、浅滩和接触数据。
 
-新版正式场景的四段固定机位录像位于 `.codex/chocolate-motion/island2-chocolate-flow.mp4`，依次为湖口、河弯、瀑布侧面和下段分流。修订前的场景与 Shader 备份同在 `.codex/chocolate-motion/`。下文的独立构建帧时间属于西谷水系的初次重构。
+新版正式场景的四段固定机位录像位于 `LOCAL_OUTPUT/chocolate-motion/island2-chocolate-flow.mp4`，依次为湖口、河弯、瀑布侧面和下段分流。修订前的场景与 Shader 备份同在 `LOCAL_OUTPUT/chocolate-motion/`。下文的独立构建帧时间属于西谷水系的初次重构。
 
 ## 西谷水系初次重构
 
@@ -16,6 +16,6 @@
 
 ## 工作区与证据
 
-- 正式场景为 `Assets/Scenes/Second Island/Second Island.unity`。候选场景位于同目录的 `Waterway Preview` 文件夹。旧正式场景的回退副本位于 `.codex/chocolate-rebuild/Second Island.before.unity`。
+- 正式场景为 `Assets/Scenes/Second Island/Second Island.unity`。候选场景位于同目录的 `Waterway Preview` 文件夹。旧正式场景的回退副本位于 `LOCAL_OUTPUT/chocolate-rebuild/Second Island.before.unity`。
 - Unity CLI 原生工具为 `Tools/RebuildIsland2ChocolateWaterway.cs`。实机输入与隔离存档检查入口为 `Tools/VerifyIsland2ChocolateWaterway.cs` 的 `Run` 和 `Saves`。
-- `.codex/chocolate-rebuild/waterway-preview.mp4` 依次展示湖口、河弯和瀑布侧面。独立 Windows 构建在 RTX 4060、D3D11、1280×720、关闭垂直同步与帧率上限的条件下，从相同机位各采样 180 帧。新版中位帧时间是湖口 4.13 ms、北崖 4.43 ms，旧版是 3.93 ms、4.15 ms。采样器未返回独立 GPU 帧时间。
+- `LOCAL_OUTPUT/chocolate-rebuild/waterway-preview.mp4` 依次展示湖口、河弯和瀑布侧面。独立 Windows 构建在 RTX 4060、D3D11、1280×720、关闭垂直同步与帧率上限的条件下，从相同机位各采样 180 帧。新版中位帧时间是湖口 4.13 ms、北崖 4.43 ms，旧版是 3.93 ms、4.15 ms。采样器未返回独立 GPU 帧时间。

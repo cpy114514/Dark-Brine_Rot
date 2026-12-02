@@ -37,7 +37,7 @@ scoped improvement in reaching the last strikes. Changing CPU timing changes
 floating layouts even with the same scatter seed, so these runs are not a
 controlled before/after comparison. No enlarged hitboxes or invented reactions.
 
-Native reports are in .codex/opening-optimization-20261012/: native-profile-v071-normal.json,
+Native reports are in LOCAL_OUTPUT/opening-optimization-20261012/: native-profile-v071-normal.json,
 native-profile-v072-normal.json, native-profile-v073-normal.json,
 native-profile-v074-normal.json and matching entry-observer files. Full latest
 four-view native-paired-v074 capture and ending-v074 observation are running;

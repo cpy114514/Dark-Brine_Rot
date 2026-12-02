@@ -24,6 +24,6 @@ Native v110 actual-water diagnostic PASS for this layout:
 
 Detailed outputs native-profile-v110.json/pose-motion-v110.json/solid-stages-v110.json. Source backups pre-contact-adaptation under backups/v110. Compilation PASS.
 
-Natural ship-tail verification using versioned Tools/VerifyShipImpactV109.cs is next in the original Editor (Play requested; validate actual isPlaying before Start). Its outputs will use .codex/ship-tail-strike-v109 without overwriting earlier ship evidence. No Asset edits while tests/recording/build run.
+Natural ship-tail verification using versioned Tools/VerifyShipImpactV109.cs is next in the original Editor (Play requested; validate actual isPlaying before Start). Its outputs will use LOCAL_OUTPUT/ship-tail-strike-v109 without overwriting earlier ship evidence. No Asset edits while tests/recording/build run.
 
 After confirmed stopped v110, diagnostic save backed up save-after-v110-native.json and authoritative AB575 restored. Preserve original rigs/Avatar/history, controllers/lights/locomotion/old-left-attacks/throw064, mobile charge, no surfing/audio, real wreck, blackwhiteUI/colour images and ending. No commits/pushes/additional Editor. Whole objective remains incomplete pending multiple-layout/art/new-hop/whole-opening independent FPS review.

@@ -1,6 +1,6 @@
 # Sahur pose revision v215 — BLOCKING review
 
-Review date: 2026-10-18, America/Vancouver. Reviewer: Codex animation review.
+Review date: 2026-10-18, America/Vancouver. Review type: automated animation review.
 Production design and human authorization:
 `Documentation/AnimationWorkflow/Actions/CH1_SahurSharkEncounter_v001/redesign-20261017.md`
 and the user's “可以，那开始做吧”, followed by “继续制作”. This is stage

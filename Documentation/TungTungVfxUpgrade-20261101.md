@@ -29,14 +29,14 @@ Asset Store 的 Cinematic Explosions FREE 与 Distortion Shockwaves VFX 均未�
 
 ## 原生验证
 
-最终连续记录位于 `.codex/vfx050/final`：
+最终连续记录位于 `LOCAL_OUTPUT/vfx050/final`：
 
 - `TungTung-VFX-Native.mp4`：403 张原生帧，30 fps，13.43 秒；包含棍击、蓄力、重击、双刀、旋转、正式爆炸入口和 Capri 原生硬直尘烟调用。
 - `result.json`：18 项检查通过；连续记录期间 Error / Exception / Assert 为 0。
-- `.codex/vfx050/acceptance.json`：22 项专项检查通过，覆盖真实碎屑碰撞、6 组上限、每帧限流、不同材质的深度/颜色复制需求、拥有者清理、暂停、网格构造及四个 Shader。
-- `.codex/vfx050/occlusion/result.json`：完整不透明遮挡墙前后画面逐通道差异为 0；比较关闭临时反射灯，避免把合法受光变化误判为穿透。
-- `.codex/vfx050/angles-final`：四个方向原生检查，另有旧体积 Shader / 当前体积 / 混合层组件对照；不是另一段完整战斗录像。
-- `.codex/vfx050/reload`：重载前后均为一个全局池、6 组碎屑、一个共享辅助烟网格、玩家 3 个武器/蓄力节点。`worldMeshes` 仅计当前绑定到 MeshFilter 的不同网格；重载后尚未再次绑定轻击网格时可少 1，不是全部分配量。
+- `LOCAL_OUTPUT/vfx050/acceptance.json`：22 项专项检查通过，覆盖真实碎屑碰撞、6 组上限、每帧限流、不同材质的深度/颜色复制需求、拥有者清理、暂停、网格构造及四个 Shader。
+- `LOCAL_OUTPUT/vfx050/occlusion/result.json`：完整不透明遮挡墙前后画面逐通道差异为 0；比较关闭临时反射灯，避免把合法受光变化误判为穿透。
+- `LOCAL_OUTPUT/vfx050/angles-final`：四个方向原生检查，另有旧体积 Shader / 当前体积 / 混合层组件对照；不是另一段完整战斗录像。
+- `LOCAL_OUTPUT/vfx050/reload`：重载前后均为一个全局池、6 组碎屑、一个共享辅助烟网格、玩家 3 个武器/蓄力节点。`worldMeshes` 仅计当前绑定到 MeshFilter 的不同网格；重载后尚未再次绑定轻击网格时可少 1，不是全部分配量。
 
 录制使用真实玩家预制体、原有攻击动画、虚拟手柄与带实际 `Health` 的训练柱，位于第一岛原有 Environment + Lighting 中。附近 AI 暂停，训练柱切换响应材质覆盖木材/金属分支。Capri 调用验证原生演出入口，**不能代替完整 Boss 交战验收**。测试对象不保存，没有另存展示场景。
 
@@ -48,12 +48,12 @@ Asset Store 的 Cinematic Explosions FREE 与 Distortion Shockwaves VFX 均未�
 
 主要入口：`Assets/Resources/Combat/BrineVfxStyle.asset`。`smokeDetailOpacity` 控制辅助烟层；`heatRefraction` 和 `heatRefractionPixels` 控制热折射。深度仅在需要时租用；颜色复制仅用于活跃热体积，随后恢复原相机选项。已修复将唯一 PC 档的索引 0 错当成低画质的逻辑。
 
-源码及风格资源的原始副本在 `.codex/vfx050/rollback`，保留任务开始前已有的未提交更改，没有用仓库 HEAD 覆盖用户工作。关闭本项目 Unity 编辑器后，执行 `python Tools/RestoreBrineVfx050.py` 查看清单；加 `--apply` 执行。工具检查本轮文件哈希，遇到后续改动即拒绝覆盖，只恢复本轮备份和移除本轮新增文件。清单：`.codex/vfx050/installed-files.json`。
+源码及风格资源的原始副本在 `LOCAL_OUTPUT/vfx050/rollback`，保留任务开始前已有的未提交更改，没有用仓库 HEAD 覆盖用户工作。关闭本项目 Unity 编辑器后，执行 `python Tools/RestoreBrineVfx050.py` 查看清单；加 `--apply` 执行。工具检查本轮文件哈希，遇到后续改动即拒绝覆盖，只恢复本轮备份和移除本轮新增文件。清单：`LOCAL_OUTPUT/vfx050/installed-files.json`。
 
 未提交、推送或发布构建。
 
-测试后恢复第二岛原场景和实体键鼠，存档及其备份与任务开始前逐字节一致。恢复场景前，第一岛两个带脏标记的内存场景以副本保存到 `.codex/vfx050/workspace-recovery`；没有覆盖原场景文件。治疗包偏好恢复到本轮开始时的值。
+测试后恢复第二岛原场景和实体键鼠，存档及其备份与任务开始前逐字节一致。恢复场景前，第一岛两个带脏标记的内存场景以副本保存到 `LOCAL_OUTPUT/vfx050/workspace-recovery`；没有覆盖原场景文件。治疗包偏好恢复到本轮开始时的值。
 
 两次早期改动前连续录制被同项目另一个任务的脚本重载中断，未作为有效前后对比。最终的 `angles-final/baseline-volume.png` 只比较同镜头、同时间的旧体积 Shader，不能冒充完整的旧版战斗录像。`hybrid-a` 是较早的有效迭代；交付以 `final` 为准。
 
-交付复核：`.codex/vfx050/delivery.json`；最终实现/导入资源 44 个文件的哈希在 `.codex/vfx050/source-sha256.json`。恢复工作区后再次核对，验证过的实现与资源未发生变化。
+交付复核：`LOCAL_OUTPUT/vfx050/delivery.json`；最终实现/导入资源 44 个文件的哈希在 `LOCAL_OUTPUT/vfx050/source-sha256.json`。恢复工作区后再次核对，验证过的实现与资源未发生变化。

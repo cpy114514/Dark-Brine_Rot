@@ -10,7 +10,7 @@ Actual native original-rig comparison PASS across 91 samples for both Actions: 1
 
 Active `EncounterShark.controller` now references the new tail and ship-smash clips. `Assets/Resources/Encounter/v097/PreviousEncounterShark.controller` preserves the previous controller; installer already ran, never rerun over this backup. Original rig/Avatar, bite v078, locomotion, original left attacks and throw v064 are unchanged.
 
-Source: `ArtSource/Encounter/v097/shark-tail-inertia-v097.blend`; source audit/review and FBX export manifests alongside it. Native comparison: `.codex/opening-optimization-20261012/tail-import-v097.json`.
+Source: `ArtSource/Encounter/v097/shark-tail-inertia-v097.blend`; source audit/review and FBX export manifests alongside it. Native comparison: `LOCAL_OUTPUT/opening-optimization-20261012/tail-import-v097.json`.
 
 ## Actual v096 four-view review and newly found defects
 

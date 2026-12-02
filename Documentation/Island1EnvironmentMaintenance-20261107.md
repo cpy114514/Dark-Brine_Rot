@@ -25,11 +25,11 @@
 - 基础及局部生态：每个 species 各自的 lodStart/lodEnd/drawDistance/shadowDistance；同一个实例矩阵用于近远。不要把它们又注册进 WorldPerformanceManager 的普通 MeshRenderer 入口。
 - 普通旧草：WorldPerformanceManager 使用库细节/等价紧凑顶点布局，原 MeshRenderer 在实例化时 forceRenderingOff，避免双画；退出 Play 恢复原材质、网格、可见性和 LOD。VerifiedGrass 的完整近布局及空间淡出修复保留。
 - 原 `Whole Island Grass Cover`、`Matched Density Grass Cover`、`Normal Island Grass Cover`、`Denser Normal Grass Cover` 和八个 GrassVegetationMix 根当前均 inactive。本轮未将它们当成重复显示，也没有删除。627 张 ground_close_04 Renderer 原本已 disabled，继续保持。
-- 本轮额外停用 473 个大型 Grass_Stems 模板 Renderer，以及 481 个偏青的 Forest001 / Grass_12 模板 Renderer：包围盒宽度超过 3m，并且同区域已经有至少 12 个现有草甸实例。两类分别保留 154 / 146 个覆盖不足的模板。仅写入实例 Renderer.enabled 覆盖，原模型、层级、变换与碰撞不变。完整对象及覆盖计数在 `.codex/environment-unification-20261107/legacy-patch-plan.json` 与 `cyan-patch-plan.json`，不要批量启用旧草根。
+- 本轮额外停用 473 个大型 Grass_Stems 模板 Renderer，以及 481 个偏青的 Forest001 / Grass_12 模板 Renderer：包围盒宽度超过 3m，并且同区域已经有至少 12 个现有草甸实例。两类分别保留 154 / 146 个覆盖不足的模板。仅写入实例 Renderer.enabled 覆盖，原模型、层级、变换与碰撞不变。完整对象及覆盖计数在 `LOCAL_OUTPUT/environment-unification-20261107/legacy-patch-plan.json` 与 `cyan-patch-plan.json`，不要批量启用旧草根。
 
 ## 资源关系和历史工具
 
-实际依赖快照在 `.codex/environment-unification-20261107/dependencies.json`：由 AssetDatabase.GetDependencies 检查已启用构建场景、两份生态数据、当前草数据及 Resources 库。当前这些共享环境材质的序列化构建场景使用者为 Environment；还要考虑运行时代码及未来工具，不能据此删资源。
+实际依赖快照在 `LOCAL_OUTPUT/environment-unification-20261107/dependencies.json`：由 AssetDatabase.GetDependencies 检查已启用构建场景、两份生态数据、当前草数据及 Resources 库。当前这些共享环境材质的序列化构建场景使用者为 Environment；还要考虑运行时代码及未来工具，不能据此删资源。
 
 - `Tools/BuildIslandEcology074.cs` 生成的 `IslandEcology074/Ecology.asset` 与植物网格/贴图仍是当前全岛 bake 的上游输入，**不是废弃资源**。
 - `NaturalGrassScatter068/Scatter.asset` 是当前 bake 的候选位置输入，虽然现场 scatter 已指向 Island1Realism，仍不能删除。
@@ -37,7 +37,7 @@
 - `Tools/BuildIslandWoodland.cs` 是当前树资产的生成入口；`Tools/ExpandIslandDecoration.cs` 是局部构图初建工具，Build 会拒绝覆盖已存在的编辑层，日常编辑应使用标记 Bake。
 - WholeIslandGrassCover / IslandGrassVisualRepair / GrassPlacementTools 和数字版本 Grass027/028/032/068 等是早期草地构建、试验或修复入口。判断依据是它们指向旧输出或 inactive 草层，当前运行时不调用它们；部分输出仍被 Resources 库、Prefab、候选数据或其他旧工具引用。保留接口和资产，使用前审查其 SetActive/写入路径，不能与现有主 bake 叠加执行。
 - `Tools/BuildGrassRenderMeshesV226.cs` 属于当前性能库的维护工具，校验紧凑顶点布局的几何/法线/UV/索引等价，不能作为历史垃圾清掉。
-- `.codex` 下的相机、快照和临时对比脚本是证据，不进入玩家构建；没有删除、迁移或重命名任何旧资源。
+- `LOCAL_OUTPUT` 下的相机、快照和临时对比脚本是证据，不进入玩家构建；没有删除、迁移或重命名任何旧资源。
 
 ## 推荐顺序
 

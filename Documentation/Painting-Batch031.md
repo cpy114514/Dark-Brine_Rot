@@ -48,7 +48,7 @@ Original five First Island scenes are restored clean/stopped, timeScale1, zero o
 
 The build helper restored flags, original preloaded assets, ProjectSettings bytes and the known build-generated unused duck texture alias through native APIs; all four cleanup checks pass. No authored scene, model, UV, skeleton, original clip, collider or original material was rewritten. Existing full grass layout, large ducks, wave UI, comic styles and pixel mode remain.
 
-Tools are `Tools/Art031.cs` / `Tools/BuildArt031.cs`. Their ignored `.codex/art031` root stores immutable snapshots, intermediate takes and the binary; do not reuse old snapshots or rerun completed unique labels. Evidence/proof contains only selected native images/results, never saves/private preferences/cache files.
+Tools are `Tools/Art031.cs` / `Tools/BuildArt031.cs`. Their ignored `LOCAL_OUTPUT/art031` root stores immutable snapshots, intermediate takes and the binary; do not reuse old snapshots or rerun completed unique labels. Evidence/proof contains only selected native images/results, never saves/private preferences/cache files.
 
 Only this batch's manifest is checkpointed/synced. Local Plastic remains212 with older published pending patches and unrelated checkouts; independent cs213 stays unimported/untested. Use a scoped shelveset/server-side merge, never update this pending workspace. Next: actual gameplay/encounter readability and a qualified standalone cost measurement of the full grass plus painterly shaders.
 

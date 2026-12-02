@@ -35,4 +35,4 @@
 - 两次早期标题相机验证未通过，分别暴露未标记相机和缺失 URP 数据的问题；修复后完成上述最终验证，不将早期结果计为通过。
 - 测试后原 PlayerPrefs、五个场景工作区与存档内容均已核对恢复。已知植物 Prefab 缺失日志仍在，不属于本功能新增问题。本轮没有创建或替换独立 Player 安装包。
 
-实现：`Assets/Game/Prefabs/UI/SettingsMenu/Scripts/PauseSettingsMenu.cs`。显式测试工具：`Tools/VerifyFirstRunSettings.cs`（位于 Assets 外，不随游戏打包）。最新本地证据位于 `.codex/far-view-settings-20261102/`，包括 `fixture-result.json`、`fresh-launch.json`、`returning-launch.json` 和 `state-integrity.json`。最初 85% 预设的历史证据保留在 `.codex/first-run-settings-20261102/`。
+实现：`Assets/Game/Prefabs/UI/SettingsMenu/Scripts/PauseSettingsMenu.cs`。显式测试工具：`Tools/VerifyFirstRunSettings.cs`（位于 Assets 外，不随游戏打包）。最新本地证据位于 `LOCAL_OUTPUT/far-view-settings-20261102/`，包括 `fixture-result.json`、`fresh-launch.json`、`returning-launch.json` 和 `state-integrity.json`。最初 85% 预设的历史证据保留在 `LOCAL_OUTPUT/first-run-settings-20261102/`。

@@ -1,12 +1,12 @@
 # Sahur 操控手感优化
 
-2026-11-04 · task072 · Unity 6000.3.23f1 / URP · 分支 `codex/sahur-game-feel072`
+2026-11-04 · task072 · Unity 6000.3.23f1 / URP
 
 本轮已接入现有角色 Prefab、三套 AnimatorController 与 CombatFeelProfile，默认 Balanced。沿用已有输入、缓冲、CharacterController、Root Motion、打击反馈与镜头系统。没有新增控制器架构、提高移动上限、改变伤害/体力消耗或重做全部动画。
 
 ## 五阶段结果
 
-1. **审计与基线**：检查主控制器、攻击及 Partial Classes、GameControls、SahurMotionContext、RootMotionRelay、EnemyLockOn、CombatFeelProfile、PlayerStamina、相机/命中顿帧，以及现有动作与输入检查工具。实际 First Island/Gameplay 中角色为3倍缩放，速度9.6、冲刺倍率1.75、加速68、制动84、转身780°/s、翻滚0.7927928s、镜头跟随22；Awake会把 Grounded controller 换成 SahurGameplay。基线在修改前记录，源码/原配置保存在 `.codex/game-feel072/source-before/`、profile-before.asset、tracked-before.patch。
+1. **审计与基线**：检查主控制器、攻击及 Partial Classes、GameControls、SahurMotionContext、RootMotionRelay、EnemyLockOn、CombatFeelProfile、PlayerStamina、相机/命中顿帧，以及现有动作与输入检查工具。实际 First Island/Gameplay 中角色为3倍缩放，速度9.6、冲刺倍率1.75、加速68、制动84、转身780°/s、翻滚0.7927928s、镜头跟随22；Awake会把 Grounded controller 换成 SahurGameplay。基线在修改前记录，源码/原配置保存在 `LOCAL_OUTPUT/game-feel072/source-before/`、profile-before.asset、tracked-before.patch。
 2. **移动**：普通加速、制动、方向变化和空中控制分别调节。身体朝新意图转向，不再必须等残留速度掉头后才转。动画速度继续取实际胶囊位移，减少叠加的动画参数延迟。斜向限速、跳跃积分、海水、第二岛弹跳及原有动作拥有权保留。
 3. **动作**：普通翻滚独立播放倍率与实际时长同步，去掉过长的尾段占用；原地额外位移的连续积分保持同一设计，移动输入下总距离不保证完全相同。修复近地攻击取消被误判为空翻、立即落地的根因；复用已有近地探测。伤害窗结束前不允许方向键直接抹掉双刀全身攻击；已有棍击上半身迁移保留原阶段。缓冲、合法取消、连击衔接、接跳跃/下一次闪避与真实退出点一致。完美闪身的0.28s、2m和反击规则保持，切预设也不会改变正在执行的翻滚时间线。
 4. **镜头与反馈**：玩家视角输入直接驱动旋转，位置跟随独立平滑，碰撞收缩立即处理、退出障碍单独平滑；镜头交接保留原速度。修正脚底局部偏移未乘角色缩放造成的过高焦点；锁定时将焦点前移量补偿到距离，避免贴近角色。锁定侧移用现有前/后/左右动作做腿部混合，遮罩不改 Root、躯干和武器双臂，攻击/闪避/剧情拥有优先权。命中顿帧适度缩短，保留力度层级、音效与原特效。
@@ -59,7 +59,7 @@
 
 ## 原生验证清单
 
-所有正式证据位于 `.codex/game-feel072/`，总表为 verification-summary.json。
+所有正式证据位于 `LOCAL_OUTPUT/game-feel072/`，总表为 verification-summary.json。
 
 | 正式回放 | 检查 / 帧 | 结果 |
 |---|---|---|

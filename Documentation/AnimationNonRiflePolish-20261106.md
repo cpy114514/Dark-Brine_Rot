@@ -15,7 +15,7 @@
 | 双刀：上身收招退出 | normalizedTime .8–.98 的 SmoothStep | 保持 | 保留原来的渐隐与结束条件 |
 | Animator Controller 转场、BlendTree、剪辑和播放速度 | 原资源值 | 全部保持 | 本轮只修正脚本驱动的层权重与交接读取 |
 
-修改前的原生控制器、层、状态、过渡值和角色配置见 `AnimationNonRifleReview/audit-before.json`。完整源码副本在 `.codex/animation-nonrifle/source-before/`，其中 `SahurAttack.cs` 可单独用于撤销本轮生产改动；不要覆盖其他已修改文件。
+修改前的原生控制器、层、状态、过渡值和角色配置见 `AnimationNonRifleReview/audit-before.json`。完整源码副本在 `LOCAL_OUTPUT/animation-nonrifle/source-before/`，其中 `SahurAttack.cs` 可单独用于撤销本轮生产改动；不要覆盖其他已修改文件。
 
 ## 证据与验证
 
@@ -25,7 +25,7 @@
 - 起步仍为 1 帧；达到九成走速约 116.7ms，停止约 100ms，移动落地恢复约 150ms，与前一轮相同。
 - **340 项资源契约检查通过**，包括原动作名称、基础播放速度、遮罩和脚本引用。Unity 重新编译成功，无编译错误。Test Runner 发现 EditMode / PlayMode NUnit 测试均为 0，因此上述数字是原生回放与资源检查数，不是 NUnit 数。
 - 中间 `before` 报告保留了双刀缺失收招的失败证据。`final-exits` 曾把 .60 进度的闪避误设为应立即发生；当时尚未达到原合法取消点。测试修正为等待 `CanDodgeCancel`，没有更改取消时机；`final-exits-legal` 全部通过。
-- 最终结果在 `AnimationNonRifleReview/summary.json` 及各项 JSON；原生逐帧数据和截图在 `.codex/animation-nonrifle/`。`after60` 是中间实验，最终生产版本以 `final60 / final30 / final120` 为准。
+- 最终结果在 `AnimationNonRifleReview/summary.json` 及各项 JSON；原生逐帧数据和截图在 `LOCAL_OUTPUT/animation-nonrifle/`。`after60` 是中间实验，最终生产版本以 `final60 / final30 / final120` 为准。
 - 完成后已恢复原工作区场景，Unity 停在编辑模式；玩家存档与本轮开始时逐字节一致。
 
 ## 范围和仍需人工检查的部分

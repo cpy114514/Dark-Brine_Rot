@@ -22,7 +22,7 @@
 
 ## 原生证据
 
-`.codex/abduction052/final-30` 与 `final-60` 为交付依据，两者 `result.json` 均通过：
+`LOCAL_OUTPUT/abduction052/final-30` 与 `final-60` 为交付依据，两者 `result.json` 均通过：
 
 | 检查 | 30Hz | 60Hz |
 | --- | ---: | ---: |
@@ -37,7 +37,7 @@
 
 爬升阶段最大手部目标误差分别约 0.046 mm、0.055 mm；跨场景后的吊挂段，记录帧最大误差约 0.275 mm。这是目标接触点误差，不代表已对飞机所有三角面与人体做完整穿插检测。
 
-`.codex/abduction052/interrupt/result.json` 单独验证在爬升阶段禁用演出：控制、胶囊与动作所有权均恢复，未切往第二岛，没有记录错误。
+`LOCAL_OUTPUT/abduction052/interrupt/result.json` 单独验证在爬升阶段禁用演出：控制、胶囊与动作所有权均恢复，未切往第二岛，没有记录错误。
 
 每次回放在第一岛原有 Environment + Lighting 中实例化真实 Sahur 和 Boss，建立已完成前置 Boss 战的临时会话状态，然后通过正常 `Health.ApplyDamage → OnDeath` 触发演出。测试只设置死亡前战况，不代表重新完成了整场飞机战。对话由原生虚拟手柄南键推进，结束后用左摇杆移动。测试对象使用 `GameSaveExcluded`。
 
@@ -49,6 +49,6 @@
 
 ## 源码与回退
 
-主要文件：`BombardinoAbduction.cs`、新加的 `SahurAbductionPose.cs`、`SecondIslandAwakening.cs`。原来的两个源码副本在 `.codex/abduction052/rollback`，交付版本哈希在 `validated-source-sha256.json`。回退时恢复这两个源码副本，再移除新增 Pose 源码及其 meta；先确认没有后续更改，避免覆盖后来工作。
+主要文件：`BombardinoAbduction.cs`、新加的 `SahurAbductionPose.cs`、`SecondIslandAwakening.cs`。原来的两个源码副本在 `LOCAL_OUTPUT/abduction052/rollback`，交付版本哈希在 `validated-source-sha256.json`。回退时恢复这两个源码副本，再移除新增 Pose 源码及其 meta；先确认没有后续更改，避免覆盖后来工作。
 
-测试后恢复原 MainMenu 场景、键盘/鼠标与治疗包偏好。`.codex/abduction052/restored.json` 证实存档及备份未变化。未提交、推送、上传或发布构建。此前“走路不耗体力并正常恢复”的两处改动保留。
+测试后恢复原 MainMenu 场景、键盘/鼠标与治疗包偏好。`LOCAL_OUTPUT/abduction052/restored.json` 证实存档及备份未变化。未提交、推送、上传或发布构建。此前“走路不耗体力并正常恢复”的两处改动保留。

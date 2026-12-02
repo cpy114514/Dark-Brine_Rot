@@ -21,7 +21,7 @@
 
 场景加载前已有缺失草地预制体报告（GUID `ad3d230ef428f6049ab82c5136f00a47`，195 个实例）；未修改或声称修好这项现有资源问题。测试不是完整第一岛内容验收。
 
-工作区已恢复干净 MainMenu、停止且取消暂停，物理键盘/鼠标启用；`restored.json` 确认存档字节未变。场景和原动画文件未保存改写；先前走路体力/抓走过场改动保留。源文件和回退文件 SHA256 对照见 `.codex/blades053/source-sha256.json`。
+工作区已恢复干净 MainMenu、停止且取消暂停，物理键盘/鼠标启用；`restored.json` 确认存档字节未变。场景和原动画文件未保存改写；先前走路体力/抓走过场改动保留。源文件和回退文件 SHA256 对照见 `LOCAL_OUTPUT/blades053/source-sha256.json`。
 
 早期诊断 take 保留，不能作为最终验收：`iteration-60` 的受击体超出刀刃实际范围；`final-60` 的 Nailong 测试初始化错误；`final2-60` 的报告器直接序列化 Vector3 导致循环引用。这些属于测试夹具问题，已修正，不修改游戏伤害距离来迁就测试。
 
@@ -29,4 +29,4 @@
 
 ## 回退
 
-改动前四个目标文件完整副本位于 `.codex/blades053/rollback/`。停止 Play 后，可恢复 `CombatBodyCollision.cs`、`SahurTwinBladeMotion.cs`、两份 controller 并让 Unity 重新导入。不要回退整个工作区：本次保留了先前的走路体力和飞机抓走/第二岛衔接修改。没有改写场景文件或原动画片段。
+改动前四个目标文件完整副本位于 `LOCAL_OUTPUT/blades053/rollback/`。停止 Play 后，可恢复 `CombatBodyCollision.cs`、`SahurTwinBladeMotion.cs`、两份 controller 并让 Unity 重新导入。不要回退整个工作区：本次保留了先前的走路体力和飞机抓走/第二岛衔接修改。没有改写场景文件或原动画片段。

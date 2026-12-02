@@ -12,7 +12,7 @@ Original native membership, renderer enabled flags, thresholds, widths and mode 
 
 ## Evidence
 
-`AUTO_QA/Evidence/batch028/proof.json` is the acceptance record. Raw captures, user snapshots and build stay private in `.codex/grass028`.
+`AUTO_QA/Evidence/batch028/proof.json` is the acceptance record. Raw captures, user snapshots and build stay private in `LOCAL_OUTPUT/grass028`.
 
 | Coverage | Result |
 |---|---|

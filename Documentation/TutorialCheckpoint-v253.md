@@ -16,7 +16,7 @@ The tower sits 12 m from the existing island checkpoint. The checkpoint's x/z, i
 
 ## Native verification
 
-Evidence is retained under `.codex/comfort-v253/`.
+Evidence is retained under `LOCAL_OUTPUT/comfort-v253/`.
 
 - `native-take-01/result.json`: 17 checks pass in the existing Editor. 241 native walking samples span approximately eight seconds. Alternating diagonal movement plus repeated jump/dodge presses produce zero swimming samples and zero samples outside the actual deck footprint. The boundary is released before attacks. Authored automatic walking is observed; both tutorial strikes confirm contact, with the final recorded gap approximately 0.000031 m.
 - The same Play session runs real death/respawn twice on an isolated actor. Three-pack capacity, depletion, no refund from an old checkpoint, refill after each respawn, preserved campaign identity, no refill for a live Respawn call, full health/stamina and the 3/3 HUD format all pass.

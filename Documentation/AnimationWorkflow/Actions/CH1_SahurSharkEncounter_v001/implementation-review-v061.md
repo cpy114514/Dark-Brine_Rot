@@ -26,7 +26,7 @@ Implemented:
   any further escape would invoke the same original retained-pose decision.
   Reused retry bone arrays also remove allocation on each rejected large correction.
 
-Native evidence in `.codex/opening-optimization-20261012/`:
+Native evidence in `LOCAL_OUTPUT/opening-optimization-20261012/`:
 
 - `bounded-planning-v058.json`: PASS,150actual queries,900limit comparisons,
   141nonzero cases,232exact accepted results,668rejected bounds,zero exact/reset

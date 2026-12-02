@@ -12,7 +12,7 @@ UVs and materials. Deck surfaces have undersides and closed cut edges. Small
 hardware in detail pieces is simplified for the live encounter.
 
 Run Blender in background with `Tools/RunBlenderShipWreck.py -- --build` to rebuild
-the native file and `.codex/ship-wreck-blender/fragments.json`. Run
+the native file and `LOCAL_OUTPUT/ship-wreck-blender/fragments.json`. Run
 `ImportBlenderShipWreck.Build` through Unity Pipeline in Edit Mode to regenerate
 `Assets/Resources/Story1Wreck/ShipWreckPieces.asset` and its referenced mesh assets.
 Run `VerifyShipWreckSource.Verify` to validate source geometry, textures and UVs.

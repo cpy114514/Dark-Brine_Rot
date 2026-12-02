@@ -2,7 +2,7 @@
 
 The user narrowed the freeze to first-island exploration or Boss combat. Prior task066 tests included flock combat and a second-island soak, not all first-island Boss phases. Keep the total-hang report open until a matching reproduction is found; do not claim it solved from ordinary FPS samples.
 
-Fresh evidence/save/preferences are protected under `.codex/island-stall067`. Latest inspected human Player.log names the original Downloads/TungTung-20261103-1538 executable; it has no task066 heartbeat diagnostics. The latest fixed diagnostic logs contained only our completed QA sessions. Do not treat this as evidence that task066's exe froze.
+Fresh evidence/save/preferences are protected under `LOCAL_OUTPUT/island-stall067`. Latest inspected human Player.log names the original Downloads/TungTung-20261103-1538 executable; it has no task066 heartbeat diagnostics. The latest fixed diagnostic logs contained only our completed QA sessions. Do not treat this as evidence that task066's exe froze.
 
 ## Targeted investigation
 
@@ -28,6 +28,6 @@ The final ordinary-window first-island run passes13 checks with no captured runt
 
 Built Player: `Downloads/TungTung-FirstIsland-20261103/TungTung.exe`. Downloads also contains `TungTung 第一岛版.lnk`, pointing to that executable with **empty arguments**, so opening it starts the normal game rather than automated QA. It includes all previous task066 fixes. `build2/build-report.json` reports Succeeded, non-Development Windows64/Mono,8 production scenes and2,789,565,715 bytes. The cached build reported3 warnings and0 errors; this does not claim that the source Environment's previously missing plant assets were repaired.
 
-After the standalone exits, `prefs-restored.json` verifies110 original standalone preferences. `restored.json` verifies fresh human saves byte-identically restored and the original5-scene setup retained; the Editor is stopped, scenes clean, physical keyboard/mouse enabled. Source snapshots and build receipts remain under `.codex/island-stall067`; previous builds and unrelated work remain. No commit/push or cleared human progress.
+After the standalone exits, `prefs-restored.json` verifies110 original standalone preferences. `restored.json` verifies fresh human saves byte-identically restored and the original5-scene setup retained; the Editor is stopped, scenes clean, physical keyboard/mouse enabled. Source snapshots and build receipts remain under `LOCAL_OUTPUT/island-stall067`; previous builds and unrelated work remain. No commit/push or cleared human progress.
 
 The reported intermittent total freeze still has no matching reproduction or established root cause. The new shortcut reduces ambiguity between the user's old1538 executable and current code, and the diagnostic context can identify the last active Boss skill if it recurs. Do not present this investigation as a confirmed complete cure.

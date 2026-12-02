@@ -14,7 +14,7 @@ Existing Unity 6000.3.23f1 only, stopped Editor. The helper temporarily opens En
 
 `Tools/ReviewShoreV252.cs` creates temporary copies of the before/current shaders that replace only their shader clock. This permits paired renders at clock 104 and current renders at clocks 104, 106, 108 and 110 without advancing gameplay. All 12 final phase/view images have non-black native output and were reviewed as a contact sheet. Three additional views use the unmodified production shader clock. Both production shaders report no compilation errors. Temporary comparison shaders were removed through AssetDatabase.
 
-Evidence: `.codex/shore-foam-20261025/paired-before-retry/`, `final-phases/`, `final-live-shader/`, `comparison.jpg`, `phases.jpg`, and `render-checks.json`. Earlier black comparison captures are rejected evidence.
+Evidence: `LOCAL_OUTPUT/shore-foam-20261025/paired-before-retry/`, `final-phases/`, `final-live-shader/`, `comparison.jpg`, `phases.jpg`, and `render-checks.json`. Earlier black comparison captures are rejected evidence.
 
 The repeated temporary scene render/unload procedure exposed an Editor URP ReflectionProbeManager/ZBinning cache exception. The tool's black captures were discarded, the renderer was reset, and the original clean Story1 scene was reopened without saving. See final acceptance for the subsequent domain-refresh and Console observation. This is not a claim that the entire game is error-free. Standalone Player, low-end hardware, full-game performance and all quality tiers have not been tested in this visual task.
 

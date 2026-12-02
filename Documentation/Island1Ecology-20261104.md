@@ -1,12 +1,12 @@
 # Island 1 环境与植被改造 · 2026-11-04
 
-已在 `codex/island1-ecology074` 分支实现并保存到 `Assets/Scenes/First Island/Environment.unity`。先制作半径 68 米的样板，再完成画面、贴地、风摆和性能检查，随后扩展至第一岛。当前交付为可以继续编辑和运行的生态改造版本，不等同于最终商业美术验收。
+已在 生态调整分支实现并保存到 `Assets/Scenes/First Island/Environment.unity`。先制作半径 68 米的样板，再完成画面、贴地、风摆和性能检查，随后扩展至第一岛。当前交付为可以继续编辑和运行的生态改造版本，不等同于最终商业美术验收。
 
 ## 本地基线与保护
 
 最初工作区并不干净：Environment、ProceduralIsland、地形和植被 Shader、角色、Boss、任务及性能脚本均存在本地新版改动；NaturalGrassScatter068、task071 长草修正及多份工具尚未提交。本轮以本地文件为基线，没有用 GitHub/HEAD 覆盖它们。原草为 389,971 簇，最高共享草叶约 2.2–2.34 米，保留该高度及近景轮廓。
 
-修改前建立独立分支，完整原场景位于 `.codex/island-ecology074/backup/Environment.disk-before.unity`；工作区 patch、status 和本轮改写的原 C#/Shader 文本也在 backup 中。没有提交、推送或发布构建。
+修改前建立独立分支，完整原场景位于 `LOCAL_OUTPUT/island-ecology074/backup/Environment.disk-before.unity`；工作区 patch、status 和本轮改写的原 C#/Shader 文本也在 backup 中。没有提交、推送或发布构建。
 
 审查了 FoliageWindDriver、FoliageInteractionSystem、MavisFoliageWind、FoliagePerformanceBuilder、ProceduralIsland、IslandFoliageEnvironment 文档、IslandFoliagePrefabs、ArtSource/Environment，以及最近的 NaturalGrassPlacement 和 TallGrassCorrection 文档。
 
@@ -80,7 +80,7 @@ Mavis/FoliageWind 增加默认关闭的 Botanical PBR 分支，使用 URP 的光
 
 主要收益来自基础长草的距离 LOD 和生态疏密，而非显著减少 Draw Calls。内存略增，新增贴图、网格及编辑器缓存都可能贡献。该镜头超过 60 FPS 参考线，不据此保证整个游戏或独立构建持续 60 FPS。
 
-原始报告：`.codex/island-ecology074/performance-baseline.json`、`performance-sample.json`、`performance-final-bark.json`。中间的 performance-final 为树皮修复前一次记录，最终表格采用 final-bark。
+原始报告：`LOCAL_OUTPUT/island-ecology074/performance-baseline.json`、`performance-sample.json`、`performance-final-bark.json`。中间的 performance-final 为树皮修复前一次记录，最终表格采用 final-bark。
 
 ## 验证结果
 

@@ -10,4 +10,4 @@ Nailong 和猪武士用各自的倒地节奏。Nailong 先失衡，再由躯干�
 
 真实伤害、掉落和剧情仍从原有路径调用。测试副本避免产生可被当前玩家拾取的测试掉落。飞机抓人分支未纳入这轮动画调整，完整剧情与斜坡之外的接触仍待验收。
 
-Cappuccino 预览（`.codex/boss-death-polish-20261108/Cup-preview.gif`） · Nailong 预览（`.codex/boss-death-polish-20261108/Dragon-preview.gif`） · 猪武士预览（`.codex/boss-death-polish-20261108/Ronin-preview.gif`） · 原始验证结果（`.codex/boss-death-polish-20261108/after/review.json`）
+Cappuccino 预览（`LOCAL_OUTPUT/boss-death-polish-20261108/Cup-preview.gif`） · Nailong 预览（`LOCAL_OUTPUT/boss-death-polish-20261108/Dragon-preview.gif`） · 猪武士预览（`LOCAL_OUTPUT/boss-death-polish-20261108/Ronin-preview.gif`） · 原始验证结果（`LOCAL_OUTPUT/boss-death-polish-20261108/after/review.json`）

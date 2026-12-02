@@ -1,6 +1,6 @@
 # v208 supported entry, parry and collision review
 
-The source compiled without errors in Unity 6000.3.23f1. The captured Editor state is recorded in `.codex/animation-continuation-20261014/final-native-state-v208.json`.
+The source compiled without errors in Unity 6000.3.23f1. The captured Editor state is recorded in `LOCAL_OUTPUT/animation-continuation-20261014/final-native-state-v208.json`.
 
 The UVCS resolution manifest covered 14 files. Only `Story1WreckFinale.cs` differed after this revision. Both scenes matched their recorded hashes. Test saves were kept apart from player progress.
 
@@ -13,7 +13,7 @@ The UVCS resolution manifest covered 14 files. Only `Story1WreckFinale.cs` diffe
 
 ## Native evidence and its limits
 
-All artifacts below are `.codex/animation-continuation-20261014/`. Fixed simulation timesteps and four-camera offline rendering are functional/art evidence, never independent game FPS. These wreck layouts evolve with real physics/wave time; matching scatter seeds are not controlled A/B comparisons.
+All artifacts below are `LOCAL_OUTPUT/animation-continuation-20261014/`. Fixed simulation timesteps and four-camera offline rendering are functional/art evidence, never independent game FPS. These wreck layouts evolve with real physics/wave time; matching scatter seeds are not controlled A/B comparisons.
 
 | Run | Actual result |
 |---|---|

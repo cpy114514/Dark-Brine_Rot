@@ -13,7 +13,7 @@ The intact Story1 ship now responds to the same world wind direction as its sail
 
 ## Actual validation
 
-Used only the already-running Unity 6000.3.23f1 Editor on port 7800. Temporary observers and isolated tests live outside Assets in `Tools/ReviewShipMotionV227.cs`, `Tools/TestShipMotionV227.cs` and `Tools/AnalyzeShipMotionV227.py`. Evidence: `.codex/ship-motion-20261020/`.
+Used only the already-running Unity 6000.3.23f1 Editor on port 7800. Temporary observers and isolated tests live outside Assets in `Tools/ReviewShipMotionV227.cs`, `Tools/TestShipMotionV227.cs` and `Tools/AnalyzeShipMotionV227.py`. Evidence: `LOCAL_OUTPUT/ship-motion-20261020/`.
 
 - 24 isolated contracts passed: constant-load spring agreement at 10/30/60/120 Hz, bounded overload and recovery, zero-delta freeze, bow/beam/wind direction on three root orientations, unchanged forward travel and no lateral translation drift, actual-wave tilt limits and allocation checks.
 - 5,000 warmed native five-probe simulation calls allocated **0 managed bytes**, averaging **0.0608 ms/call** on this machine in the Editor. This is a component microbenchmark, not a whole-game FPS or low-spec hardware result.

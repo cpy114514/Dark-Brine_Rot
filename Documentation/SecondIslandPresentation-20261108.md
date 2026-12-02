@@ -26,11 +26,11 @@ The new model downloads were checked against the provider's MD5 values. Existing
 
 Native Editor tooling is under `Tools/BuildSecondIslandMotions.cs`, `BuildSecondIslandRealism.cs`, `ReviewSecondIslandUpgrade.cs` and `ReviewSecondIslandTimelines.cs`. Invoke through the Unity CLI `run_script` command. Builders use Unity APIs for native assets and scene saves. Do not hand-edit serialized clip/prefab/scene YAML.
 
-Animation manifests and visual review sheets are in ignored `.codex/island2-upgrade`. The first preview passes were rejected for incompatible twist/cloth deformation and corrected before final baking. Preview skinning explicitly recalculates per render so consecutive samples show the actual deformed mesh, rather than a cached first pose.
+Animation manifests and visual review sheets are in ignored `LOCAL_OUTPUT/island2-upgrade`. The first preview passes were rejected for incompatible twist/cloth deformation and corrected before final baking. Preview skinning explicitly recalculates per render so consecutive samples show the actual deformed mesh, rather than a cached first pose.
 
 Runtime regression lives in `Assets/Editor/VerifySecondIslandPresentation.cs`, which uses isolated save paths, the real I/Esc input path and the existing Zhu Bajie combat regression. A sloped-ground collision probe could slide the player sideways, leaving the old melee probe out of range. The test now places that separate melee probe just outside the actual solid front surface; no player damage rules were relaxed.
 
-Formal save snapshots, scene restoration checks, runtime screenshots and final results are kept in ignored `.codex/island2-upgrade/playtest`. Those files include private save snapshots and must remain local. No new standalone EXE or GitHub upload is included in this revision. The earlier Downloads build does not contain these changes.
+Formal save snapshots, scene restoration checks, runtime screenshots and final results are kept in ignored `LOCAL_OUTPUT/island2-upgrade/playtest`. Those files include private save snapshots and must remain local. No new standalone EXE or GitHub upload is included in this revision. The earlier Downloads build does not contain these changes.
 
 ## Final validation
 

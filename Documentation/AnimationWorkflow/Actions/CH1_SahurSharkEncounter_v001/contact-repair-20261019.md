@@ -19,7 +19,7 @@ The frozen source passes both complete runs in the existing Editor. This accepts
 | Cinematic contacts / final HP | 3 / 70 | 3 / 70 |
 | Minimum whole-body shark clearance | .0049m | .0284m |
 
-Both reach Finished; original shark scale remains (3,3,3). Jump departure and final tail contact fracture the actual occupied board. Real input, wrong-input pause, map gating and displaced-native-timber adaptive dodge checks pass. Ship sole samples remain positive (minimum about .033m left/.034m right). No unresolved solver contacts or current console errors. Full frame maps, independent native results, continuous silent MP4s and consecutive transition sheets are retained in each folder under `.codex/encounter-redesign-20261017/`.
+Both reach Finished; original shark scale remains (3,3,3). Jump departure and final tail contact fracture the actual occupied board. Real input, wrong-input pause, map gating and displaced-native-timber adaptive dodge checks pass. Ship sole samples remain positive (minimum about .033m left/.034m right). No unresolved solver contacts or current console errors. Full frame maps, independent native results, continuous silent MP4s and consecutive transition sheets are retained in each folder under `LOCAL_OUTPUT/encounter-redesign-20261017/`.
 
 Visual review used native-camera consecutive sheets: 30Hz climb entry/exit, actual overhead contact, prone, get-up and tail/fracture; 10Hz climb exit, prone/get-up and tail/fracture. Visible body/board separation and impact-frame fracture are retained. Foreground wreck occlusion remains per the explicit camera direction; occluded anatomy was checked by native geometry queries, not certified visually. This is not a claim that the MP4 was watched at normal speed or that all animation polish is complete.
 
@@ -33,7 +33,7 @@ User report: the shark, Sahur and floating planks intersect during the opening. 
 
 The current Redesign route disables `Story1SharkWreckContact` after the crush. Only the tutorial explicitly separated the measured hero envelope from the shark. Pursuit/Duel sampled transforms without the corresponding solid-wood checks. Jump destroyed its board by clock, without a shark/wood contact. `RedFeet` uses the controller's constant foot offset, which is not the bottom of a prone/get-up mesh.
 
-Baseline: `.codex/encounter-redesign-20261017/contact-v224-baseline-10`, 1003 consecutive native-camera frames through Finished, real keyboard/mouse lesson input, three cinematic contacts, 70 HP. Retain frame map and baseline-sheet.jpg. A captured game-camera stream is not release FPS evidence or normal-speed artistic approval.
+Baseline: `LOCAL_OUTPUT/encounter-redesign-20261017/contact-v224-baseline-10`, 1003 consecutive native-camera frames through Finished, real keyboard/mouse lesson input, three cinematic contacts, 70 HP. Retain frame map and baseline-sheet.jpg. A captured game-camera stream is not release FPS evidence or normal-speed artistic approval.
 
 ## Implementation under verification
 
@@ -47,7 +47,7 @@ First 15 Hz take was rejected and stopped: repeated separation-direction searche
 
 ## Preservation
 
-Only the existing Unity Editor/7800. The open Story1 scene is dirty in memory; do not save/reload/discard it. No commit/push/build or new scheduling. Protected save before testing: `.codex/encounter-redesign-20261017/contact-v224/save-before.json`, SHA256 EE58C485F0BA23FB6DE948F847944569C21BCFB2A83581104E4B61F1D1C523D0. Diagnostic saves are stored separately and the protected save must be restored after stopping each diagnostic run.
+Only the existing Unity Editor/7800. The open Story1 scene is dirty in memory; do not save/reload/discard it. No commit/push/build or new scheduling. Protected save before testing: `LOCAL_OUTPUT/encounter-redesign-20261017/contact-v224/save-before.json`, SHA256 EE58C485F0BA23FB6DE948F847944569C21BCFB2A83581104E4B61F1D1C523D0. Diagnostic saves are stored separately and the protected save must be restored after stopping each diagnostic run.
 
 ## Additional verification / targeted corrections
 

@@ -8,7 +8,7 @@ The old player-camera initialization also snapped at the end of the flight. `Con
 
 ## Evidence
 
-Native artifacts: `.codex/shipbreak-camera-20261014/`. `ReviewShipbreakCamera20261014` starts the actual encounter using a clearly diagnostic early BeginImpact, without moving actors, placing wood or changing production trigger conditions. The opposite-view fixture changes only its initial camera orbit. Fixed timesteps are functional evidence, not real-world FPS.
+Native artifacts: `LOCAL_OUTPUT/shipbreak-camera-20261014/`. `ReviewShipbreakCamera20261014` starts the actual encounter using a clearly diagnostic early BeginImpact, without moving actors, placing wood or changing production trigger conditions. The opposite-view fixture changes only its initial camera orbit. Fixed timesteps are functional evidence, not real-world FPS.
 
 - Default final:235consecutive native30Hz frames from sailing through impact, fracture and restored control; starting transition changes position0m/rotation0degrees. Maximum Breaking rotation2.334degrees/frame including shake. Handoff rotation0degrees; first follow step3.495m follows the preceding cinematic movement rather than the first-pass26.123m jump. The camera handoff state finishes. Real tail-to-hull gap.002861mm.
 - Exact opposite quarter final:99native10Hz samples,20paused frames with0measured motion. Starting position/rotation deltas0; maximum Breaking rotation7.461degrees/frame including shake. Handoff rotation0degrees; first step11.957m rather than the rejected95m occlusion contraction. Handoff state finishes. Real tail contact.173mm.

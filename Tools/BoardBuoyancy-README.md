@@ -29,9 +29,9 @@ Validation in the live Unity Editor:
   202 real ship fragments, three cross-board jumps, two breaches, low-health
   trigger, contact, defeat and unconscious island transition pass. Maximum
   contact gap 0.00876 m; landing error below 0.000001 m; no contact correction.
-  Actual game captures reviewed at `.codex/encounter-buoyancy-final/preview`.
+  Actual game captures reviewed at `LOCAL_OUTPUT/encounter-buoyancy-final/preview`.
 - Scripts compile without errors; final Unity error console empty.
 - Play Mode stopped and the user's current save restored byte-for-byte afterward.
 
 Source backups, fixture results and the current save backup are in
-`.codex/board-buoyancy-20261007`.
+`LOCAL_OUTPUT/board-buoyancy-20261007`.

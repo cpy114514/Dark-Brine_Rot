@@ -2,7 +2,7 @@
 
 User reports intermittent complete picture/audio freezes, plus missing Chicken Bros in the Windows exe. Preserve all previous animation, combat, guidance, settings and rendering changes.
 
-Evidence is under `.codex/freeze066/`; original affected source snapshots/hashes are in `rollback/` and `source-before.json`. The user's latest actual `Player.log` and `Player-prev.log` were copied before tests. The fresh human save is separately protected and is not replaced with a test/new game.
+Evidence is under `LOCAL_OUTPUT/freeze066/`; original affected source snapshots/hashes are in `rollback/` and `source-before.json`. The user's latest actual `Player.log` and `Player-prev.log` were copied before tests. The fresh human save is separately protected and is not replaced with a test/new game.
 
 ## Findings
 

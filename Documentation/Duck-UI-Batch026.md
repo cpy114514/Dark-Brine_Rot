@@ -22,9 +22,7 @@ Actual before/after size+UI and finalWalk/Idle GameView PNGs were inspected. Sil
 
 ## Playwright MCP
 
-A separate browser smoke test used Microsoft Playwright MCP 0.0.83 with Codex and Node 24.15.0. The client discovered 25 tools, opened Example Domain and closed its isolated headless Chrome session. This checked the browser protocol only. [Recorded result](../AUTO_QA/Evidence/batch026/browser-setup.json)
-
-Setup references: [Microsoft Playwright MCP](https://github.com/microsoft/playwright-mcp) · [Codex MCP configuration](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
+A separate browser smoke test used Microsoft Playwright MCP 0.0.83 and Node 24.15.0. The client discovered 25 tools, opened Example Domain and closed its isolated headless Chrome session. This checked the browser protocol only. [Recorded result](../AUTO_QA/Evidence/batch026/browser-setup.json)
 
 ## Preservation and checkpoint
 

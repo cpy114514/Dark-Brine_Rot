@@ -28,7 +28,7 @@
 
 ## 原生验证与证据
 
-证据目录：`.codex/guidance040`。`ReviewGuidance040.cs` 使用原生玩家预制体、真实岛屿地面、原有光照和任务组件建立排除存档的临时测试。
+证据目录：`LOCAL_OUTPUT/guidance040`。`ReviewGuidance040.cs` 使用原生玩家预制体、真实岛屿地面、原有光照和任务组件建立排除存档的临时测试。
 
 - `grass-shadows-on.png` / `grass-shadows-control.png`：冻结同一帧，只移除草影的着色器覆盖作为控制。实际图像显示草影使接收面变暗。
 - `guidance-on.png` / `guidance-control.png`：同一场景中只切换引导渲染器，确认线条实际可见，不以节点存在作为视觉完成标准。

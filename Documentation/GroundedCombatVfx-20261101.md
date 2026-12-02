@@ -23,13 +23,13 @@
 
 ## 证据
 
-最终记录目录：`.codex/vfx039/final-v2`。
+最终记录目录：`LOCAL_OUTPUT/vfx039/final-v2`。
 
 - `Grounded-Combat-Native.mp4`：原生固定步长录制，包含棍击、蓄力、重击、双刀、旋转及爆炸。
 - `Native-Review.jpg`：从视频使用的原始帧中选出的检查图。没有生成式画面替换或特效增强。
 - `result.json`：原生攻击、伤害接入、清理、深度和预算检查。
-- `.codex/vfx039/acceptance.json`：单独检查普通接触尘团的深度租用、3团上限、逐帧预算和拥有者回收。
-- `.codex/vfx039/source-sha256.json`：本轮8个实现/配置文件的哈希。
+- `LOCAL_OUTPUT/vfx039/acceptance.json`：单独检查普通接触尘团的深度租用、3团上限、逐帧预算和拥有者回收。
+- `LOCAL_OUTPUT/vfx039/source-sha256.json`：本轮8个实现/配置文件的哈希。
 
 最终原生录制15项检查、尘团专项16项检查均通过，运行及着色器错误0。共373张连续原生帧，按30 fps编码为12.43秒视频。`BrineVFX.BoundedWorld` 组件脚本采样P95为0.5418 ms；该数字不包含完整场景和GPU开销，未据此声称成品帧率。
 

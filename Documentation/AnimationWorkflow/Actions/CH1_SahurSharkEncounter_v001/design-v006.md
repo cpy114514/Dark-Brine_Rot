@@ -12,4 +12,4 @@ Runtime order: pose sampling, support correction, anatomical wood collision solv
 
 Review continuous game/front/side/three-quarter views, ordinary controls and mobile attacks on island and wreck, swimming/climbing, sparse and dense debris, support breaking, pause and low frame rate. Preserve save data, current modifications, mesh collisions, natural buoyancy, ocean style, monochrome UI and disabled audio. No commit or push.
 
-Implementation/review status: in progress. Source audit: `.codex/encounter-v006/source-audit.json`. The Mixamo source has no bound character mesh; its final visual acceptance requires actual Unity Sahur retargeting, not a Blender empty-rig render.
+Implementation/review status: in progress. Source audit: `LOCAL_OUTPUT/encounter-v006/source-audit.json`. The Mixamo source has no bound character mesh; its final visual acceptance requires actual Unity Sahur retargeting, not a Blender empty-rig render.

@@ -1,55 +1,22 @@
 # Blender → Unity animation workflow
 
-Installed locally for this project's Unity 6000.3.23f1 Editor. Start with the [project facts](project-animation-context.md); use the actual current source assets when facts change.
+This workflow was verified with Unity 6000.3.23f1. Start with the [project facts](project-animation-context.md) and confirm details against the current source assets.
+
+In development records, `LOCAL_OUTPUT/` represents the local directory for generated captures, logs and snapshots. The suffix identifies the file or run. These artifacts are stored outside version control.
 
 ## Working contract
 
-User → **action-designer** → character/combat/boss animator → Blender → **animation-review** → targeted revision → **unity-animation-pipeline**.
+Take the approved action specification through Blender production, visual review, targeted revision and Unity import.
 
 A vague important move starts an interview of 1–3 questions per turn. The designer shows a concrete specification and waits for the user's approval or explicit waiver before production. Already approved intent is preserved during local fixes. A template does not constitute approval.
 
 Stages: DESIGN, BLOCKING, FIRST PASS, SECOND PASS, POLISH, FINAL, APPROVED. Review grades the requested stage using actual stills, motion previews and gameplay evidence. It names problem frame ranges/bones, revises those sections and rechecks affected transitions. Automated numeric validation cannot prove weight, silhouette, clipping or artistic acceptance. Final approval must cite actual approval evidence.
 
-## Installed skill tree
+## Blender setup
 
-Current user discovery root is `C:/Users/pinyu/.agents/skills/` ([official Codex skill documentation](https://learn.chatgpt.com/docs/build-skills)).
+The verified setup used Blender 5.2.2 LTS, Python 3.12 and the [mcp-blender addon](https://github.com/RFingAdam/mcp-blender) 0.4.0. The addon listens on the loopback address `127.0.0.1:9876`. This setup included fixes for reading Blender 5.x Action channels and editing existing keyframes. The Python helpers can also run directly through Blender.
 
-```text
-.agents/skills/
-├── blender/ → .codex/skills/blender/ (generic upstream knowledge)
-│   ├── SKILL.md
-│   ├── actions-fcurves/
-│   ├── addons-panels/
-│   ├── cameras-lights/
-│   ├── linked-libraries/
-│   ├── material-nodes/
-│   └── python-api/
-├── action-designer/          SKILL.md, agents/openai.yaml, references/
-├── character-animation/     SKILL.md, agents/openai.yaml
-├── combat-animation/        SKILL.md, agents/openai.yaml, references/
-├── boss-animation/          SKILL.md, agents/openai.yaml
-├── animation-review/        SKILL.md, agents/openai.yaml, references/
-└── unity-animation-pipeline/SKILL.md, agents/openai.yaml, references/
-```
-
-Descriptions route vague move design, character locomotion/traversal, weapon/combat timing, large creature attacks, quality review and export/import separately. Explicit invocation such as `$action-designer` works when routing is ambiguous. Skill discovery was checked with the installed Codex app-server, not inferred from folder existence. `deploy_skills.py` records provisioning and refuses to overwrite existing skills.
-
-## Blender connection
-
-Local tools: `C:/Users/pinyu/.codex/tools/blender-workflow/`.
-Portable Blender 5.2.2 LTS; isolated Python 3.12 environment; pinned [RFingAdam/mcp-blender](https://github.com/RFingAdam/mcp-blender) 0.4.0. The addon listens only on **127.0.0.1:9876**. Codex's `blender_animation` stdio server connects to it. Existing Unity/node MCP configuration is retained, with the original TOML backed up under `backups/`. Tool inventory and connection configuration follow [the official Codex MCP contract](https://learn.chatgpt.com/docs/extend/mcp?surface=cli).
-
-After a Codex restart, the new MCP is available in normal turns. The helper Blender is currently running. If closed, start it with:
-
-```powershell
-& 'C:/Users/pinyu/.codex/tools/blender-workflow/Start-AnimationBlender.ps1'
-```
-
-This starts a separate hidden factory session and never replaces an existing listener/session. When the user explicitly wants a visible Blender window, pass `-ShowWindow`. For an existing Blender session, enable the installed addon and start its bridge on the same loopback port after closing the owned helper; do not kill a user's session or open a different master over unsaved work. Inspect identity/file/scene before mutations. Save versioned working copies outside original masters.
-
-Upstream's Blender 5.x Action channelbag reader and existing-keyframe editing were corrected locally and verified. `blender-5x-compatibility.patch` records those changes. Replacing/upgrading the addon requires rerunning compatibility and import checks; do not silently discard the patches.
-
-Generic [LevyBytes/AI-SKILL-blender](https://github.com/LevyBytes/AI-SKILL-blender) knowledge remains general. Only incompatible root frontmatter was adapted (`covers` moved under metadata); technical references and licence files were preserved. No cloud model, generation API key, Ollama or Blender AI service is needed for this bpy/MCP workflow.
+Use a separate Blender instance for an isolated inspection. Confirm the correct source file and scene before making edits, and preserve the master when saving a revision.
 
 ## Reusable helpers
 
@@ -67,10 +34,10 @@ Generic [LevyBytes/AI-SKILL-blender](https://github.com/LevyBytes/AI-SKILL-blend
 
 Every CLI helper accepts `--help`; run under Blender's Python, not ordinary CPython. Names are explicit or autodetected only when unambiguous. Scripts fail instead of guessing between multiple rigs/slots, missing meshes, missing root data or existing output revisions.
 
-Example inspection (use an inspected file path):
+From the project root, run Blender with the source file and inspection script. The example assumes `blender` is on your PATH.
 
 ```powershell
-& 'C:/Users/pinyu/.codex/tools/blender-workflow/portable/blender-5.2.2-windows-x64/blender.exe' --background 'D:/indiegameDev/unity/Dark Brine_Rot/ArtSource/SharkAnimation/tralalero_animated.blend' --python 'D:/indiegameDev/unity/Dark Brine_Rot/Tools/AnimationPipeline/blender/inspect_actions.py'
+blender --background 'ArtSource/SharkAnimation/tralalero_animated.blend' --python 'Tools/AnimationPipeline/blender/inspect_actions.py'
 ```
 
 Through MCP `blender_execute_script`, import the helpers and call their functions against the inspected rig/Action. Reload a helper module after changing its source in an already running Blender session. Preview uses a temporary subject scene and restores source frame/Action/selection state; default front assumes -Y and must be checked. It shows skinned meshes, not every weapon/prop/environment. Add scene/gameplay captures to review contacts, weapon paths and water interactions. A supplied Blender camera is optional and is not automatically the actual Unity camera.
@@ -89,6 +56,4 @@ For a disposable staged revision, `UnityAnimationImport.Cleanup(folder)` only de
 
 ## Verification and maintenance
 
-See [verification/report.md](verification/report.md) for actual tests and limits. Local pinned repositories, environment metadata, dependency lock, config backup, patch and rerunnable stdio/Codex tests remain in the local tool directory. No production Action or controller was replaced during setup.
-
-New Codex turns may load a refreshed skill list, but this already running turn has a fixed tool catalog. **Restart Codex once** to activate normal Blender MCP calls. No design approval is needed for installation; new animation production follows the design gate requested above.
+See the [verification report](verification/report.md) for tested versions, import checks and limits.

@@ -21,13 +21,13 @@
 | 移动/持枪层权重速率 | 12/s | 保持 |
 | 射击层目标权重/变化速率 | .22 / 5每秒 | 保持 |
 
-表中Animator过渡duration是序列化原值；本轮未改控制器。完整三套控制器状态、过渡、层权重和角色配置保存在 `AnimationMicroReview/audit-before.json`。源文件回退副本在 `.codex/animation-micro/source-before/`，只恢复本轮的SahurRifleAnimation副本即可撤销本轮生产修改。
+表中Animator过渡duration是序列化原值；本轮未改控制器。完整三套控制器状态、过渡、层权重和角色配置保存在 `AnimationMicroReview/audit-before.json`。源文件回退副本在 `LOCAL_OUTPUT/animation-micro/source-before/`，只恢复本轮的SahurRifleAnimation副本即可撤销本轮生产修改。
 
 ## 验证
 
 - 实机前后同样60Hz输入回放：最大单帧旋转降到进入10.035°、退出11.794°。不是全部视角下的最大值保证。
 - 开火时枪口对准误差前后均约.052°，验证没有因为视觉过渡而让发射方向滞后。
-- 查看原生帧序列，确认姿态逐步交接、双手仍随现有握枪解算保持接触；原始帧在 `.codex/animation-micro/before-rifle/frames` 与 `after-rifle60/frames`。
+- 查看原生帧序列，确认姿态逐步交接、双手仍随现有握枪解算保持接触；原始帧在 `LOCAL_OUTPUT/animation-micro/before-rifle/frames` 与 `after-rifle60/frames`。
 - 43项原生Play Mode检查通过：移动启动/停止、急转、斜向限速、跳跃落地、翻滚、棍/双刀连击、移动攻击、蓄力、旋转、格挡、步枪瞄准/射击、棍投掷及返回。没有记录运行错误。普通移动起步仍1帧，达到九成走速约117ms，停止约100ms。
 - 340项资源检查通过，原动作引用和基础播放速度、层遮罩边界及Prefab脚本引用有效。重新编译成功。JSON报告保存在 `Documentation/AnimationMicroReview/`。
 

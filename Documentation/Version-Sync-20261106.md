@@ -6,4 +6,4 @@ The update brings in the second-island bounce garden, marshmallow friends story,
 
 Validation used the existing Unity 6000.3.23f1 Editor. Script compilation completed without errors. The four new gameplay types compiled, the blackboard prefab and LiberationSans font imported, and the prefab plus all 3,349 objects in the second-island preview scene contain zero missing scripts. The preview scene was closed after inspection. This check does not certify a complete gameplay playthrough.
 
-Incoming revisions, local snapshots and merge receipts are preserved privately under `.codex/uvcs-sync-237`. Concurrent edits to the first-island environment and inspection tools remain in the working copy outside this synchronization commit.
+Incoming revisions, local snapshots and merge receipts are preserved privately under `LOCAL_OUTPUT/uvcs-sync-237`. Concurrent edits to the first-island environment and inspection tools remain in the working copy outside this synchronization commit.

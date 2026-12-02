@@ -16,7 +16,7 @@ Only `Story1WreckBattle.Redesign.cs`, `Story1WreckBattle.Camera.cs`, and the opt
 
 ## Evidence
 
-Authoritative take: `.codex/shark-opening035/final/`. Native 30 Hz functional capture: 3,091 frames, eight-second helm, two real tutorial hits, three film contacts, tail/flight/splash/drift, 70 HP, zero captured runtime errors. Eleven functional/geometry checks pass. Seventy-five independent posed-mesh probes, including all three contact frames, have minimum measured body-envelope gap .003246 m and zero sampled shark/timber intersections. Original shark scale remains (3,3,3); twelve native plank fractures were observed.
+Authoritative take: `LOCAL_OUTPUT/shark-opening035/final/`. Native 30 Hz functional capture: 3,091 frames, eight-second helm, two real tutorial hits, three film contacts, tail/flight/splash/drift, 70 HP, zero captured runtime errors. Eleven functional/geometry checks pass. Seventy-five independent posed-mesh probes, including all three contact frames, have minimum measured body-envelope gap .003246 m and zero sampled shark/timber intersections. Original shark scale remains (3,3,3); twelve native plank fractures were observed.
 
 Observed baseline → final measurements:
 

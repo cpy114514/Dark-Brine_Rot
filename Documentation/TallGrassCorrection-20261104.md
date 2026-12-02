@@ -10,6 +10,6 @@ Scatter.asset 的389971个实例位置、旋转、地表法线哈希保持一致
 
 实际用户当时正在第一岛Play，本轮未Stop/重载场景/切换存档/模拟输入或移动角色，直接通过Unity API保存网格与散布资源。只重启草散布组件以刷新自己的批次。之后检测到Editor已停止Play（非本轮命令停止），尊重其当前状态，未重新开游戏。
 
-原生证据 `.codex/tall-grass071/`：before.png与after.png采用同一镜头位置；shore.png为海岸视角。已查看两种视角。audit.json通过，28152个草根抽样无沙滩草根、悬空或缺失地面；抽样草叶处于扩大的裁剪范围，Shader错误0，原种植哈希一致。这是定向形态修正与抽样验证，没有宣称全场景最终美术批准或FPS测量。
+原生证据 `LOCAL_OUTPUT/tall-grass071/`：before.png与after.png采用同一镜头位置；shore.png为海岸视角。已查看两种视角。audit.json通过，28152个草根抽样无沙滩草根、悬空或缺失地面；抽样草叶处于扩大的裁剪范围，Shader错误0，原种植哈希一致。这是定向形态修正与抽样验证，没有宣称全场景最终美术批准或FPS测量。
 
 回退：asset-before/包含原四个Tuft及Scatter资源副本，保留原GUID即可通过Unity导入/原生资产操作恢复；NaturalIslandGrass068.before.cs保留此前生成工具文本。validated-assets.json记录交付资源哈希。未写入角色存档、未保存场景、未改战斗逻辑、未打包exe、未提交或推送。

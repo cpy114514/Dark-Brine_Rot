@@ -6,7 +6,7 @@ The user requested recording and reviewing the current animation, keeping its ov
 
 `Tools/ReviewBladeAnimationV236.cs` records actual Input System keyboard/mouse actions, normal Animator evaluation and the final native SRP camera output in the existing Unity Editor. The fixture first equips the real rifle, then switches to owned twin blades. Shots cover idle/movement, three-hit combo, charged rush, early charge cancellation, guard release, spin release and actual contact. Before/after recordings contain **922 / 923 native 960x540 frames**, at **60Hz simulation**. Each shot is continuous; resets between shots are omitted. `Tools/AnalyzeBladeAnimationV236.py` encodes the frames at their original rate and produces consecutive transition sheets; `Tools/CompareBladeAnimationV236.py` aligns the important ownership changes in a side-by-side clip.
 
-Artifacts under `.codex/blade-animation-polish-20261021/`:
+Artifacts under `LOCAL_OUTPUT/blade-animation-polish-20261021/`:
 
 - `baseline-60/BladeAnimation-baseline-60.mp4`
 - `after-60/BladeAnimation-after-60.mp4`

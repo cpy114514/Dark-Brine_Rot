@@ -38,13 +38,13 @@
 
 第一岛原有场景和光照中，使用实际玩家预制体、虚拟手柄事件与带真实 `Health` 的训练柱录制。临时停用附近 AI 以稳定镜头，效果仍通过原生武器、动画和伤害反馈路径触发。爆炸调用实际 `BombardinoBlastFX.Initialize` 入口。
 
-- `.codex/vfx037/island-final/Brine-Combat-Native.mp4`：第一岛连续录屏，包含八类动作。
-- `.codex/vfx037/island-final/Native-Review.jpg`：原生画面检查图。
-- `.codex/vfx037/island-final/result.json`：15 项原生检查通过，无运行错误；覆盖命中、蓄力、回收、预算、相机深度恢复。
-- `.codex/vfx037/regression.json`：55 项原生战斗与输入检查通过，无运行错误；覆盖手柄、键鼠、武器切换、近战、蓄力、旋转、治疗、格挡、步枪、装备/地图/暂停与提示切换。
-- `.codex/vfx037/opening-pad/review.json`：手柄完整鲨鱼开场通过，3031 帧；8.02 秒掌舵、全部教学、2 次教学命中、3 次演出接触与后续流程完整，最终 70 HP，无运行错误。
-- `.codex/vfx037/reload/before.json` 与 `after.json`：重载前后均为 1 个全局池、每个角色 3 个视觉节点、18 个受检查运行时网格。
-- `.codex/vfx037/source-sha256.json`：录制版本的 30 个实现与资源文件哈希。
+- `LOCAL_OUTPUT/vfx037/island-final/Brine-Combat-Native.mp4`：第一岛连续录屏，包含八类动作。
+- `LOCAL_OUTPUT/vfx037/island-final/Native-Review.jpg`：原生画面检查图。
+- `LOCAL_OUTPUT/vfx037/island-final/result.json`：15 项原生检查通过，无运行错误；覆盖命中、蓄力、回收、预算、相机深度恢复。
+- `LOCAL_OUTPUT/vfx037/regression.json`：55 项原生战斗与输入检查通过，无运行错误；覆盖手柄、键鼠、武器切换、近战、蓄力、旋转、治疗、格挡、步枪、装备/地图/暂停与提示切换。
+- `LOCAL_OUTPUT/vfx037/opening-pad/review.json`：手柄完整鲨鱼开场通过，3031 帧；8.02 秒掌舵、全部教学、2 次教学命中、3 次演出接触与后续流程完整，最终 70 HP，无运行错误。
+- `LOCAL_OUTPUT/vfx037/reload/before.json` 与 `after.json`：重载前后均为 1 个全局池、每个角色 3 个视觉节点、18 个受检查运行时网格。
+- `LOCAL_OUTPUT/vfx037/source-sha256.json`：录制版本的 30 个实现与资源文件哈希。
 
 视频以原生固定步长捕获后编码为 30 fps，保留实际动作时序；仅叠加动作名称。没有后期增强特效或生成式替换画面。固定步长录屏用于动作与视觉审核，不用于证明实时帧率。
 

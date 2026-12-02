@@ -53,13 +53,13 @@ Sahur 的攻击来自用户指定的 StandingMeleeAttackDownward，保留右手�
 
 原鲨鱼 .blend、原鲨鱼 FBX、用户斜劈 FBX 的 SHA256 与开始前完全相同。最终停止 Play Mode 后恢复并核对原存档：`8D8664A0E3EEA197CD5FA6D48D998783932DB75077DE62CEC62AC628DC725B57`。保留用户现有未提交修改；本次未提交或推送。
 
-游戏录像：项目根目录 `.codex/encounter-v001/encounter-final-preview.mp4`。三个评审视角：同目录 `multiview/front-review.mp4`、`side-review.mp4`、`three-quarter-review.mp4`。预览剪接了碎船和自动交手，中间可操作的随机战斗等待段被省略。最终质量记录为 FINAL / 自主评审完成，未伪造额外人工视觉评分或用户批准。
+游戏录像：项目根目录 `LOCAL_OUTPUT/encounter-v001/encounter-final-preview.mp4`。三个评审视角：同目录 `multiview/front-review.mp4`、`side-review.mp4`、`three-quarter-review.mp4`。预览剪接了碎船和自动交手，中间可操作的随机战斗等待段被省略。最终质量记录为 FINAL / 自主评审完成，未伪造额外人工视觉评分或用户批准。
 
 ## 2026-10-07 结尾站姿跳变修复
 
 原验证检查了倒地过程中和上岛结果，却遗漏影片完成到场景卸载之间的姿势。`IsComplete` 后 LateUpdate 提前返回，Animator 接管后把 Sahur 恢复成直立。现在完成后仍在 LateUpdate 采样冻结的最后倒地姿势，直到卸载；不推进影片时钟，不接管败北阶段位移或黑屏计时。
 
-`Tools/VerifyFinalePoseHold.cs` 在执行顺序 2000 的 LateUpdate 检查真实渲染前姿势，贯穿 Defeat、Finished、暂停和上岛。修复前 293 帧中 292 帧直立；修复后 294 帧中直立为 0，头到髋的轴线与世界竖直方向点积绝对值最大 .00230。暂停 22 帧、影片时钟冻结、3/3 交手、丢棍、生命归零、无复活 UI、昏迷无棍上岛及静音均通过。记录和前后游戏截图位于 `.codex/finale-pose-hold-20261007/`。源码重编译无错误，实测无新控制台错误。
+`Tools/VerifyFinalePoseHold.cs` 在执行顺序 2000 的 LateUpdate 检查真实渲染前姿势，贯穿 Defeat、Finished、暂停和上岛。修复前 293 帧中 292 帧直立；修复后 294 帧中直立为 0，头到髋的轴线与世界竖直方向点积绝对值最大 .00230。暂停 22 帧、影片时钟冻结、3/3 交手、丢棍、生命归零、无复活 UI、昏迷无棍上岛及静音均通过。记录和前后游戏截图位于 `LOCAL_OUTPUT/finale-pose-hold-20261007/`。源码重编译无错误，实测无新控制台错误。
 
 本次保护的是当前用户存档，停止 Play Mode 后 SHA256 与开始前相同：`603DE433CED02BCCDE45826C1982AC276ADE663811ADD1AE5C21A2FFC3109839`；未恢复旧动画制作时的历史存档。
 
@@ -67,4 +67,4 @@ Sahur 的攻击来自用户指定的 StandingMeleeAttackDownward，保留右手�
 
 倒地姿势仍保持，但身体以胸口为支点随真实 OceanWorld 高度和坡度漂浮。高度使用 .22 秒缓动，坡度使用 1.5 m 双向采样及过滤，倾斜上限 10°；影片结束后以 .35 m/s 缓慢漂移。保留原来落入开阔水面的水平轨迹。败北淡出期间取消旧的强制下沉，直到场景卸载持续漂浮；暂停保持位置、倾斜和影片时钟。
 
-`VerifyFinalePoseHold.Verify("waves-final",true,true)` 实际 Play Mode 通过：232 帧无直立，随当前大浪胸口高度跨度 4.131 m、旋转变化 6.240°、头部最低水线余量 .040 m，暂停 18 帧位移/转动为 0；三次双方交手、丢棍、生命归零、无复活 UI、昏迷无棍上岛和静音全部通过。截图及结果位于 `.codex/finale-pose-hold-20261007/waves-final*`，实际游戏视角复查了早中晚漂浮画面，漂浮残骸会经过并遮挡角色。重编译无错误，运行无新增控制台错误，当前用户存档 SHA256 保持 `603DE433CED02BCCDE45826C1982AC276ADE663811ADD1AE5C21A2FFC3109839`。
+`VerifyFinalePoseHold.Verify("waves-final",true,true)` 实际 Play Mode 通过：232 帧无直立，随当前大浪胸口高度跨度 4.131 m、旋转变化 6.240°、头部最低水线余量 .040 m，暂停 18 帧位移/转动为 0；三次双方交手、丢棍、生命归零、无复活 UI、昏迷无棍上岛和静音全部通过。截图及结果位于 `LOCAL_OUTPUT/finale-pose-hold-20261007/waves-final*`，实际游戏视角复查了早中晚漂浮画面，漂浮残骸会经过并遮挡角色。重编译无错误，运行无新增控制台错误，当前用户存档 SHA256 保持 `603DE433CED02BCCDE45826C1982AC276ADE663811ADD1AE5C21A2FFC3109839`。

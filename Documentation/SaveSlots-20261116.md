@@ -50,5 +50,5 @@ Re-run with a stopped Editor on Second Island:
 3. Run `VerifySaveSlots.NewGame`, then `VerifySaveSlots.SaveFailure` with the same tool.
 4. Run `VerifySaveSlots.Desktop` to stop Play and trigger preservation checks.
 
-Local screenshots and JSON results are under `.codex/save-slots/`. The existing
-session guard records preservation results under `.codex/twin-blade-moving-attacks/`.
+Local screenshots and JSON results are under `LOCAL_OUTPUT/save-slots/`. The existing
+session guard records preservation results under `LOCAL_OUTPUT/twin-blade-moving-attacks/`.

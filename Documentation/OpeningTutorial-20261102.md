@@ -14,7 +14,7 @@
 
 ## 验证与限制
 
-`.codex/opening054/` 保留基线、逐帧截图、原生视频、接触检查、专项测试和回退副本。所有固定步长录制是复现用模拟，不是实机 FPS 基准。
+`LOCAL_OUTPUT/opening054/` 保留基线、逐帧截图、原生视频、接触检查、专项测试和回退副本。所有固定步长录制是复现用模拟，不是实机 FPS 基准。
 
 `baseline`：3037 帧，2 个教程真实接触、3 个电影接触、70HP，流程通过但用户报告的视觉缺陷可见。`after-1` 因改变扑咬前半身姿态影响教程接触而拒绝；已将前向约束限定为表面游泳。`after-2` 虽然 2888 帧流程通过、47 个独立几何采样没有木头交叉，但松手交接仍有约 77° 单帧跳变，趴下段出现约 19m 的原生躯干解穿插位移，不能作为视觉验收。
 
@@ -24,9 +24,9 @@
 
 ## 保留与回退
 
-所有本轮修改前源码和三套 controller 位于 `.codex/opening054/rollback/`。停止 Play 后只恢复相应目标文件并重新导入即可；不要回退整个工作区，以免丢失走路体力、双刀和 task052 抓走过场的既有改动。开场测试使用排队原生输入与临时 InputSettings，结束后恢复物理设备、用户存档、偏好和原场景；最终恢复结果以 `restored.json` 为准。
+所有本轮修改前源码和三套 controller 位于 `LOCAL_OUTPUT/opening054/rollback/`。停止 Play 后只恢复相应目标文件并重新导入即可；不要回退整个工作区，以免丢失走路体力、双刀和 task052 抓走过场的既有改动。开场测试使用排队原生输入与临时 InputSettings，结束后恢复物理设备、用户存档、偏好和原场景；最终恢复结果以 `restored.json` 为准。
 
 用户另要求的一次性继续任务已通过应用创建：`tungtung`，2026-11-03 04:30（当前会话 UTC），同一聊天，只执行一次。任务应读取最新完成状态，不重复改动已经验收部分。
 
 
-2026-11-02 即时继续：用户要求现在执行，定时任务 tungtung 已暂停，避免明早重复。task058 已恢复编辑器并完成双爪第一轮实现与两次完整抓走回放，见 AnimationWorkflow/project-animation-context.md 最新记录及 .codex/claws058。甩尾仍未完成。原 VCS 设置备份 .codex/recovery058，当前 Visible Meta Files；原 MainMenu/键鼠/偏好恢复，存档字节相同。
+2026-11-02 即时继续：用户要求现在执行，定时任务 tungtung 已暂停，避免明早重复。task058 已恢复编辑器并完成双爪第一轮实现与两次完整抓走回放，见 AnimationWorkflow/project-animation-context.md 最新记录及 LOCAL_OUTPUT/claws058。甩尾仍未完成。原 VCS 设置备份 LOCAL_OUTPUT/recovery058，当前 Visible Meta Files；原 MainMenu/键鼠/偏好恢复，存档字节相同。

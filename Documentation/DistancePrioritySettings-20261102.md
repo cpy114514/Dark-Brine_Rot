@@ -35,4 +35,4 @@
 
 更远的范围会增加潜在几何和提交量，降低像素/阴影/纹理开销不代表一定抵消全部成本。本轮不声称整体 FPS 提升或独立 Player 帧率达标，没有构建新安装包。已有 606 个植物 Prefab 缺失问题保持原状。
 
-证据目录：`.codex/far-view-settings-20261102/`，包含剔除夹具、真实启动检查、旧/新范围 PNG、`shader-coverage.json`、`state-integrity.json` 和 `local-graphics-applied.json`。工具位于 Assets 外：`Tools/VerifyFirstRunSettings.cs`、`Tools/VerifyDistantRendering.cs`。
+证据目录：`LOCAL_OUTPUT/far-view-settings-20261102/`，包含剔除夹具、真实启动检查、旧/新范围 PNG、`shader-coverage.json`、`state-integrity.json` 和 `local-graphics-applied.json`。工具位于 Assets 外：`Tools/VerifyFirstRunSettings.cs`、`Tools/VerifyDistantRendering.cs`。

@@ -24,7 +24,7 @@ No manual Unity setup steps remain for the installed V1 assets. The system start
 
 The pass runs **before transparents**, so transparent ocean, pressure waves, trails and particles keep their existing renderers and do not produce their own depth/normal ink outlines. Native overlay UI renders afterward. Existing water/cloud shaders are not replaced. The manager applies reversible fog/ambient tint from the current active scene's baseline; `EnvironmentChanged` is the extension point for future ocean, sky, cloud or atmospheric adapters.
 
-Both PC and Mobile renderer data contain exactly one Universal Visual Style feature. Existing PC SSAO remains. Renderer feature recovery maps are populated with the proper native subasset IDs. Unity migrated the older Mobile renderer serialization from version 2 to 3 without changing its existing render mode/stencil settings. Original renderer bytes are retained under `.codex/visual-style-v1/renderer-before/`.
+Both PC and Mobile renderer data contain exactly one Universal Visual Style feature. Existing PC SSAO remains. Renderer feature recovery maps are populated with the proper native subasset IDs. Unity migrated the older Mobile renderer serialization from version 2 to 3 without changing its existing render mode/stencil settings. Original renderer bytes are retained under `LOCAL_OUTPUT/visual-style-v1/renderer-before/`.
 
 Presets remain immutable during gameplay. No original material/shader asset is swapped or rewritten, no per-object style update loop is installed, and the illustration material is cached per renderer feature. Additional presets can reuse the data schema and stable IDs; new effect families can extend the renderer/environment event. V1's gallery composition is tuned for the initial two styles.
 
@@ -40,7 +40,7 @@ To regenerate after adjusting preset parameters, use the existing Unity CLI:
 2. Enter Play with `unity command editor_play`, then run the same file with entry `CaptureVisualStylesV1.Start`. It writes a matching frozen pair, configures their importers/asset references and stops its test Play session.
 3. Run entry `CaptureVisualStylesV1.Restore` to restore the recorded workspace. Source scenes are not saved by this workflow.
 
-The Editor menu **Dark Brine → Visual Styles** can repair/install preset/feature assets and assign regenerated previews. Repair preserves existing preset tuning and is idempotent. Full camera/time/actor provenance is in `.codex/visual-style-v1/preview-provenance.json`.
+The Editor menu **Dark Brine → Visual Styles** can repair/install preset/feature assets and assign regenerated previews. Repair preserves existing preset tuning and is idempotent. Full camera/time/actor provenance is in `LOCAL_OUTPUT/visual-style-v1/preview-provenance.json`.
 
 ## Verification performed
 
@@ -103,7 +103,7 @@ Modified:
 - `Assets/Settings/PC_Renderer.asset` — appends the feature and recovery map while retaining SSAO.
 - `Assets/Settings/Mobile_Renderer.asset` — appends the feature/recovery map and native serialization migration.
 
-New Unity files/folders also have their generated `.meta` sidecars. `.codex/visual-style-v1/file-manifest.json` enumerates the exact paths, including metadata. `.codex` screenshots, provenance, backups and reports are QA artifacts rather than shipped runtime assets.
+New Unity files/folders also have their generated `.meta` sidecars. `LOCAL_OUTPUT/visual-style-v1/file-manifest.json` enumerates the exact paths, including metadata. `LOCAL_OUTPUT` screenshots, provenance, backups and reports are QA artifacts rather than shipped runtime assets.
 
 ## Reversibility
 

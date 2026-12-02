@@ -28,11 +28,11 @@ The environmental component uses three loop sources plus six bounded accent voic
 
 ## Authoring and validation
 
-`Tools/FetchIsland2Audio.py` downloads public CC0 source packs to local staging. `Tools/BuildIsland2Audio.py` reproduces the processed masters. `Tools/InstallIsland2Audio.cs` configures native Unity import settings, creates `Island 2 - Soundscape`, bakes the river field, assigns the audio profile and scene-local swings, and saves through the Editor. The pre-pass scene is backed up locally at `.codex/island2-audio/before.unity`.
+`Tools/FetchIsland2Audio.py` downloads public CC0 source packs to local staging. `Tools/BuildIsland2Audio.py` reproduces the processed masters. `Tools/InstallIsland2Audio.cs` configures native Unity import settings, creates `Island 2 - Soundscape`, bakes the river field, assigns the audio profile and scene-local swings, and saves through the Editor. The pre-pass scene is backed up locally at `LOCAL_OUTPUT/island2-audio/before.unity`.
 
 `VerifyIsland2Audio.Prepare()` runs an isolated Play session. Checks cover native installation, streaming playback, near/far river gain, wet/dry selection, real W-input footstep triggering, pause/resume, master volume routing, boss warning readers and ambient ducking, all four melody clips, original cue fallback outside Island 2, additive scene suspension, disable/re-enable without duplicate sources, and resource survival across scene reload. Formal save bytes are checked after Play.
 
-The local `.codex/island2-audio/audition.wav` is an 18-second offline sound-design reel, not a captured gameplay mix. Runtime reports and save snapshots are under `.codex/island2-audio/playtest`; those snapshots must stay local. No standalone build, commit or upload is included.
+The local `LOCAL_OUTPUT/island2-audio/audition.wav` is an 18-second offline sound-design reel, not a captured gameplay mix. Runtime reports and save snapshots are under `LOCAL_OUTPUT/island2-audio/playtest`; those snapshots must stay local. No standalone build, commit or upload is included.
 
 Final Unity 6000.3.23f1 compilation and isolated regression passed without runtime errors. The report contains 20 check/measurement records. River gain measured approximately 0.606 at the river and 0 far away. Warmed listener output was non-silent (maximum sampled RMS about 0.0234, sampled peak about 0.0758); this is an ambient output snapshot, not a worst-case loudness test. Pause/resume, master routing, state-driven warnings, source re-enable, scene reload and non-island fallback passed. Formal save files remained byte-identical; the editor returned stopped to the clean saved scene.
 

@@ -21,7 +21,7 @@ Unity 官方说明：指定摄像机的 DrawMesh 提交分配会保留到该摄�
 
 ## 验证范围
 
-验证工具：`Tools/VerifyGrassStability.cs`。原始记录位于 `.codex/stability-20261106`；崩溃前日志已单独保留为 `crash-editor.log`。
+验证工具：`Tools/VerifyGrassStability.cs`。原始记录位于 `LOCAL_OUTPUT/stability-20261106`；崩溃前日志已单独保留为 `crash-editor.log`。
 
 本轮使用实际第一岛 Environment + Lighting，检查 20,000 次未渲染摄像机提交被拒绝，并用实际相机渲染确认草地仍然显示。持续测试期间交替渲染和不渲染相机，反复启停草地组件，记录 Windows 进程 Private Bytes 和 Unity 已分配内存。测试设有内存增长保护，不刻意重现会耗尽系统内存的旧行为。
 
@@ -46,5 +46,5 @@ Unity 的崩溃场景副本已保存在 `Assets/_Recovery`。本轮不保存或�
 
 相同编辑器 Game View 的 draw calls 从 4,009 降至 1,617，triangles 保持 53,558,679；受控开关测试重复确认合批差异。同机位渲染的近地取样区域像素一致。脚本域重载及两轮 Play 进出未新增 Ring Buffer、运行时异常或设备丢失日志。五场景与正式存档哈希核验未改变。此项验证不代表长期警告已根治，也不代替独立构建、完整通关和 90 分钟稳定性验收。
 
-完整范围、原始数据和前后图：本轮记录（`.codex/ring-buffer-review-20261107/review.md`）。
+完整范围、原始数据和前后图：本轮记录（`LOCAL_OUTPUT/ring-buffer-review-20261107/review.md`）。
 

@@ -1,6 +1,6 @@
 # 操控、战斗与稳定性复核 · 2026-11-06
 
-分支 `codex/gameplay-feel-polish`。基于已存在的控制预设、动作遮罩、跳跃缓冲、离地宽限、局部命中顿帧和三套武器实现做局部修正。旧场景与用户未提交改动保留；本轮源文件快照及开始时的完整补丁在 `.codex/gameplay-polish/source-before/`、`workspace-before.patch`。
+基于已存在的控制预设、动作遮罩、跳跃缓冲、离地宽限、局部命中顿帧和三套武器实现做局部修正。旧场景与用户未提交改动保留；本轮源文件快照及开始时的完整补丁在 `LOCAL_OUTPUT/gameplay-polish/source-before/`、`workspace-before.patch`。
 
 ## 实际修改
 
@@ -13,7 +13,7 @@
 
 ## 原生验证
 
-`Documentation/GameplayPolishReview/` 保留本次结果，原始帧、运行配置与测试源在 `.codex/gameplay-polish/` 和 `Tools/ReviewGameplayPolish.cs`。
+`Documentation/GameplayPolishReview/` 保留本次结果，原始帧、运行配置与测试源在 `LOCAL_OUTPUT/gameplay-polish/` 和 `Tools/ReviewGameplayPolish.cs`。
 
 | 回放 | 检查数 | 结果 |
 |---|---:|---|

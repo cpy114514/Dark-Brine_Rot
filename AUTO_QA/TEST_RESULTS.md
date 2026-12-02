@@ -1,6 +1,6 @@
 # Test results
 
-Batches 001–034 cover Unity Editor and standalone Player checks. The batch log includes Codex-assisted automation. See the issue and coverage notes before using a historical result to assess a newer build. [Bug reports](BUG_REPORT.md) · [Animation reviews](ANIMATION_REVIEW.md) · [Coverage notes](NEXT_TASK.md)
+Batches 001–034 cover Unity Editor and standalone Player checks. The batch log includes automated checks. See the issue and coverage notes before using a historical result to assess a newer build. [Bug reports](BUG_REPORT.md) · [Animation reviews](ANIMATION_REVIEW.md) · [Coverage notes](NEXT_TASK.md)
 
 | Batches | What was checked | Evidence |
 | --- | --- | --- |

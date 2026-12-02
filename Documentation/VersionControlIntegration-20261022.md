@@ -2,7 +2,7 @@
 
 The user explicitly requested resolving UVCS conflicts with local work taking priority, then uploading the current project to GitHub. Workspace cs181 was behind `/main` cs182; Git initially had no unresolved entries and matched origin/main atff39f8a.
 
-Before updating,352 local authored files (320,060,331bytes), Plastic metadata, the current human save and a copy of the original unsaved Story1 were preserved under ignored `.codex/uvcs-repair-20261022`. Ancestor/incoming contributors and native merge-tool decisions are retained there. An initial noninteractive update could not answer a directory conflict and made no completed update; the subsequent native update resolved it and completed with exit0.
+Before updating,352 local authored files (320,060,331bytes), Plastic metadata, the current human save and a copy of the original unsaved Story1 were preserved under ignored `LOCAL_OUTPUT/uvcs-repair-20261022`. Ancestor/incoming contributors and native merge-tool decisions are retained there. An initial noninteractive update could not answer a directory conflict and made no completed update; the subsequent native update resolved it and completed with exit0.
 
 ## Resolution
 

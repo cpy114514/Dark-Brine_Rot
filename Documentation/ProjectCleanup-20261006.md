@@ -37,4 +37,4 @@
 - 碎船鲨鱼剧情检查通过：202 个碎片、双方交手、Sahur 战败、丢失棍子，以及无武器昏迷上岛。
 - 存档已恢复；编辑器停在 MainMenu，场景文件、构建场景配置和插件未修改。
 
-检查记录在本地 `.codex/cleanup/`。重复资源审计可运行 `Tools/AuditProjectCleanup.cs` 的 `AuditProjectCleanup.Run`；清理工具 `CleanProjectAssets.Run` 默认只预览计划。
+检查记录在本地 `LOCAL_OUTPUT/cleanup/`。重复资源审计可运行 `Tools/AuditProjectCleanup.cs` 的 `AuditProjectCleanup.Run`；清理工具 `CleanProjectAssets.Run` 默认只预览计划。

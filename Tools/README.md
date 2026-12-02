@@ -4,6 +4,8 @@
 
 这里保留场景配置、模型导入、动画制作和玩法验证工具。它们位于 `Assets/` 外，按需通过 Unity Pipeline 执行，不参与游戏编译。
 
+文档中的 `LOCAL_OUTPUT/` 指本机生成报告、截图及日志的目录。路径中的后半段对应实际文件或运行记录。
+
 - `Diagnostics/VersionControl/`：Unity Version Control 的历史诊断脚本。
 - `AnimationSources/`：动画源文件与授权说明。
 - `ProfileWholeGame.cs`、`VerifyWholeGameOptimization.cs`：性能对照与功能检查。
@@ -20,7 +22,7 @@ Unity 固定为 `ProjectSettings/ProjectVersion.txt` 中的版本；当前为 **
 
 | 目的 | 入口 | 行为 |
 | --- | --- | --- |
-| 检查打开场景的缺失 Prefab、脚本和材质 | `InspectProjectIntegrity.cs` → `InspectProjectIntegrity.Run` | 只读，保留 dirty 状态，不开关或保存场景，报告写入 `.codex/project-integrity/` |
+| 检查打开场景的缺失 Prefab、脚本和材质 | `InspectProjectIntegrity.cs` → `InspectProjectIntegrity.Run` | 只读，保留 dirty 状态，不开关或保存场景，报告写入 `LOCAL_OUTPUT/project-integrity/` |
 | 构建场景、Resources 与备份引用审计 | `AuditProjectCleanup.cs` → `AuditProjectCleanup.Run` | 只读；每轮传入唯一 label 保留旧证据；冷缓存耗时可能超过 CLI 默认超时，应先核对输出文件和 Editor 状态，不连续重复启动 |
 | 清理工具 Python 缓存 | `ClearToolPythonCaches.ps1 -Mode Preview`，确认范围后 `-Mode Apply` | 仅清理 Tools/AgentScripts 下未跟踪、有 `.py` 源码的 `__pycache__` 文件；保存清单和哈希；不处理 Unity 缓存、构建、截图、视频、存档或历史记录 |
 | 既有局部代码回归 | `RunProjectMaintenanceChecks.ps1` | 专项检查引导线/地图等既有维护修改，不代表全流程通关 |
@@ -46,6 +48,6 @@ pwsh -NoProfile -File Tools/ClearToolPythonCaches.ps1 -Mode Preview
 
 ## 历史工具的处理
 
-`CleanupGeneratedBuildsV243.ps1`、`CleanupSupersededPlayers.ps1` 是针对以往固定清单的清理脚本；它们操作 `.codex` 中当时批准的旧构建，**不是本轮清理入口**。大量带版本号的 Build/Review/Verify 脚本记录了既有专项流程，不仅凭文件年龄或搜索不到调用就删除、迁移或自动运行。先检查写入路径、输入资源和报告约束。
+`CleanupGeneratedBuildsV243.ps1`、`CleanupSupersededPlayers.ps1` 是针对以往固定清单的清理脚本；它们操作 `LOCAL_OUTPUT` 中当时批准的旧构建，**不是本轮清理入口**。大量带版本号的 Build/Review/Verify 脚本记录了既有专项流程，不仅凭文件年龄或搜索不到调用就删除、迁移或自动运行。先检查写入路径、输入资源和报告约束。
 
 项目目录、保留原因和本轮实际结果见 [项目清理记录](../Documentation/ProjectCleanup-20261107.md)。

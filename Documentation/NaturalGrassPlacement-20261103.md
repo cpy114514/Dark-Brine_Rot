@@ -24,11 +24,11 @@
 - 当前已验证的是摆放、贴地、沙滩排除与基本运行；没有宣称达到最终商业美术标准。
 - 玩家存档逐字节恢复，原来的五个场景布局及键鼠输入保持正常。
 
-本地实拍和报告：`.codex/grass-placement068/` 下的 `gameplay-grass.png`、`meadow-beach-2.png`、`final-audit.json`、`live-smoke.json`、`restored.json`。
+本地实拍和报告：`LOCAL_OUTPUT/grass-placement068/` 下的 `gameplay-grass.png`、`meadow-beach-2.png`、`final-audit.json`、`live-smoke.json`、`restored.json`。
 
 ## 回退和后续编辑
 
-整场景原始副本：`.codex/grass-placement068/Environment.before.unity`。原草的激活状态：同目录 `legacy-states.json`。
+整场景原始副本：`LOCAL_OUTPUT/grass-placement068/Environment.before.unity`。原草的激活状态：同目录 `legacy-states.json`。
 
 使用 Unity Pipeline 执行（停止 Play Mode、先保存其他场景编辑）：
 

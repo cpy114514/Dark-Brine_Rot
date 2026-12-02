@@ -15,7 +15,7 @@ Only `WorldPerformanceManager.cs` and `MavisFoliageWind.shader` contain producti
 
 ## Evidence and limits
 
-Private evidence is in `.codex/grass038`. `Tools/GrassContinuity038.cs` preserves/restores the editor and save state; `Tools/VerifyGrassContinuity038.cs` provides repeatable native probes outside Assets.
+Private evidence is in `LOCAL_OUTPUT/grass038`. `Tools/GrassContinuity038.cs` preserves/restores the editor and save state; `Tools/VerifyGrassContinuity038.cs` provides repeatable native probes outside Assets.
 
 | Probe | Result |
 |---|---|

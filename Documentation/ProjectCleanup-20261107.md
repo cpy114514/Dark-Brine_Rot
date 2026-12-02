@@ -1,6 +1,6 @@
 # 项目清理与资源完整性检查 — 2026-11-07
 
-本轮以当前整个 Unity 工作为范围，执行只读盘点、可再生成文件清理、已确认损坏资源修复和维护入口整理。遵守 COLLABORATION.md；未删除、搬迁或重命名游戏资产、原始美术、恢复场景、备份、试玩截图/视频及 `.codex` 历史证据，也未清空正在使用的 Library/Temp。没有更改玩法、关卡、角色动画、画质、插件或 Unity 版本。
+本轮以当前整个 Unity 工作为范围，执行只读盘点、可再生成文件清理、已确认损坏资源修复和维护入口整理。遵守 COLLABORATION.md；未删除、搬迁或重命名游戏资产、原始美术、恢复场景、备份、试玩截图/视频及 `LOCAL_OUTPUT` 历史证据，也未清空正在使用的 Library/Temp。没有更改玩法、关卡、角色动画、画质、插件或 Unity 版本。
 
 ## 实际修改
 
@@ -32,7 +32,7 @@ Git 的 binary 属性会禁用文本换行转换与文本合并；这是本次�
 | `Assets/Editor`、`Tools` | Unity 编辑工具与外部构建/验证流程；带版本号不代表无用，不批量运行旧生成器 |
 | `ArtSource`、`BlenderWork`、`ConceptArt` | 原始制作文件与美术过程，保留；`.blend1` 也作为用户恢复副本保留 |
 | `Assets/_Recovery`、`Assets/Temp`、修复备份目录 | 恢复/历史内容，保留；审计未发现常规资产对这些备份的依赖，但不据此删除 |
-| `.codex`、`AUTO_QA`、`Documentation`、宣传片 out | 测试证据、记录和交付内容，保留。仅第一岛试玩目录约 32.98 GiB，是本轮盘点中最大的单个子目录 |
+| `LOCAL_OUTPUT`、`AUTO_QA`、`Documentation`、宣传片 out | 测试证据、记录和交付内容，保留。仅第一岛试玩目录约 32.98 GiB，是本轮盘点中最大的单个子目录 |
 | `Library`、`Temp`、`Logs`、`UserSettings`、`.git`、`.plastic` | 编辑器和版本管理工作数据；当前会话正在使用，不清空、不改工作区元数据 |
 
 本轮未证明存在可安全删除的游戏资源，资源删除数量为 0。释放空间较少；主要成果是修复实际二进制损坏、补齐审计覆盖及明确可重复使用的维护入口。
@@ -50,4 +50,4 @@ Git 的 binary 属性会禁用文本换行转换与文本合并；这是本次�
 - Play 区间日志：运行时 Exception 0、Ring Buffer 0、脚底缓存加载失败 0；保留 2 条 CLI 初始化连接超时错误，不把控制台描述为绝对零错误。
 - 冷缓存的首次全资源审计超出 30 秒 CLI 响应期限，但 Editor 后续完成并写出报告；Play 初始化期间还发生过连接超时。操作失败记录保留，不将其当作游戏 Bug，也不以超时响应宣称测试通过。清理 helper 初版路径祖先检查在删除前停滞，已停止自己的 helper 并修正，最终 Apply 清单独立保存。
 
-本轮原始数据在 `.codex/project-cleanup-20261107/`，依赖列表在 `.codex/cleanup/dependencies-20261107-cleanup-*.json`；当前工作区检查在 `.codex/project-integrity/`。入口清单见 [Tools/README.md](../Tools/README.md)。最终文件保护和日志核验见本轮 `verification.json`、`final-workspace.json`、`play-log-result.json`。
+本轮原始数据在 `LOCAL_OUTPUT/project-cleanup-20261107/`，依赖列表在 `LOCAL_OUTPUT/cleanup/dependencies-20261107-cleanup-*.json`；当前工作区检查在 `LOCAL_OUTPUT/project-integrity/`。入口清单见 [Tools/README.md](../Tools/README.md)。最终文件保护和日志核验见本轮 `verification.json`、`final-workspace.json`、`play-log-result.json`。

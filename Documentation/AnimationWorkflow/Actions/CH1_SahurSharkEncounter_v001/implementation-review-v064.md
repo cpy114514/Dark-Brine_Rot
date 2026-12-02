@@ -9,7 +9,7 @@ to the calibrated guard direction. A versioned FBX copy keeps the existing rig,
 Avatar and animation, with root rotation offset increased by 180 degrees.
 PLAYER_Throw_v064 starts at +3.795 degrees; near release the head faces forwards.
 The isolated native sampling reports are throw-facing-PLAYER_Throw_v006.json and
-throw-facing-PLAYER_Throw_v064.json in .codex/opening-optimization-20261012.
+throw-facing-PLAYER_Throw_v064.json in LOCAL_OUTPUT/opening-optimization-20261012.
 The active definition, historical-beat normalization and preload list now use
 v064. Original source assets and ordinary gameplay boomerang are preserved.
 PreviousEncounterDefinition.asset in Resources/Encounter/v064 preserves the
