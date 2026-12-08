@@ -1,0 +1,11 @@
+Grab3D Cozy Christmas & Winter Kit
+Creative Commons Zero 1.0 Universal
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Gingerbread House: https://grab3d.com/models/food/gingerbread-house/
+Christmas Village House: https://grab3d.com/models/props/christmas-village-house/
+Christmas Lamp Post: https://grab3d.com/models/city/christmas-lamp-post/
+Christmas Light String: https://grab3d.com/models/furniture/christmas-lights/
+
+Imported the full-resolution GLB releases. Grab3D documents AI assistance
+in the Blender scripts used to author these procedural models.

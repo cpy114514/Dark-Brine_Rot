@@ -1,0 +1,8 @@
+Linkuriboh - Yu-gi-oh! Vrains
+Author: Miaru3d
+https://sketchfab.com/miaru3d
+Source: https://sketchfab.com/3d-models/linkuriboh-yu-gi-oh-vrains-b9c0bdd8d83a4f6ea1258854b13b9e29
+License: Creative Commons Attribution 4.0
+http://creativecommons.org/licenses/by/4.0/
+User-supplied GLB. Original skinned rig and textures retained.
+Added Unity flight, hovering, hand and tail animation, follow behaviour and Christmas activity integration.

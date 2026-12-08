@@ -8,17 +8,34 @@ using Mark = MarshmallowHollowArt.Mark;
 [DisallowMultipleComponent]
 public sealed class MarshmallowHollow : MonoBehaviour
 {
-    [SerializeField] Mesh marshmallowMesh;
+    [SerializeField] Mesh marshmallowMesh, sugarstoneMesh;
+    [SerializeField] Texture2D mineralNormal;
+    [SerializeField] GameObject bellModel, crateModel;
     [SerializeField] GameObject guidePrefab, scoutPrefab, hopperPrefab, huskPrefab;
+    [SerializeField] Transform authoredShell;
     static readonly Vector3 Origin = new Vector3(4200, 2640, -2500);
     static readonly Vector3 EntranceExit = new Vector3(0,0,2);
+    static readonly Vector3 GalleryLift = new Vector3(7.2f,8,139.8f);
     static readonly Vector3[] Checkpoints =
     {
         new Vector3(0,0,9.5f), new Vector3(0,0,33), new Vector3(0,8,72),
         new Vector3(0,8,95), new Vector3(0,8,137)
     };
+    static readonly string[] CheckpointNames = { "Pump House", "Crystalline Mine", "Echo Archive", "Kiln Antechamber", "Last Stone Wall" };
+    static readonly Vector3[] ReturnLiftSites =
+    {
+        new Vector3(-7.4f,-2,36.5f), new Vector3(4.3f,8,77.5f), new Vector3(8.6f,8,96.9f)
+    };
     static readonly int[] PrismAnswer = { 1, 3, 2 };
     static readonly string[] Compass = { "N", "E", "S", "W" };
+    static readonly Mark[] PrismMarks = { Mark.Wave, Mark.Kiln, Mark.Island };
+    static readonly float[] PrismColumns = { -6.3f, 3.1f, 8.35f };
+    static readonly string[] EchoNotes =
+    {
+        "The founders built a lift to escape the storm sea. They did not know it could draw people in.",
+        "Someone replaced the old anchor with a receiver. The test record names the surface landing slope.",
+        "The last surveyor saw a signal leave the island just before the aircraft fell."
+    };
     static readonly float[] DoorPositions = { 29f, 68f, 99f, 130f };
     static readonly Mark[] ArchiveAnswer = { Mark.Plane, Mark.Falling, Mark.Slope };
     static readonly string[] Objectives =
@@ -36,9 +53,9 @@ public sealed class MarshmallowHollow : MonoBehaviour
     static readonly string[] Hints =
     {
         "PIP  ·  The old switch reads weight. Stand on it and set your wristband to normal gravity.",
-        "PIP  ·  Use low gravity to reach the shelf. Match each prism to the direction engraved above it, then press the switch.",
-        "PIP  ·  Three tiles record a journey. Start with what brought you here and finish where you woke.",
-        "PIP  ·  Jump over the floor wave. When the floor circles glow, step onto one in normal gravity.",
+        "PIP  ·  Reach the shelf in low gravity. Read the surveyor's bearings by the left wall before turning the prisms.",
+        "PIP  ·  Find the three scene carvings, then touch the tiles in the order the journey happened.",
+        "PIP  ·  Jump the floor wave and sidestep the copper vent circles. Press a mint plate in normal gravity to open the core.",
         "PIP  ·  The mark in the margin belongs to somewhere else. Take a rubbing before we leave."
     };
 
@@ -57,17 +74,22 @@ public sealed class MarshmallowHollow : MonoBehaviour
     MarshmallowHollowArt art;
     MarshmallowHollowGuardian guardian;
     Transform guide, guideVisual, hopper, shortcut, upperShortcut, reward;
+    Transform resumeLift;
     ChickenBroAI hopperAI;
     CharacterController hopperBody;
     Transform[] gates = new Transform[4], prisms = new Transform[3], floorSwitches = new Transform[4];
     readonly Transform[] pressureFaces = new Transform[4];
     readonly Renderer[] pressureRenderers = new Renderer[4];
+    readonly Transform[] echoes = new Transform[3];
+    readonly GameObject[] echoGlows = new GameObject[3];
+    readonly GameObject[] prismGlows = new GameObject[3];
     Text[] prismText = new Text[3];
     Transform[] archiveTiles = new Transform[3];
+    Transform echoCache;
     readonly int[] prism = new int[3];
     readonly Mark[] archiveKeys = { Mark.Slope, Mark.Plane, Mark.Falling };
     readonly IslandRespawnPoint[] checkpoints = new IslandRespawnPoint[5];
-    Text archiveStatus, rewardInscription;
+    Text archiveStatus, rewardInscription, resumeSign;
     readonly GameObject[] captions = new GameObject[3];
     GameObject journalCard, hudCard, exitCard;
     Text hud, journal, exitPrompt;
@@ -76,7 +98,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
     float messageUntil, hopperTime = -1f;
     string message = "";
     bool journalOpen, built;
-
+    float surfaceCameraDistance, surfaceCameraHeight;
     Vector3 LocalFeet => transform.InverseTransformPoint(body.bounds.center - Vector3.up * body.bounds.extents.y);
 
     public void Bind(MarshmallowHollowEntrance owner, ThirdPersonPlayerController player)
@@ -87,16 +109,27 @@ public sealed class MarshmallowHollow : MonoBehaviour
         health = actor.GetComponent<PlayerHealth>();
         death = actor.GetComponent<PlayerDeathRespawn>();
         gravity = actor.GetComponent<GravityWristbandAbility>();
+        surfaceCameraDistance=actor.cameraDistance;surfaceCameraHeight=actor.cameraHeight;
+        actor.cameraDistance=8f;actor.cameraHeight=2.7f;
         if (!built) Build();
         health.OnDeath.AddListener(OnPlayerDeath);
         death.Respawned += OnRespawn;
         owner.PlaceAt(transform.TransformPoint(Checkpoints[0]), transform.rotation);
         death.SetCheckpoint(checkpoints[0]);
+        sequence = owner.ArchiveSteps;
+        archiveStatus.text = "CHRONICLE   " + sequence + " / 3";
+        for (int i = 0; i < prism.Length; i++)
+        {
+            prism[i] = Chapter >= 2 ? PrismAnswer[i] : (owner.PrismSettings >> (i * 2)) & 3;
+            RefreshPrism(i);
+        }
+        RefreshResumeLift();
         RefreshChapter();
     }
 
     public void Unbind()
     {
+        if(actor){actor.cameraDistance=surfaceCameraDistance;actor.cameraHeight=surfaceCameraHeight;}
         if (health) health.OnDeath.RemoveListener(OnPlayerDeath);
         if (death) death.Respawned -= OnRespawn;
         if (hudCard) hudCard.SetActive(false);
@@ -110,13 +143,15 @@ public sealed class MarshmallowHollow : MonoBehaviour
     {
         built = true;
         transform.position = Origin;
-        art = new MarshmallowHollowArt(marshmallowMesh);
+        art = new MarshmallowHollowArt(marshmallowMesh,sugarstoneMesh,mineralNormal);
         BuildShell();
         BuildLobby();
         BuildMine();
         BuildArchive();
         BuildArena();
         BuildGallery();
+        BuildEchoes();
+        BuildServiceLifts();
         BuildUi();
         for (int i=0;i<floorSwitches.Length;i++)
         {
@@ -127,7 +162,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
         {
             var point = MarshmallowHollowArt.Node(transform, "Hollow checkpoint " + (i + 1), Checkpoints[i]);
             var checkpointMarker = point.gameObject.AddComponent<IslandRespawnPoint>();
-            checkpointMarker.pointName = i == 3 ? "Kiln antechamber" : "Marshmallow Hollow";
+            checkpointMarker.pointName = CheckpointNames[i];
             checkpointMarker.isDefault = checkpointMarker.useAsFallback = false;
             checkpointMarker.activationRadius = 0f; // Activated by crossing the room threshold.
             checkpoints[i] = checkpointMarker;
@@ -141,16 +176,49 @@ public sealed class MarshmallowHollow : MonoBehaviour
         }
     }
 
+    void BuildServiceLifts()
+    {
+        resumeLift = BuildServiceLift("Resume lift", new Vector3(5.8f,0,7.7f));
+        resumeSign = art.Panel(resumeLift, "RESUME EXPLORATION", new Vector3(0,2.1f,1.5f), 4.1f, .88f);
+        for (int i = 0; i < ReturnLiftSites.Length; i++)
+        {
+            var lift = BuildServiceLift(CheckpointNames[i + 1] + " surface lift", ReturnLiftSites[i]);
+            art.Panel(lift, "SURFACE LIFT", new Vector3(0,2.1f,1.5f), 3.3f, .62f);
+        }
+    }
+
+    Transform BuildServiceLift(string name, Vector3 site)
+    {
+        var lift = MarshmallowHollowArt.Node(transform, name, site);
+        art.Rounded(lift, "Lift floor plate", new Vector3(0,-.105f,0), new Vector3(3.18f,.24f,3.08f), art.Mint, true);
+        art.Box(lift, "Lift sign support", new Vector3(0,1.03f,1.7f), new Vector3(.25f,2.1f,.28f), art.Copper);
+        return lift;
+    }
+
+    void RefreshResumeLift()
+    {
+        int stop = entrance.DeepestCheckpoint;
+        resumeLift.gameObject.SetActive(stop > 0);
+        if (stop > 0) resumeSign.text = "RESUME EXPLORATION\n" + CheckpointNames[stop];
+    }
+
     void BuildShell()
     {
-        Room("Sugarstone vestibule", 0, -2, 30, 24, 15);
-        Room("Elastic mine", -2, 30, 56, 24, 21);
-        Room("Crystal overlook", 8, 56, 69, 24, 13);
-        Room("Echo archive", 8, 69, 100, 24, 14);
-        Room("Kiln chamber", 8, 100, 130, 34, 15);
-        Room("Last stone wall", 8, 130, 150, 24, 13);
-        art.Box(transform, "Back wall", new Vector3(0,6.5f,-2.2f), new Vector3(24,15,1.2f), art.Shadow);
-        art.Box(transform, "End wall", new Vector3(0,14.5f,150.5f), new Vector3(24,13,1.2f), art.Stone);
+        var fill = MarshmallowHollowArt.Node(transform,"Soft reflected cave light",Vector3.zero).gameObject.AddComponent<Light>();
+        fill.type = LightType.Directional; fill.color = new Color(.77f,.81f,1f); fill.intensity = .29f;
+        fill.transform.localRotation = Quaternion.Euler(39f,-132f,0);
+        fill.shadows = LightShadows.None;
+        Room("Sugarstone pump house", 0, -2, 30, 35, 14, -3, art.Stone, new Color(1f,.66f,.38f));
+        Room("Crystalline mine", -2, 30, 56, 37, 22, 3, art.Shadow, new Color(.39f,.81f,1f));
+        Room("Anchor overlook", 8, 56, 69, 27, 14, -1, art.Stone, new Color(.60f,1f,.83f));
+        Room("Echo archive", 8, 69, 100, 36, 16, -3, art.Ink, new Color(.65f,.71f,1f));
+        Room("Kiln heart", 8, 100, 130, 37, 17, 0, art.Stone, new Color(1f,.47f,.27f));
+        Room("Last stone wall", 8, 130, 150, 30, 16, 0, art.Shadow, new Color(.58f,.94f,.79f));
+        if (!authoredShell)
+        {
+            art.Box(transform, "Back wall", new Vector3(0,7.3f,-2.2f), new Vector3(25,15.5f,1.2f), art.Shadow);
+            art.Box(transform, "End wall", new Vector3(0,16f,150.5f), new Vector3(25,16.5f,1.2f), art.Stone);
+        }
         for (int i = 0; i < 4; i++)
         {
             float z = DoorPositions[i];
@@ -173,45 +241,46 @@ public sealed class MarshmallowHollow : MonoBehaviour
         art.Box(transform, "High shelf face", new Vector3(0,2.5f,56.45f), new Vector3(24,10.75f,.85f), art.Stone);
     }
 
-    void Room(string name, float y, float start, float end, float width, float height)
+    void Room(string name, float y, float start, float end, float width, float height, float bias, Material rock, Color light)
     {
         var room = MarshmallowHollowArt.Node(transform, name, Vector3.zero);
-        float span = end - start, middle = (start + end) * .5f;
-        art.Box(room, "Solid sugarstone floor", new Vector3(0,y-.66f,middle), new Vector3(width,1.32f,span+.12f), art.Stone);
-        art.Box(room, "Cave roof", new Vector3(0,y+height,middle), new Vector3(width+2.4f,2.5f,span+.35f), art.Shadow);
+        if (!authoredShell) art.Cavern(room, start, end, y, width, height, bias, rock);
+        float span = end - start;
+        art.Illuminate(room,new Vector3(bias*.35f,y+height*.51f,(start+end)*.5f),light,Mathf.Min(19f,span*.92f),6.5f);
+        if (authoredShell) return;
         for (int side = -1; side <= 1; side += 2)
         {
-            art.Box(room, "Solid cave wall", new Vector3(side * width*.5f,y+height*.5f,middle),
-                new Vector3(1.9f,height,span+.2f), art.Shadow);
             for (int i = 0; i < 3; i++)
             {
-                float z = Mathf.Lerp(start+3,end-3,(i+.5f)/3);
-                float x = side*(width*.5f-1.45f);
-                var rib = art.Rounded(room, "Scalloped sugarstone", new Vector3(x,y+height*.46f,z),
-                    new Vector3(3.9f,height*.98f,span*.28f), i % 2 == 0 ? art.Stone : art.Sugar, true);
-                rib.localRotation = Quaternion.Euler(side*6, i*32, side*8);
-                var cluster = new Vector3(side*(width*.5f-4.2f),y+.63f,z+1);
-                art.Crystal(room,cluster,1.05f+i*.17f,i==1?art.Rose:art.Mint);
-                art.Crystal(room,cluster+new Vector3(side*.67f,-.27f,-.52f),.74f,art.Amber).Rotate(0,52,26);
-                art.Crystal(room,cluster+new Vector3(-side*.32f,-.31f,.58f),.63f,art.Mint).Rotate(14,60,-34);
-                var seam = art.Rounded(room,"Mineral crust",cluster+new Vector3(side*1.2f,-.56f,-.4f),
-                    new Vector3(2.7f,.22f,3.5f),art.Sugar);
-                seam.localRotation=Quaternion.Euler(0,side*19+i*28,0);
+                float z = Mathf.Lerp(start+2,end-2,(i+.48f)/3);
+                float x = side * (9.5f + (i==1 ? 1.1f : 0f));
+                var rib = art.Stratum(room, "Fractured mineral rib", new Vector3(x*1.15f,y+height*.71f,z),
+                    new Vector3(3.0f,height*.58f,span*.27f), i == 1 ? art.Sugar : rock);
+                rib.localRotation = Quaternion.Euler(side*11, i*27, side*28);
+                art.Crystal(rib,new Vector3(0,-height*.245f,0),1.6f+i*.58f,i==1?art.Rose:art.Mint)
+                    .localRotation=Quaternion.Euler(164,32*i,18*side);
+                if (i % 2 == 0 || span > 24)
+                {
+                    var stand = new Vector3(x*.73f,y,z+1.2f);
+                    art.Stratum(room,"Mineral lantern pillar",stand+Vector3.up*1.52f,new Vector3(1.08f,3.15f,.86f),art.Copper,true);
+                    art.Lantern(room,stand+Vector3.up*3.22f,light.r>.85f?art.Amber:art.Mint,light,13.5f);
+                }
             }
-            art.Lantern(room,new Vector3(side*(width*.5f-4.1f),y+3.7f,middle-3),
-                side<0?art.Mint:art.Amber,side<0?new Color(.47f,.85f,1):new Color(1,.67f,.43f), 16);
         }
     }
 
     void BuildLobby()
     {
         art.Arch(transform, new Vector3(0,0,1), 7.8f, 7.2f, art.Stone);
-        // Mount the sign against the rear wall, outside the entry camera's view.
-        var exitSign = MarshmallowHollowArt.Node(transform, "Interior exit sign", new Vector3(0,4.55f,-1.36f));
+        art.Panel(transform, "THE HOLLOW PUMP HOUSE", new Vector3(0,10.5f,11.8f), 9.8f,1.05f);
+        art.Lantern(transform, new Vector3(-3.8f,3.9f,6.6f),art.Amber,new Color(1f,.66f,.35f),12);
+        art.Lantern(transform, new Vector3(3.8f,3.9f,6.6f),art.Mint,new Color(.54f,.92f,.85f),12);
+        MountProp(crateModel, "Abandoned pump supplies", new Vector3(9.6f,0,12f), new Vector3(3.5f,2.9f,2.4f), 16);
+        var exitSign = MarshmallowHollowArt.Node(transform, "Interior exit sign", new Vector3(4.25f,3.40f,2.15f));
         exitSign.localRotation = Quaternion.Euler(0,180,0);
-        art.Panel(exitSign, "SURFACE EXIT", Vector3.zero, 4.55f,.72f);
-        art.Panel(transform, "I   THE FIRST KILNS", new Vector3(0,6.6f,26.1f), 12,.88f);
-        var wall = CarvingWall(new Vector3(-7.65f,3.7f,18.5f), 0);
+        art.Panel(exitSign, "SURFACE EXIT", Vector3.zero, 2.85f,.68f);
+        art.Panel(transform, "I   THE FIRST KILNS", new Vector3(0,11.5f,26.1f), 12,.88f);
+        var wall = CarvingWall(new Vector3(-14.3f,3.7f,18.5f), 0);
         Relief(wall,Mark.Wave, new Vector3(-5.5f,0,0), art.Mint);
         Relief(wall,Mark.Kiln, Vector3.zero, art.Amber);
         Relief(wall,Mark.Island, new Vector3(5.5f,0,0), art.Rose);
@@ -236,19 +305,25 @@ public sealed class MarshmallowHollow : MonoBehaviour
         art.Panel(shortcut, "RETURN LIFT", new Vector3(0,2f,1.7f), 3.55f,.67f);
         upperShortcut = MarshmallowHollowArt.Node(transform,"Upper return lift",new Vector3(6,8,60));
         art.Rounded(upperShortcut,"Lift disc",new Vector3(0,-.11f,0),new Vector3(3.25f,.26f,3.4f),art.Mint);
-        art.Panel(transform, "II   THE ANCHOR\nMatch the engraved directions", new Vector3(0,5f,34), 10.5f,1.3f);
+        art.Panel(transform, "II   THE ANCHOR\nBounce across the mine to the survey shelf", new Vector3(0,12.8f,34), 10.5f,1.3f);
+        var bearings = MarshmallowHollowArt.Node(transform,"Surveyor's bearings",new Vector3(-8.25f,11.5f,62.4f));
+        bearings.localRotation = Quaternion.Euler(0,-85,0);
+        art.Panel(bearings,"SURVEYOR'S BEARINGS\nWave faces sunrise. Kiln faces sunset. Island faces the southern sea.",Vector3.zero,9.7f,1.4f);
+        art.Panel(transform,"NORTH ↑   ·   EAST →   ·   SOUTH ↓   ·   WEST ←",new Vector3(0,19.5f,66.65f),10.2f,.76f);
         for (int i = 0; i < prisms.Length; i++)
         {
-            Vector3 p = new Vector3((i-1)*5.6f,8,63.4f);
+            Vector3 p = new Vector3(PrismColumns[i],8,63.4f);
             var pedestal = art.Rounded(transform, "Anchor prism pedestal", p + Vector3.up*.63f, new Vector3(2.2f,1.26f,2.1f), art.Stone, true);
             prisms[i] = MarshmallowHollowArt.Node(pedestal, "Rotating prism " + (i+1), Vector3.up*1.42f);
             art.Crystal(prisms[i], Vector3.zero, 1.12f, i == 1 ? art.Rose : art.Mint);
             art.Box(prisms[i], "Directional notch", new Vector3(0,0,-.82f), new Vector3(.25f,.32f,1.0f), art.Amber, false);
-            art.Panel(transform, "ENGRAVING   " + Compass[PrismAnswer[i]], p + new Vector3(0,3.65f,.78f), 3.9f,.70f);
+            art.Glyph(transform, PrismMarks[i], p + new Vector3(0,3.55f,.76f), 1.25f, art.Amber);
+            prismGlows[i] = art.Crystal(transform,p+Vector3.up*4.8f,.63f,art.Mint).gameObject;
+            prismGlows[i].SetActive(false);
             prismText[i] = art.Panel(transform, "PRISM   N", p + new Vector3(0,1.08f,-1.25f), 2.4f,.57f);
         }
         floorSwitches[1] = FloorSwitch(new Vector3(0,8,59.4f), art.Amber);
-        var wall = CarvingWall(new Vector3(-7.65f,11.9f,63), 1, 10);
+        var wall = CarvingWall(new Vector3(-11.75f,11.9f,63), 1, 10);
         Relief(wall,Mark.Island,Vector3.zero,art.Mint);
         if (Chapter < 2)
         {
@@ -261,11 +336,14 @@ public sealed class MarshmallowHollow : MonoBehaviour
 
     void BuildArchive()
     {
-        art.Panel(transform, "III   THE CHANGED ROUTE", new Vector3(0,14.4f,88.9f), 13,.86f);
-        var wall = CarvingWall(new Vector3(-7.65f,12.45f,87), 2);
-        Relief(wall,Mark.Plane, new Vector3(-5.5f,0,0), art.Amber);
-        Relief(wall,Mark.Falling, Vector3.zero, art.Mint);
-        Relief(wall,Mark.Slope, new Vector3(5.5f,0,0), art.Rose);
+        art.Panel(transform, "III   THE CHANGED ROUTE", new Vector3(0,19.5f,88.9f), 13,.86f);
+        var wall = CarvingWall(new Vector3(-14.5f,12.45f,87), 2);
+        Relief(wall,Mark.Slope, new Vector3(-5.5f,0,0), art.Rose);
+        Relief(wall,Mark.Plane, Vector3.zero, art.Amber);
+        Relief(wall,Mark.Falling, new Vector3(5.5f,0,0), art.Mint);
+        ArchiveScene(new Vector3(5.4f,11.1f,74.7f), 0, Mark.Plane, "The aircraft enters the storm.", art.Amber);
+        ArchiveScene(new Vector3(10.2f,11.1f,89.5f), 90, Mark.Falling, "A signal pulls someone out of the sky.", art.Mint);
+        ArchiveScene(new Vector3(5.8f,11.1f,94.4f), 0, Mark.Slope, "A trail of footprints begins on the waking slope.", art.Rose);
         art.Glyph(captions[2].transform,Mark.Club,new Vector3(0,4.03f,-.39f),.7f,art.Amber);
         for (int i = 0; i < archiveTiles.Length; i++)
         {
@@ -275,7 +353,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
         }
         archiveStatus = art.Panel(transform,"CHRONICLE   0 / 3",new Vector3(0,9.4f,89.0f), 7.8f,.8f);
         if (Chapter < 3) Spawn(scoutPrefab, "Archive sentry", new Vector3(-7,8,73.5f), 65, 9, 7);
-        art.Panel(transform, "KILN CHECKPOINT", new Vector3(0,11.7f,97.3f), 6.4f,.70f);
+        art.Panel(transform, "KILN CHECKPOINT", new Vector3(0,18.5f,97.3f), 6.4f,.70f);
     }
 
     void BuildArena()
@@ -289,6 +367,12 @@ public sealed class MarshmallowHollow : MonoBehaviour
         }
         floorSwitches[2] = FloorSwitch(new Vector3(-9,8,113.5f), art.Amber);
         floorSwitches[3] = FloorSwitch(new Vector3(9,8,117), art.Amber);
+        for (int side = -1; side <= 1; side += 2)
+        {
+            var pier = art.Stratum(transform,"Furnace buttress",new Vector3(side*13.65f,12.5f,118f),new Vector3(4.3f,10.8f,5.8f),art.Stone,true);
+            art.Glyph(pier,Mark.Kiln,new Vector3(0,1.1f,-3.08f),1.6f,art.Amber);
+            art.Lantern(transform,new Vector3(side*11.7f,12.2f,120.5f),art.Amber,new Color(1f,.40f,.17f),14);
+        }
         if (Chapter >= 4) return;
         var boss = MarshmallowHollowArt.Node(transform, "The Kiln Guardian", new Vector3(0,8,117));
         boss.gameObject.tag = "Enemy";
@@ -302,12 +386,58 @@ public sealed class MarshmallowHollow : MonoBehaviour
         art.Panel(transform, "", new Vector3(-5.8f,11.65f,148.8f), 7.9f,3.55f);
         art.Panel(transform, "", new Vector3(5.8f,11.65f,148.8f), 7.9f,3.55f);
         art.Glyph(transform, Mark.Waymark, new Vector3(0,12.05f,148.59f), 1.37f, art.Mint);
+        art.Lantern(transform,new Vector3(0,15.4f,143.8f),art.Mint,new Color(.58f,1f,.83f),14.5f);
         reward = art.Rounded(transform, "Waymark rubbing and cave supplies", new Vector3(0,8.7f,144.5f),
             new Vector3(3.05f,1.4f,1.65f), art.Copper, true);
         art.Glyph(reward, Mark.Waymark, new Vector3(0,.18f,-.85f), .72f, art.Amber);
         rewardInscription = art.Panel(transform, "THE STRANGER'S MARK", new Vector3(0,10.1f,145.3f), 6.6f,.74f);
         art.Panel(transform, "SURFACE LIFT", new Vector3(7.2f,11.0f,141.65f), 4.6f,.76f);
-        art.Rounded(transform,"Surface lift disc",new Vector3(7.2f,7.88f,139.8f),new Vector3(3.5f,.24f,3.5f),art.Mint,true);
+        art.Rounded(transform,"Surface lift disc",GalleryLift + Vector3.down*.12f,new Vector3(3.5f,.24f,3.5f),art.Mint,true);
+    }
+
+    void ArchiveScene(Vector3 position, float yaw, Mark mark, string note, Material tint)
+    {
+        var scene = MarshmallowHollowArt.Node(transform,"Archive scene " + mark,position);
+        scene.localRotation = Quaternion.Euler(0,yaw,0);
+        art.Stratum(scene,"Broken archive slab",new Vector3(0,-.22f,.26f),new Vector3(4.4f,4.2f,1.3f),art.Stone,true);
+        art.Glyph(scene,mark,new Vector3(0,.45f,-.46f),1.65f,tint);
+        art.Panel(scene,note,new Vector3(0,-1.65f,-.58f),6.4f,.68f);
+    }
+
+    void MountProp(GameObject model, string name, Vector3 at, Vector3 size, float yaw)
+    {
+        if (!model) return;
+        var baseNode = MarshmallowHollowArt.Node(transform,name,at);
+        baseNode.localRotation = Quaternion.Euler(0,yaw,0);
+        SecondIslandProp.Mount(model,baseNode,Vector3.up*(size.y*.5f),size,Quaternion.identity);
+        var body = baseNode.gameObject.AddComponent<BoxCollider>();
+        body.center = Vector3.up*(size.y*.5f);
+        body.size = size;
+    }
+
+    void BuildEchoes()
+    {
+        var sites = new[] { new Vector3(-12.6f,0,8.1f), new Vector3(13.1f,-2,45.2f), new Vector3(-12.9f,8,76.4f) };
+        for (int i = 0; i < sites.Length; i++)
+        {
+            echoes[i] = MarshmallowHollowArt.Node(transform,"Echo alcove " + (i+1),sites[i]);
+            Vector3 outside = i == 1 ? Vector3.right : Vector3.left;
+            art.Stratum(echoes[i],"Echo plinth",outside*.6f+Vector3.up*.43f,new Vector3(2.1f,.86f,2.3f),art.Stone,true);
+            echoGlows[i] = art.Crystal(echoes[i],outside*.65f+Vector3.up*1.55f,.84f,art.Amber).gameObject;
+            art.Lantern(echoes[i],Vector3.up*3.1f,art.Amber,new Color(.90f,.70f,.44f),7.8f);
+            art.Panel(echoes[i],"SURVEY ECHO",outside*.65f+new Vector3(0,2.23f,-.46f),2.4f,.48f);
+        }
+        echoCache = MarshmallowHollowArt.Node(transform,"Surveyors' cache",new Vector3(-7.2f,8,140.9f));
+        if (bellModel) SecondIslandProp.Mount(bellModel,echoCache,Vector3.up*1.15f,new Vector3(1.7f,2.3f,1.7f),Quaternion.identity);
+        var hitbox = echoCache.gameObject.AddComponent<BoxCollider>(); hitbox.center = Vector3.up*.82f; hitbox.size = new Vector3(1.7f,1.65f,1.7f);
+        art.Panel(echoCache,"SURVEYORS' CACHE\nThree echoes unlock the keeper's scroll",new Vector3(0,2.6f,.38f),6.7f,1.16f);
+        RefreshEchoes();
+    }
+
+    void RefreshEchoes()
+    {
+        for (int i=0;i<echoGlows.Length;i++)
+            if (echoGlows[i]) echoGlows[i].SetActive((entrance.EchoMask & (1<<i)) == 0);
     }
 
     Transform CarvingWall(Vector3 position, int chapter, float width=16.3f)
@@ -390,7 +520,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
             return;
         }
         Vector3 feet = LocalFeet;
-        bool atExit = Near(feet,EntranceExit,5.5f) || Chapter==4 && Near(feet,new Vector3(7.2f,8,139.8f),3.6f);
+        bool atExit = AtSurfaceLift(feet);
         exitCard.SetActive(atExit);
         if (atExit) exitPrompt.text = GameUITheme.InteractPrompt("Return to Marshmallow Island");
         if (!entrance.CanAct())
@@ -398,7 +528,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
             ShowObjective("");
             return;
         }
-        if (atExit && GameControls.Down(GameControls.Command.Interact))
+        if (atExit && body.isGrounded && GameControls.Down(GameControls.Command.Interact))
         {
             entrance.Leave();
             return;
@@ -406,11 +536,16 @@ public sealed class MarshmallowHollow : MonoBehaviour
         int step = 0;
         for (int i=1;i<Checkpoints.Length && Chapter>=i;i++)
             if (feet.z>=Checkpoints[i].z-1.4f) step=i;
-        if (step>checkpoint)
+        if (body.isGrounded && step > checkpoint)
         {
             checkpoint=step;
             death.SetCheckpoint(checkpoints[checkpoint]);
-            if (step==3) Notify("KILN CHECKPOINT SET", 2.8f);
+            if (step > entrance.DeepestCheckpoint)
+            {
+                entrance.RememberCheckpoint(step);
+                RefreshResumeLift();
+                Notify("LIFT STOP SAVED\n" + CheckpointNames[step], 2.8f);
+            }
         }
         if (feet.y < -7f || Mathf.Abs(feet.x) > 25 || feet.z < -5 || feet.z > 154)
         {
@@ -422,7 +557,19 @@ public sealed class MarshmallowHollow : MonoBehaviour
         RefreshChapter();
         TickSwitches(feet);
         string context = "";
-        if (Chapter==3 && entrance.GuardianDefeats>=3 && !Assisted && Near(feet,Checkpoints[3],5.5f))
+        int resumeStop = entrance.DeepestCheckpoint;
+        if (resumeStop > 0 && Near(feet, resumeLift.localPosition, 2.4f))
+        {
+            context = "RESUME AT " + CheckpointNames[resumeStop].ToUpperInvariant();
+            if (GameControls.Down(GameControls.Command.Interact) &&
+                entrance.TakeInteriorLift(checkpoints[resumeStop].GroundPosition, transform.rotation))
+            {
+                checkpoint = resumeStop;
+                death.SetCheckpoint(checkpoints[checkpoint]);
+                return;
+            }
+        }
+        else if (Chapter==3 && entrance.GuardianDefeats>=3 && !Assisted && Near(feet,Checkpoints[3],5.5f))
         {
             context = "ASK PIP FOR HELP";
             if (GameControls.Down(GameControls.Command.Interact))
@@ -435,13 +582,13 @@ public sealed class MarshmallowHollow : MonoBehaviour
         {
             context = "USE THE RESTORED LIFT";
             if (GameControls.Down(GameControls.Command.Interact))
-                entrance.PlaceAt(transform.TransformPoint(new Vector3(6,8,60)),transform.rotation);
+                entrance.TakeInteriorLift(upperShortcut.position,transform.rotation);
         }
         else if (Chapter>=2 && Near(feet,upperShortcut.localPosition,1.85f))
         {
             context = "TAKE THE LIFT DOWN";
             if (GameControls.Down(GameControls.Command.Interact))
-                entrance.PlaceAt(transform.TransformPoint(shortcut.localPosition),transform.rotation);
+                entrance.TakeInteriorLift(shortcut.position,transform.rotation);
         }
         else if (Chapter==1)
         {
@@ -482,12 +629,52 @@ public sealed class MarshmallowHollow : MonoBehaviour
                 RefreshCache();
             }
         }
+        if (context.Length == 0) context = EchoInteraction(feet);
         if (Keyboard.current!=null && Keyboard.current.jKey.wasPressedThisFrame) journalOpen=!journalOpen;
         journalCard.SetActive(journalOpen);
         if (journalOpen) journal.text="HOLLOW JOURNAL   ·   J CLOSE\n\n" +
             (Chapter==0?"Read the first wall to begin.":string.Join("\n\n", WallNotes, 0, Chapter)) +
-            (entrance.WaymarkCopied ? "\n\nRubbing filed for the next voyage." : "");
+            (entrance.WaymarkCopied ? "\n\nRubbing filed for the next voyage." : "") +
+            (entrance.EchoMask == 0 ? "" : "\n\nSurvey echoes   " + EchoCount() + " / 3");
         ShowObjective(context);
+    }
+
+    bool AtSurfaceLift(Vector3 feet)
+    {
+        if (Near(feet, EntranceExit, 5.5f) || Chapter == 4 && Near(feet, GalleryLift, 3.6f)) return true;
+        for (int i = 0; i < ReturnLiftSites.Length && i < Chapter; i++)
+            if (Near(feet, ReturnLiftSites[i], 2.4f)) return true;
+        return false;
+    }
+
+    int EchoCount()
+    {
+        int count = 0;
+        for (int i=0; i<echoes.Length; i++) if ((entrance.EchoMask & (1<<i)) != 0) count++;
+        return count;
+    }
+
+    string EchoInteraction(Vector3 feet)
+    {
+        int index = Closest(feet, echoes, 2.8f);
+        if (index >= 0)
+        {
+            if (GameControls.Down(GameControls.Command.Interact))
+            {
+                entrance.RecordEcho(index);
+                RefreshEchoes();
+                Notify("SURVEY ECHO   " + EchoCount() + " / 3\n" + EchoNotes[index], 6f);
+                GameplayAudio.Play(GameplayAudio.Cue.Pickup, echoes[index].position, true);
+            }
+            return Time.unscaledTime < messageUntil ? "" : "LISTEN TO THE SURVEY ECHO";
+        }
+        if (Chapter != 4 || !Near(feet, echoCache.localPosition, 3.2f)) return "";
+        if (GameControls.Down(GameControls.Command.Interact))
+        {
+            if (entrance.ClaimEchoCache()) Notify("SURVEYORS' CACHE\nSpeed Scroll added to Tools.");
+            else Notify(entrance.EchoRewardTaken ? "The keeper's scroll has already been taken." : "Survey echoes found   " + EchoCount() + " / 3");
+        }
+        return Time.unscaledTime < messageUntil ? "" : "INSPECT THE SURVEYORS' CACHE";
     }
 
     void ShowObjective(string context)
@@ -496,7 +683,8 @@ public sealed class MarshmallowHollow : MonoBehaviour
             Time.unscaledTime<messageUntil ? message : Hints[Chapter];
         string objective = entrance.WaymarkCopied ? "Return to Marshmallow Island" : Objectives[Chapter];
         if (entrance.WaymarkCopied && context.Length==0 && Time.unscaledTime>=messageUntil)
-            instruction = "Use the surface lift or return to the entrance.";
+            instruction = entrance.RubbingReported ? "Use the surface lift or return to the entrance." :
+                "Take the surface lift and show Pip the rubbing behind the cottage.";
         hud.text = "<size=15>MARSHMALLOW HOLLOW   /   " + (Chapter<4 ? (Chapter+1)+" OF 4" : "THE STRANGER'S MARK") + "</size>\n<b>" + objective + "</b>\n\n" +
             instruction + "\nJ  Journal   ·   " + GameControls.Prompt(GameControls.Command.Gravity) + "  Gravity";
     }
@@ -551,7 +739,8 @@ public sealed class MarshmallowHollow : MonoBehaviour
                 else
                 {
                     PuzzleErrors++;
-                    Notify("PIP  ·  Check the letters over each prism. The old anchor won't lock until all three match.");
+                    Notify(PuzzleErrors >= 2 ? "PIP  ·  Wave faces east, Kiln faces west, and Island faces south." :
+                        "PIP  ·  Check the surveyor's bearings. A mint light means that prism is aligned.");
                 }
                 break;
             case 2: case 3:
@@ -563,10 +752,17 @@ public sealed class MarshmallowHollow : MonoBehaviour
 
     void RotatePrism(int i)
     {
-        prism[i]=(prism[i]+1)%4;
+        prism[i] = (prism[i] + 1) % 4;
+        entrance.RecordPrismTurn(i, prism[i]);
+        RefreshPrism(i);
+        GameplayAudio.Play(GameplayAudio.Cue.Pickup,prisms[i].position,true);
+    }
+
+    void RefreshPrism(int i)
+    {
         prisms[i].localRotation=Quaternion.Euler(0,90*prism[i],0);
         prismText[i].text="PRISM   "+Compass[prism[i]];
-        GameplayAudio.Play(GameplayAudio.Cue.Pickup,prisms[i].position,true);
+        prismGlows[i].SetActive(prism[i] == PrismAnswer[i]);
     }
 
     void SelectTile(Mark mark)
@@ -574,6 +770,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
         if (mark!=ArchiveAnswer[sequence])
         {
             sequence=0; PuzzleErrors++;
+            entrance.RecordArchiveSteps(sequence);
             archiveStatus.text="CHRONICLE   0 / 3";
             Notify(PuzzleErrors>=2 ? "PIP  ·  The aircraft is first. Follow the falling figure to the slope." :
                 "PIP  ·  Look at where the flight ends.");
@@ -583,6 +780,7 @@ public sealed class MarshmallowHollow : MonoBehaviour
         archiveStatus.text="CHRONICLE   "+sequence+" / 3";
         GameplayAudio.Play(GameplayAudio.Cue.Pickup,actor.transform.position,true);
         if (sequence==3) Advance(3,WallNotes[2]);
+        else entrance.RecordArchiveSteps(sequence);
     }
 
     public void GuardianFell() => Advance(4,WallNotes[3]);
@@ -660,4 +858,5 @@ public sealed class MarshmallowHollow : MonoBehaviour
         art?.Dispose();
     }
 }
+
 

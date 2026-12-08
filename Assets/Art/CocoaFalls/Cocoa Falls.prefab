@@ -1,0 +1,369 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1 &8036609142013420323
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2595778078907140225}
+  - component: {fileID: 3818073863078751412}
+  m_Layer: 0
+  m_Name: Cocoa Falls
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &2595778078907140225
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8036609142013420323}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0.7071068, z: -0, w: -0.7071068}
+  m_LocalPosition: {x: -520, y: 2584, z: 1750}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 2676309839005863151}
+  - {fileID: 2390293983147124150}
+  - {fileID: 3563620933460620189}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 270, z: 0}
+--- !u!114 &3818073863078751412
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8036609142013420323}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bfd71d7485ce6374c8b165ffabd5eae0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChocolateFalls
+  chocolate: {fileID: 2100000, guid: 7e00eb852bc37b24c9b5c3d19d138800, type: 2}
+  width: 48
+  drop: 93
+  lipDepth: 15
+  outflowReach: 40
+  poolRadius: 32
+  flowSpeed: 1.2
+  sound: 1
+--- !u!1001 &2499094148144868100
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2595778078907140225}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 6
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -85
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 270
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_Name
+      value: Cocoa Falls - Main Cliff
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 3216628639263906695}
+  m_SourcePrefab: {fileID: 100100000, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+--- !u!4 &2676309839005863151 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 2499094148144868100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3346167045403416149 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 2499094148144868100}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &3216628639263906695
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3346167045403416149}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2099170006334010192, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+--- !u!1001 &2785123202429452893
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2595778078907140225}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 1.8999999
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 0.9
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.1999998
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -35
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -105
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 44
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.75470954
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.656059
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: -8
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_Name
+      value: Cocoa Falls - North Bank
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2120475787775467659}
+  m_SourcePrefab: {fileID: 100100000, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+--- !u!4 &2390293983147124150 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 2785123202429452893}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &3055647378939625228 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 2785123202429452893}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &2120475787775467659
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3055647378939625228}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2099170006334010192, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+--- !u!1001 &3962674158125290614
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 2595778078907140225}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.x
+      value: 2.1999998
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.y
+      value: 1.1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalScale.z
+      value: 3.3999996
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 36
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -106
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 46
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: -0.6293204
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: -0.7771459
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      propertyPath: m_Name
+      value: Cocoa Falls - South Bank
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 826323857822253467}
+  m_SourcePrefab: {fileID: 100100000, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+--- !u!4 &3563620933460620189 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 3962674158125290614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1 &4197168997522778407 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}
+  m_PrefabInstance: {fileID: 3962674158125290614}
+  m_PrefabAsset: {fileID: 0}
+--- !u!64 &826323857822253467
+MeshCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4197168997522778407}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 5
+  m_Convex: 0
+  m_CookingOptions: 30
+  m_Mesh: {fileID: -2099170006334010192, guid: 4ba4df4dae6170540902dda1d89728bc, type: 3}

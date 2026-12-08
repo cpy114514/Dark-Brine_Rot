@@ -7,15 +7,31 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public sealed class SecondIslandSaveState : MonoBehaviour
 {
+    const int TerrainRevision = 1;
+    static readonly Vector2[] SafeSites =
+    {
+        new Vector2(-147.47f,1610.31f), new Vector2(-83,1709), new Vector2(-175,1825),
+        new Vector2(88,1943), new Vector2(122,2055), new Vector2(-150,2191),
+        new Vector2(-620,2040), new Vector2(-820,1450), new Vector2(-685,1080),
+        new Vector2(-250,1110), new Vector2(450,1255), new Vector2(665,1575)
+    };
     [Serializable] public sealed class Progress
     {
+        public int terrainRevision;
         public List<string> defeatedEnemies = new List<string>();
         public bool roninDefeated, finishedCourse, collectedScrolls, normalGravity, courseArmed, flying, courseAssist, candyHuntStarted, secretGroveUnlocked, secretGroveRested, secretDoorInspected, secretSmallLightOwned, skyboardRallyReward, melodyGardenReward, candyHuntRewardClaimed;
-        public bool bounceGardenReward, zhuBaJieDefeated, huangMeiDefeated;
+        public bool bounceGardenReward, zhuBaJieDefeated, huangMeiDefeated, windwardDeliveryCompleted;
         public int hollowChapter, hollowDefeats, hollowPacksTaken;
-        public bool hollowAssisted, hollowWaymarkCopied;
+        public int hollowLiftStop, hollowPrismSettings, hollowArchiveSteps;
+        public int hollowEchoMask;
+        public bool hollowEchoReward;
+        public bool hollowAssisted, hollowWaymarkCopied, hollowRubbingReported, hollowRelayCalibrated;
         public int marshmallowFriendsStage;
+        public SugarfordTrade.Progress sugarfordTrade;
+        public ChristmasGiftHunt.Progress christmasGiftHunt;
         public int activityDiscoveryMask;
+        public int rimClearedMask, rimSurveyMask;
+        public float rimCrestBest;
         public float boardCooldown, flightRemaining, skyboardRallyBest;
         public int courseRow, courseBestRow, courseFalls, courseStars, courseAssistUntil, candyHuntMask, cottageHealingPacks, candyHuntSelectedStyle;
     }
@@ -23,6 +39,11 @@ public sealed class SecondIslandSaveState : MonoBehaviour
     bool restoredArmed;
     float restoredFlightRemaining;
     bool huangMeiDefeated;
+
+    void Awake()
+    {
+        if (!GetComponent<SecondIslandFallRecovery>()) gameObject.AddComponent<SecondIslandFallRecovery>();
+    }
 
     public Progress Capture()
     {
@@ -43,7 +64,9 @@ public sealed class SecondIslandSaveState : MonoBehaviour
         var friends=FindFirstObjectByType<MarshmallowFriendsQuest>();
         var guide=FindFirstObjectByType<IslandActivityGuide>();
         var hollow=FindFirstObjectByType<MarshmallowHollowEntrance>();
+        var rim=FindFirstObjectByType<RimExpedition>();
         return new Progress {
+            terrainRevision=TerrainRevision,
             defeatedEnemies=wristband ? wristband.CaptureDefeated() : new List<string>(),
             roninDefeated=(objective && objective.LegacyRoninDefeated) || (boss && boss.GetComponent<Health>().IsDead),
             zhuBaJieDefeated=zhuBaJie && zhuBaJie.GetComponent<Health>().IsDead,
@@ -74,14 +97,57 @@ public sealed class SecondIslandSaveState : MonoBehaviour
             melodyGardenReward=melody && melody.RewardClaimed,
             bounceGardenReward=bounce && bounce.RewardClaimed,
             marshmallowFriendsStage=friends ? friends.Stage : 0,
+            sugarfordTrade=FindFirstObjectByType<SugarfordTrade>()?.Capture(),
+            christmasGiftHunt=FindFirstObjectByType<ChristmasGiftHunt>()?.Capture(),
             activityDiscoveryMask=guide ? guide.DiscoveredMask : 0,
+            rimClearedMask=rim ? rim.ClearedMask : 0,
+            rimSurveyMask=rim ? rim.SurveyMask : 0,
+            rimCrestBest=rim ? rim.CrestBest : 0,
+            windwardDeliveryCompleted=FindFirstObjectByType<WindwardSupplyRun>() is { Completed: true },
             normalGravity=MarshmallowHollowEntrance.SaveGravity(GetComponent<ThirdPersonPlayerController>(),traversal && traversal.NormalGravity),
             hollowChapter=hollow ? hollow.Chapter : 0,
+            hollowLiftStop=hollow ? hollow.DeepestCheckpoint + 1 : 0,
+            hollowPrismSettings=hollow ? hollow.PrismSettings : 0,
+            hollowArchiveSteps=hollow ? hollow.ArchiveSteps : 0,
             hollowDefeats=hollow ? hollow.GuardianDefeats : 0,
             hollowAssisted=hollow && hollow.Assisted,
             hollowWaymarkCopied=hollow && hollow.WaymarkCopied,
-            hollowPacksTaken=hollow ? hollow.PacksTaken : 0
+            hollowPacksTaken=hollow ? hollow.PacksTaken : 0,
+            hollowEchoMask=hollow ? hollow.EchoMask : 0,
+            hollowEchoReward=hollow && hollow.EchoRewardTaken,
+            hollowRubbingReported=hollow && hollow.RubbingReported,
+            hollowRelayCalibrated=hollow && hollow.RelayCalibrated
         };
+    }
+
+    public Vector3 ResolveSavedPosition(Vector3 position, Progress progress)
+    {
+        if (progress != null && progress.terrainRevision >= TerrainRevision) return position;
+        var world = GetComponent<MarshmallowIslandExperience>();
+        var surface = world && world.surface ? world.surface.GetComponent<Collider>() : null;
+        var body = GetComponent<CharacterController>();
+        if (!surface || !body) return position;
+        var bounds=surface.bounds;
+        float sole=(body.center.y-body.height*.5f)*Mathf.Abs(transform.lossyScale.y);
+        bool Find(Vector2 at, out RaycastHit hit) => surface.Raycast(
+            new Ray(new Vector3(at.x,bounds.max.y+2f,at.y),Vector3.down),out hit,bounds.size.y+4f) && hit.normal.y>.55f;
+        var requested=new Vector2(position.x,position.z);
+        if (Find(requested,out var ground))
+        {
+            if (progress!=null && progress.flying && position.y+sole>ground.point.y+.2f && position.y<bounds.max.y+10f)
+                return position;
+            return ground.point+Vector3.up*(.12f-sole);
+        }
+        float nearest=float.PositiveInfinity;
+        var safe=transform.position;
+        foreach (var site in SafeSites)
+        {
+            float distance=(site-requested).sqrMagnitude;
+            if (distance>=nearest || !Find(site,out var floor)) continue;
+            nearest=distance;
+            safe=floor.point+Vector3.up*(.12f-sole);
+        }
+        return safe;
     }
     public void Restore(Progress progress)
     {
@@ -99,8 +165,14 @@ public sealed class SecondIslandSaveState : MonoBehaviour
         FindFirstObjectByType<CandyBounceGarden>()?.RestoreProgress(progress.bounceGardenReward);
         FindFirstObjectByType<MarshmallowFriendsQuest>()?.RestoreProgress(progress.marshmallowFriendsStage);
         FindFirstObjectByType<IslandActivityGuide>()?.RestoreProgress(progress.activityDiscoveryMask);
+        FindFirstObjectByType<RimExpedition>()?.RestoreProgress(progress.rimClearedMask, progress.rimSurveyMask, progress.rimCrestBest);
+        FindFirstObjectByType<WindwardSupplyRun>()?.RestoreProgress(progress.windwardDeliveryCompleted);
+        FindFirstObjectByType<SugarfordTrade>()?.RestoreProgress(progress.sugarfordTrade);
+        FindFirstObjectByType<ChristmasGiftHunt>()?.RestoreProgress(progress.christmasGiftHunt);
         FindFirstObjectByType<MarshmallowHollowEntrance>()?.RestoreProgress(progress.hollowChapter,progress.hollowDefeats,
-            progress.hollowAssisted,progress.hollowWaymarkCopied,progress.hollowPacksTaken);
+            progress.hollowAssisted,progress.hollowWaymarkCopied,progress.hollowPacksTaken,progress.hollowEchoMask,progress.hollowEchoReward,
+            progress.hollowRubbingReported,progress.hollowRelayCalibrated,progress.hollowLiftStop,
+            progress.hollowPrismSettings,progress.hollowArchiveSteps);
         GetComponent<SecondIslandObjectives>()?.RestoreProgress(progress.finishedCourse,progress.roninDefeated);
         var gravity=GetComponent<GravityWristbandAbility>();
         if(gravity && gravity.Owned)gravity.SetNormalGravity(progress.normalGravity);
@@ -131,3 +203,4 @@ public sealed class SecondIslandSaveState : MonoBehaviour
         restoredFlightRemaining=0;
     }
 }
+
