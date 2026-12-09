@@ -1,0 +1,10 @@
+KayKit Holiday Bits 1.0 FREE
+Author: Kay Lousberg / KayKit
+Source: https://kaylousberg.itch.io/holiday-bits
+
+The original asset page identifies the pack as Creative Commons Zero v1.0 Universal
+and permits personal and commercial use with no attribution required.
+The page states that no generative AI was used.
+
+License text: https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+Only files from the Free tier are included.

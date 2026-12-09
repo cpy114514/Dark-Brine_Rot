@@ -1,0 +1,24 @@
+Holiday and Candy Decoration Library
+Downloaded 2026-12-06. Original artists and license information follow.
+
+Kenney Holiday Kit 2.0
+Author: Kenney
+Source: https://kenney.nl/assets/holiday-kit
+License: CC0 1.0. Original license text is in KenneyHoliday/License.txt.
+99 unique models. One GLB format per model, with materials and the original Textures/colormap.png atlas.
+
+Kenney Food Kit 2.0 (selected sweets and serving props)
+Author: Kenney
+Source: https://kenney.nl/assets/food-kit
+License: CC0 1.0. Original license text is in KenneySweets/License.txt.
+40 selected models. One GLB format per model.
+
+KayKit Holiday Bits 1.0 FREE
+Author: Kay Lousberg / KayKit
+Source: https://kaylousberg.itch.io/holiday-bits
+License: CC0 1.0, as stated on the original Free download page.
+96 unique models. glTF, matching BIN files, and the shared holiday_bits_texture.png atlas.
+Only the publicly available Free tier was downloaded. Unrelated basketball and football models were omitted.
+
+CC0 license: https://creativecommons.org/publicdomain/zero/1.0/
+

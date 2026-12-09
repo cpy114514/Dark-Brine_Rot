@@ -6,10 +6,16 @@ CBUFFER_START(UnityPerMaterial)
     half4 _Strawberry;
     half4 _Lavender;
     half4 _PressedColor;
+    half4 _OpeningCream;
+    half4 _MintGateSugar;
+    float4 _OpeningCreamPatch;
+    float4 _MintGatePatch;
     float _PatchScale;
     float _FiberScale;
     float _CloudMode;
     float _SurfaceFinish;
+    float _OpeningPalette;
+    float _RebuiltIsland;
     float _CocoaShore;
 CBUFFER_END
 

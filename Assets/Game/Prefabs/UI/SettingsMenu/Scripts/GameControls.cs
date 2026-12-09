@@ -37,7 +37,8 @@ public static class GameControls
     public static bool InputInterrupted=>Time.frameCount<=interruptedFrame;
     public static bool HasDevice=>Keyboard.current!=null||Gamepad.current!=null;
     public static bool MenusOpen=>SaveSlotMenu.BlocksInput||PauseSettingsMenu.IsOpen||Mavis.SahurLoadoutUI.BlocksInput||
-        Mavis.IslandMapUI.BlocksInput||Mavis.PlayerDeathRespawn.IsOpen||Mavis.VisualStyles.VisualStyleUIController.BlocksParentInput;
+        Mavis.IslandMapUI.BlocksInput||Mavis.PlayerDeathRespawn.IsOpen||Mavis.VisualStyles.VisualStyleUIController.BlocksParentInput||
+        SugarfordTrade.BlocksInput;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void Reset()

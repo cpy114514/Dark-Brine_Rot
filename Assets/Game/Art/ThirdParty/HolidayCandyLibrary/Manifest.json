@@ -1,0 +1,1414 @@
+{
+  "models": [
+    {
+      "pack": "KenneyHoliday",
+      "name": "bench-short",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/bench-short.glb",
+      "sha256": "b08d4e8863532f2867f5a41221e20639cb30ed517b764560617b0b7186c3ee3d"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "bench",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/bench.glb",
+      "sha256": "e37ffcbb074679098d16db68aa50ce34a3ca2f1900a20110da9509d312039554"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-corner-bottom",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-corner-bottom.glb",
+      "sha256": "2702a769c258d3ce68d56b34c0ac6c9458e390dfe301379e4a58e02d9408b6aa"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-corner-logs",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-corner-logs.glb",
+      "sha256": "eb324dc26cba18de645323d76539417c5c3c132179d2a8fb3429d4474ef2424f"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-corner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-corner.glb",
+      "sha256": "9e85a7701066df753f412da5d052136a89a2fd2b39147abc826588888421546e"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-door-rotate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-door-rotate.glb",
+      "sha256": "46937dab90f4e1475627211b5891ac27ffc0bd52e576aecd34ef8a4e57c2258e"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-doorway-center",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-doorway-center.glb",
+      "sha256": "afdc6cfaeee2af0ea15e75fffaa2bf8a512bfe1fccc97032f313a4c27edccbf5"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-doorway-left",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-doorway-left.glb",
+      "sha256": "ea92ccd429dd940cf8a1df709f72af0c1d4bfbd72eec60381b546bede90de952"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-doorway-right",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-doorway-right.glb",
+      "sha256": "5581b5e4054d9844511d44ae2e5914882bf2bdc590eeea3e94a6eca0b449249e"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-doorway",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-doorway.glb",
+      "sha256": "613fe82e80dcc6302fc49aff1bbacfbd2adeba34f091b8fffb00f0d65bf4b13c"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-fence",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-fence.glb",
+      "sha256": "18f99ef86a3703cc3bd4109d3141e26f481b566ebf29f2efbb472c13d5511152"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-overhang-door-rotate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-overhang-door-rotate.glb",
+      "sha256": "3975b1b858f7632cb90052b1f54a19fb3215d118d981d2c27d8c822606691972"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-overhang-doorway",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-overhang-doorway.glb",
+      "sha256": "93a667533de980085f384e5db9b8cc2022b6fec0023b02bc6ceb776bb3c0e894"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-chimney",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-chimney.glb",
+      "sha256": "fdee44be5069104ff9e8bd0b57a35411948b1fbc8a390d6907902c652eaed562"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-corner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-corner.glb",
+      "sha256": "931e03deb7539b59e893175f07fefa3b4341aa9d838c161985f695a4962d4ab2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-dormer",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-dormer.glb",
+      "sha256": "45755bb1778af0e7d4d1ff6184d1e6d6d47b75578c30b860699f0b6e90353e8d"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-point",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-point.glb",
+      "sha256": "3c1f032f5c366f7a224ded60357866317623c5fac62a32ea68f85578e30fe835"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-snow-chimney",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-snow-chimney.glb",
+      "sha256": "e86f6169f36ef852b7b9dac087589b2fede552a822f33fecceae9cf3bb27e3f2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-snow-corner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-snow-corner.glb",
+      "sha256": "f0057024cd44af7a791f84c9c31a5f85c1d0d9b4f55b5fb1deecbc3214b8ae16"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-snow-dormer",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-snow-dormer.glb",
+      "sha256": "a88781746485cd9c2e366a941adfdc8c416aced3d3b3edf7d49cc76055ffafe1"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-snow-point",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-snow-point.glb",
+      "sha256": "8532387d6061a68e83723f0c0a301c601d0cfc6b0a78d2adaa7e18f9b4ee905d"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-snow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-snow.glb",
+      "sha256": "d36d7a0eb8397b3e6eaad49b115639a3448eb82e8a79cdc7b5b97915152b35d3"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof-top",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof-top.glb",
+      "sha256": "221c4290ae68408f9468a0c4bde5e24b0f6dd1342c7732feac7528ae28577092"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-roof",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-roof.glb",
+      "sha256": "25dd53124dd1805ad9985fc99b22ae331e4890079d6f2c090bdce01f2fe4ef00"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-wall-low",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-wall-low.glb",
+      "sha256": "60bbc8dd385a493d81cd324db3f9634d69b3884baf779b410d2401abcea72afe"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-wall-roof-center",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-wall-roof-center.glb",
+      "sha256": "89a6f35780c57da3bad32c0d7f2fc2f32f0e1d3861e1f7b6d7de410c82ae184c"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-wall-roof",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-wall-roof.glb",
+      "sha256": "a4207827898e393a80858303bc4f712ac5aa900c135e421b4dab2b5d16145648"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-wall-wreath",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-wall-wreath.glb",
+      "sha256": "ca83e1d7b9fd3ccb7c66830c78c42da5d4bc44bbb9cd268b1bcee823e9d42cb6"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-wall",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-wall.glb",
+      "sha256": "945e2f605209933626e7379c62e7bff1777866646255a09e0e9b96fa98b774ce"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-window-a",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-window-a.glb",
+      "sha256": "70feaa3b92ecade532f93af5afc695d43be2d51b2399651b2e18b4a050cd4cb4"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-window-b",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-window-b.glb",
+      "sha256": "9128031e00de4a701ea4353621ecccfaec4f22e3df806fe04b9b345ace90099c"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-window-c",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-window-c.glb",
+      "sha256": "ecfeea6fd9e6e3c4e0151bfa27b75dc39e4fbd818a3151e8804a208e5cdacbec"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "cabin-window-large",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/cabin-window-large.glb",
+      "sha256": "0678ee0347c3553a7afb2cacb5cf905659bd16c8b68d7c3dbaa29c1cd2c9b517"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "candy-cane-green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/candy-cane-green.glb",
+      "sha256": "fce9b61f00a92ccef1e4d4cf4108a94cef3df8727f68b47506e13fc55db20d1d"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "candy-cane-red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/candy-cane-red.glb",
+      "sha256": "0e35de46b50067eef688dbdf88cd7449d5e3b7058233e88bf314658dea0ab372"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "festivus-pole",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/festivus-pole.glb",
+      "sha256": "23cf274b464fa68652b823e2bf45e06a10ebcc79a44d7ab673b13ef6a96796fe"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "floor-stone",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/floor-stone.glb",
+      "sha256": "ea4cb3ff2999afc8eb1f5f35f3e6816b08ed7dc19d89a2495f03f1ffe7464ff7"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "floor-wood-snow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/floor-wood-snow.glb",
+      "sha256": "b6031010c49ce6fc243b85a23776b9584f665bd346a0af554fec191b8e9b43c6"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "floor-wood",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/floor-wood.glb",
+      "sha256": "937335f237c65a015cca8dcffb19e61ffb9bed0daaf90c46fcf6b0d666f8cb7c"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "gingerbread-man",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/gingerbread-man.glb",
+      "sha256": "cea459983f5c02a70c2ad95e445b4b289ee100503637e8e57f943bab277a8fdd"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "gingerbread-woman",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/gingerbread-woman.glb",
+      "sha256": "2dcdfcbf91cbab6138fcad98aeb9a7fb3e2d78d07ec2c0c2b16526db1ede1382"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "hanukkah-dreidel",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/hanukkah-dreidel.glb",
+      "sha256": "95f8f70252aa2e3da35586453aa3e422b74c365d6ac643de846ea177d6de6f65"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "hanukkah-menorah-candles",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/hanukkah-menorah-candles.glb",
+      "sha256": "5e497c7aad238ec96fcc6501ca2e9d5bb94d65134e845c4262ac7309b4723587"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "hanukkah-menorah",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/hanukkah-menorah.glb",
+      "sha256": "7542d7447c8b28d4ef2471d7f50dd1268587ea98556259ee0d2f7b58c9acb6d8"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "kwanzaa-kikombe",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/kwanzaa-kikombe.glb",
+      "sha256": "d6419802357df26ac1c8a314367ec9275fef22d9096ab1c5e92ae724a4cfb0d5"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "kwanzaa-kinara-alternative",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/kwanzaa-kinara-alternative.glb",
+      "sha256": "330267488f62818453ab518b383a27bfd54d3019c0fd28786539cb125c4dac2f"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "kwanzaa-kinara",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/kwanzaa-kinara.glb",
+      "sha256": "0b09d40148a812439be7d0a2abe5698756ba45ae6694729e3af58150790140f2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "lantern-hanging",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/lantern-hanging.glb",
+      "sha256": "1d7e3bfce9373db6f0a5115df399397f265ae9b7ebef694717ac29d5978337c7"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "lantern",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/lantern.glb",
+      "sha256": "42c4851862b3ea223c49e387c10353b4ee3cfb95dc178020bcabd123d0abeb85"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "lights-colored",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/lights-colored.glb",
+      "sha256": "edaa6ff8c504257e6f58b7cf3c5498d35ebc11a7a3b1d81cd10abaef87c01dff"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "lights-green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/lights-green.glb",
+      "sha256": "d408714a5d65c44d12b405738cca4f3010918b3c39e363904a8d655e99f107e1"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "lights-red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/lights-red.glb",
+      "sha256": "a7e6728a0a83c0d07ecd0a2974164693521481368c768fbfac51770ddf267796"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "nutcracker",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/nutcracker.glb",
+      "sha256": "a69d1e71903ef07d70d9b44ef7a17d855af784a9125069890a157e8abbd0a1e5"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-a-cube",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-a-cube.glb",
+      "sha256": "6b41be140855d42aeda4bde41fa4eaaea19fb1f2d36289cd10fcd742f2003423"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-a-rectangle",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-a-rectangle.glb",
+      "sha256": "458eee7eaefc73a1e6eda1e114692296ea90329bc739ffdeea8f18e0e42e7d92"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-a-round",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-a-round.glb",
+      "sha256": "d6f10c2fcd9065b646dd067d2dc144c9e0f2d2b094003f6df2f8f9ae5018c42a"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-b-cube",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-b-cube.glb",
+      "sha256": "a9b9d555b8895981761779f3e8fd8716b9e58a12fcfe9af7507c9ebe3fb82d15"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-b-rectangle",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-b-rectangle.glb",
+      "sha256": "7fa400150869b4706bfbb3da15453b34349b53ad667024c37a8d86e6ec6309ae"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "present-b-round",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/present-b-round.glb",
+      "sha256": "a0716bb7f709ae418659851afc8f3ff64df5f33171bd4e70d0079c5c6fb24e51"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "reindeer",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/reindeer.glb",
+      "sha256": "b13c2155cb93f1dfcc0f818b4321501374611e1b3260ed4f395e2aec617815be"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "rocks-large",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/rocks-large.glb",
+      "sha256": "c00f2dfa322bb7a724f027f4f762e06c12488391c953e0dcd15251ae5e4362c3"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "rocks-medium",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/rocks-medium.glb",
+      "sha256": "3d41050ca85218bacf4d3e2d4627b1cb90689ab4e6d72480f0812103e635f2ff"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "rocks-small",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/rocks-small.glb",
+      "sha256": "073c084b23134a5748c8d45d37c1fc9a5f79eb644ccfcac9cd5932da09019981"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sled-long",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sled-long.glb",
+      "sha256": "ab8ffe424e2b577edb60ef8f7b73e01cf448276b532d72b6ff7640a6a49aa1d5"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sled",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sled.glb",
+      "sha256": "4e33b581b495375c289b36fe60e4d53a3f8e2e7bd957a1b05185f17f101930d4"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snow-bunker",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snow-bunker.glb",
+      "sha256": "29ba05b4e0b593f31056118b8ce76d9cdaf0f8cb13ae505d6c58920cc2041bf2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snow-flat-large",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snow-flat-large.glb",
+      "sha256": "1122009ac0fef96edc00cb6520c6593517f64c6ec1bb2329ba69c1df056a1c3b"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snow-flat",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snow-flat.glb",
+      "sha256": "ea050ec31a22d24fca5209dc87acf451d28d00431e8c7251ace54e9c099fdcf2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snow-pile",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snow-pile.glb",
+      "sha256": "37ba917164564051371d63588489bb662444eba0327517546dd125ccd45b1007"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snowflake-a",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snowflake-a.glb",
+      "sha256": "efe937959a3841eb4207affe010186b262701a8c9eb17c3157688e66a5c15e99"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snowflake-b",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snowflake-b.glb",
+      "sha256": "a6eb68723c15c10e913f61eba8aa566675e90d512142d5744c2cd5f8a5a768c9"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snowflake-c",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snowflake-c.glb",
+      "sha256": "09c37d768ddcf497282c18cd8d1deeb247d1c670e5c121f4c1939cb434832a51"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snowman-hat",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snowman-hat.glb",
+      "sha256": "3734abb86420eda3278012beccc7344afc39161415c10422a20a6ae5fa4e338f"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "snowman",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/snowman.glb",
+      "sha256": "9124463abc03ec477f35b478692ba06cf15c17420a86321a6e4deb72deac4ef4"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sock-green-cane",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sock-green-cane.glb",
+      "sha256": "9f6df4ebffe482db3d43f9d747c5b8d5512e1574f2ab8f59a71a7b084633905d"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sock-green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sock-green.glb",
+      "sha256": "35d28b5b655b23f6d959aec6a6b7f540b3e59b868db1aadea3e4620eb71c6185"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sock-red-cane",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sock-red-cane.glb",
+      "sha256": "d37b7adf810fe3b1557ee630350ba650c13b5e21de414d4ca9fc0b17f7012cf5"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "sock-red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/sock-red.glb",
+      "sha256": "1dc8cada57645a13520df6ac700064121d68d413ab585176c32fe1f3a09b0450"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-locomotive",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-locomotive.glb",
+      "sha256": "9d3457ce856a07f9793194d00042260fb215f9352889131aa9687fa1905e45c9"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-tender",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-tender.glb",
+      "sha256": "084ec30cea55b6492e6a38848f8f352e5727c887a165384591b6ef5695d02af9"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-wagon-flat-short",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-wagon-flat-short.glb",
+      "sha256": "0430567fc638f3aa30607eb79467669f2e002927620b6c1a54aa82e97922fb7f"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-wagon-flat",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-wagon-flat.glb",
+      "sha256": "8acc2729d92b30e6593ddae5acd27775c5df20fec1353d1a8109b83d97a6c0c6"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-wagon-logs",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-wagon-logs.glb",
+      "sha256": "aa823f961de34e37466044e915380aa5eb1d024a3eadba6149f448d8feb1c80f"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-wagon-short",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-wagon-short.glb",
+      "sha256": "e47bfa67eb9c8a382c795d3e46e33c7df794a871fdd9bafa137b56dc60e0dc25"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "train-wagon",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/train-wagon.glb",
+      "sha256": "585988fc3c6624b58cf01969cd3626234a521f416e4e7910a8409954175b8db1"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-bend",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-bend.glb",
+      "sha256": "778bf160a7254d9296a6975d7c4927ffcb40ef88e6f34aae595e40129b7f9d36"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-corner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-corner.glb",
+      "sha256": "2f0a8b6ad4fcbbb5c1e90f8a1c2dec55f7f797f6001335c16c824c75830ad2dd"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-detailed-bend",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-detailed-bend.glb",
+      "sha256": "ac9d18e88af3510111a039526cde7d109f53100c77db4f329f42e12d020efee2"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-detailed-corner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-detailed-corner.glb",
+      "sha256": "57f6d2f3d1924296b3d9acf11a3d757cd243604723a7c75a523d63601eef17a4"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-detailed-straight",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-detailed-straight.glb",
+      "sha256": "0a70fe3864d62b0b91ecec9354dd2a1dca798e9989839384ef7a40ba77b51f8b"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "trainset-rail-straight",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/trainset-rail-straight.glb",
+      "sha256": "cc5daf3d87121cee2302852e6f51da9e1b48b68b0bd5701f4ef1a17ae8423108"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree-decorated-snow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree-decorated-snow.glb",
+      "sha256": "1d21821506f5bed1ebf65c965ebe827470738116763cb5b0e37f7537d62773f1"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree-decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree-decorated.glb",
+      "sha256": "152dc0bac97afaa34fbe1c2178d42e15fb725516b67ab690f4e6a219b761c1af"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree-snow-a",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree-snow-a.glb",
+      "sha256": "582c4c33e9833372afd0e63f55822006b005b4555dd2ae061fa1cef1813574de"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree-snow-b",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree-snow-b.glb",
+      "sha256": "c667e9c039d31f31eeb6fb207f864bf2b05a19f1de1a5d4ddd19188ee77aab79"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree-snow-c",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree-snow-c.glb",
+      "sha256": "768a3f05d663714435fa0368cb8a61e455c1fb686a67762750972056abd514f6"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "tree",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/tree.glb",
+      "sha256": "05a6126b54444f9130a41a05fb133d10aaaa51d5c00741e2f8843cb777b00d24"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "wreath-decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/wreath-decorated.glb",
+      "sha256": "643709c4bc32d4a14e1aaddbf82b09e3136a8988be4c171be129531b3b167ab3"
+    },
+    {
+      "pack": "KenneyHoliday",
+      "name": "wreath",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneyHoliday/wreath.glb",
+      "sha256": "e9e6dbfbb1c33c4ce1cb679ef475e3a841cfbf6f8fb178ac165eafb2f94b540b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "bell_decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/bell_decorated.gltf",
+      "sha256": "f53b22912e1928868a36ad7e44a88df345f5b5bb41af963052af41ad5e4f30e8"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "bell",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/bell.gltf",
+      "sha256": "bac62e898fbf737d9d305af139550ab1501af568425273e7e22a99929d194619"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "candycane_small",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/candycane_small.gltf",
+      "sha256": "80d7976d38cbfbed653ef5984dd54654dc677a0de2c44680d5d55ca5a2f281ac"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "carpet_round_large",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/carpet_round_large.gltf",
+      "sha256": "69446681f6fcc896b128e4ab3357aaa524f8585686ceed89c7625eef6eeb274f"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "carpet_round_small",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/carpet_round_small.gltf",
+      "sha256": "52962de8c50c91162f24a37412ebaf0ca2cde2e7c9703b137757ffbee9968eaf"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "chair_large_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/chair_large_blue.gltf",
+      "sha256": "3315ed075bff0be69e79991031713d30a85fe7412ec83923a3a60e936bfb7fce"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "chair_large_brown",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/chair_large_brown.gltf",
+      "sha256": "d161b197993526b33b90a632de09d9b33178d44c9ba3ddee2e99701856db9d06"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "chair_large_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/chair_large_green.gltf",
+      "sha256": "2b6e6d59bfd1a9bd2f7be2dbab9fd9f2447e84d8023db302b1e5d77eb0e87d23"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "chair_large_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/chair_large_red.gltf",
+      "sha256": "7b17eda0fd417afacc816415efd01de2c646c1fed51cba9d4097bcf37410ce40"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "christmas_tree_base",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/christmas_tree_base.gltf",
+      "sha256": "f2d6ec7c60d357cf59f058c51622e809ad81d651b2d49f5b6c4743e7c14a03e1"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "christmas_tree_decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/christmas_tree_decorated.gltf",
+      "sha256": "973169d8d242e3e4122d3b72e33f7a1ea942d81510f796462375070013af94dd"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "christmas_tree_withoutLights",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/christmas_tree_withoutLights.gltf",
+      "sha256": "009dab87f4f8fae3bd8c8aa6bba94919dd6e03fb56a62ff9709c953413483e39"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "christmas_tree",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/christmas_tree.gltf",
+      "sha256": "e5233a18b89bc4204e5a3a32fe3fe6f819b4e94f2a5535da6a408ca2137be7c1"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "cookie",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/cookie.gltf",
+      "sha256": "89bcdbc83ee2d1086593b7490d7aef6ab73ac68c5cfc098202cd89d2849c6348"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "footstool_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/footstool_blue.gltf",
+      "sha256": "f2b54628185c1eea1783b092698ef95f7e1481c83fcc6e34b20f65c2b273f19b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "footstool_brown",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/footstool_brown.gltf",
+      "sha256": "fbd5cafa2efc18eb00fb724ac65cc61c2e572c1c04ebe03eb78d929fd76a2a7a"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "footstool_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/footstool_green.gltf",
+      "sha256": "e43b5008d13c09f512bc37d7aaca4db420bfaa685745837df3fc634cfa8af677"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "footstool_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/footstool_red.gltf",
+      "sha256": "331a135e36bf748389aec58672e55a90fcc6b27dee9f6dca384135316d7a0ed2"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "gingerbread_house_decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/gingerbread_house_decorated.gltf",
+      "sha256": "ff679c53af44e78ba45c63202b018af1794b1b777404228cf51c8447d60572a5"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "gingerbread_house",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/gingerbread_house.gltf",
+      "sha256": "38115bc5a1273cddc141f269ab2433cccdc69b4775a8d5f25caf5629fce51541"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "gingerbread_man",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/gingerbread_man.gltf",
+      "sha256": "b49a2406af24f3db82a319703e92554867e0c43e7c746d0d569fa5b3228e34cb"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "hot_chocolate_decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/hot_chocolate_decorated.gltf",
+      "sha256": "289bf7a88479bd0a23c0b7189451138c90380b74940b60d85c70941444e45358"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "hot_chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/hot_chocolate.gltf",
+      "sha256": "32c4bdd8916a907b4cf9e2fdc7e5d71e40dcb08c07dc151a4f9b673b470863c7"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "lantern_decorated",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/lantern_decorated.gltf",
+      "sha256": "f77f21ec391576d15ae8a5c6f42a51b4b96bc0f6ef42285b13ab3950d6497c30"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "lantern_mini",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/lantern_mini.gltf",
+      "sha256": "932644047d1cae1e8d67af253f4e89072158d4ba40a9ccb4e7f0155063e273aa"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "lantern",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/lantern.gltf",
+      "sha256": "8cc2ee5dcc9112e163b926805332414dfe7bd728b221fd6a3671ba0ec51b4d5b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "milk",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/milk.gltf",
+      "sha256": "f727385b80c59edb4ee11755705070d9497b69ad3f8ef3190b5b7730489120f0"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "mistletoe_A",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/mistletoe_A.gltf",
+      "sha256": "f1138c95ae2c5696a17fa172a58da0849d17ee4e335a1581d19ba8e20c2049ae"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "mistletoe_B",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/mistletoe_B.gltf",
+      "sha256": "d809df64e4ad8c0bafb236ed6d33f3e6f4c98ab2836bc1db5aa43f04af2f163d"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_blue.gltf",
+      "sha256": "1b9e50f5c38bf1d9350c2d5ab8e04da7cddfa828a316f8efbe42ae56ecf1c032"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_decorated_A",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_decorated_A.gltf",
+      "sha256": "857cb2e54173145a48114019ae681325184f11f66150f80756d064e387897e76"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_decorated_B",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_decorated_B.gltf",
+      "sha256": "c02173854324934d048cdcd2509ea4beebeb48f63d2d47059d290a93591dee3d"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_red.gltf",
+      "sha256": "e8be914b62da9d8b8ca6dd436810e55d9b3bbcd8964f66a0d333b6574ed18eac"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_small_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_small_blue.gltf",
+      "sha256": "7da584f8f741b0a1c196767ecf72372e97e04c6d80bf73b8894b19b4f6339479"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_small_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_small_red.gltf",
+      "sha256": "dc25f70fe4cffc231e0a81436d2ffe658ece5ac534b2b1f765e33e810ba85820"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_small_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_small_white.gltf",
+      "sha256": "e7ee08dfddc5e44c5bed75bea1249e58b4fe45268fce798f267d0f50ee6ed201"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "plate_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/plate_white.gltf",
+      "sha256": "da5f18749dcb284588207eb05afd7e4c8a1b89fdebc8a7a7f08b5adc91eb5b6d"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_A_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_A_blue.gltf",
+      "sha256": "fbed75172d69c36e97cc4df595067cffc36b6d7f2adbd526a27fe4a0202df0a5"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_A_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_A_green.gltf",
+      "sha256": "6e8cd62b23ee8c10f6f208ca05afd8e5e745c46f9acab821814e4a64481e5946"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_A_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_A_red.gltf",
+      "sha256": "020b55c5bd3521887858ea4e901a99ff3601dc450f642ce298e10db36f6d2188"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_A_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_A_white.gltf",
+      "sha256": "22365a079424cda9a6c2cbf2ae3d328437307a08a77eeb9f13c62138890802c9"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_A_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_A_yellow.gltf",
+      "sha256": "792bfcc404c8c20e188884b0d38d821d685ad7a0d01d50f28dd0036f8ab8d388"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_B_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_B_blue.gltf",
+      "sha256": "c872690b891717ca1b9dbe80ff3bb9db0d76918c39583acf69785b9b269f230f"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_B_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_B_green.gltf",
+      "sha256": "8dfa4f692668f10ea1958737e7501b7753b8d77183dd7fef5793ec27c3b30fa5"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_B_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_B_red.gltf",
+      "sha256": "98a23adbaff871bc509f1a0d4307511956b78b8f0aeba4e95aa5bcf1a921bf0e"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_B_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_B_white.gltf",
+      "sha256": "4a7854b6bcf61f40a95fb66e794f7950a57d26074e60ff0d1938c440f0800e2c"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_B_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_B_yellow.gltf",
+      "sha256": "e7bf6a037e5b5e0e95cb109702891ca95045b7ced33d4f23737ff3612fc52f14"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_C_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_C_blue.gltf",
+      "sha256": "1d086fb86d684cf5fd974366cd9d50bf43dc97619cb6f1a304013b08cecb6b81"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_C_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_C_green.gltf",
+      "sha256": "c75d81abf0efabd1566c6d144b6a82d92584f5ec36ac8e15c12bf154f54e51e0"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_C_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_C_red.gltf",
+      "sha256": "2fc5dbe586e1666aae6d361e48b3dec44dd2331c51a49f1cf12545781a635bd9"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_C_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_C_white.gltf",
+      "sha256": "ef00e44ba2e273b4096e95a01e4af5dc307d3409a427da5744a4130fb8e97cf9"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_C_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_C_yellow.gltf",
+      "sha256": "970628155ee1e1925afd1da7e579dd2d420a7b83675bc6881e72b7d6414d5c05"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_D_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_D_blue.gltf",
+      "sha256": "2034039982494a3a5961e36aff0dbb3b7b6628211a664a145e4c2ef1bff0ad96"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_D_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_D_green.gltf",
+      "sha256": "79fc26327680324837d12cce33b20b5fd019f257c64066897f7650551535e0d6"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_D_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_D_red.gltf",
+      "sha256": "c8749412353b779c33bc1c27922a64eccb33cc1bf441c24cee84884d3a51ff0d"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_D_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_D_white.gltf",
+      "sha256": "6a147e1a1039659b05f336552c719519dfdf3feee60200668ce46c12b47851b5"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_D_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_D_yellow.gltf",
+      "sha256": "e7789cf3dfe3b6f155b35e8ebe6540438c2e4e5215fe6efa68a2e2ce9943e164"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_E_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_E_blue.gltf",
+      "sha256": "011601bc4f440fe2269ae8c485bd28d8eae0f2514af27ce1c2a9e6caaa23e1f0"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_E_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_E_green.gltf",
+      "sha256": "b0d2a1d459f10c74a60e4143226a6eb0ff5f3c307428167c4247d659a26dd953"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_E_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_E_red.gltf",
+      "sha256": "6c415ba96082d049b8fb252181140ede63f1f7fe49175a05cba2dfbeace7eb3d"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_E_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_E_white.gltf",
+      "sha256": "f10c7a7b5bbec865c2d79089d17b6870aadee57abbef80a4bf20d0dfb34773cb"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_E_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_E_yellow.gltf",
+      "sha256": "501269b38984ec643668a452be5f0be851d5edf0ead2d6a40a84ad4cb9e91b16"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_F_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_F_blue.gltf",
+      "sha256": "fd66606dd61828f8e19387f6a93a5cfdbe043a63a5477f827be6254c57003272"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_F_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_F_green.gltf",
+      "sha256": "d8df2838cabb359723ec0b455d37903235721f3ab346fb93559dea9726273300"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_F_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_F_red.gltf",
+      "sha256": "d50695f6d6269f2399e3a7d664c843eeb395466641779a634433eaaf50b21166"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_F_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_F_white.gltf",
+      "sha256": "a0b2d484198afe5380625cad9f4c155fbc37c78d39045bbfc775dc16bbdf5e00"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_F_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_F_yellow.gltf",
+      "sha256": "68c80e3be84fd9aa3eda514b33806d54e4564c72cf7c2e4bfee57e7ca6310d1b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_A_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_A_blue.gltf",
+      "sha256": "3dfe2431c96290e46a511ed1b8ab168a2cfe0233ddb6b7eaaddbb9bca65956c9"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_A_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_A_green.gltf",
+      "sha256": "b17dc0b0c000e5eaa9e6e10847a8507b599711c7a0e66abf66bf53808a7c9de2"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_A_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_A_red.gltf",
+      "sha256": "100d4e0952496272cc519b79f8988780c929f8b716cfa6d8714bbf22c5691db3"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_A_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_A_white.gltf",
+      "sha256": "d45caff5001cb4362d8cc7fc6b3b847d13bfcc92b3dd3e232ba6758b1fc5c799"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_A_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_A_yellow.gltf",
+      "sha256": "3de707a53b73f802cf590aa04ecb6e505edaf85a0c2fe125d489e9f14186f9c2"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_B_blue",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_B_blue.gltf",
+      "sha256": "2d1fca8c6dc3cd08fd3db4809060fe041d818e3c60c4605975a60dae744e367b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_B_green",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_B_green.gltf",
+      "sha256": "86cfde60ea9c9ac67765ec14afbb03b569bf1afb06b1451b3e366e04e42ccb92"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_B_red",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_B_red.gltf",
+      "sha256": "054e3014ac7168d4fe0a8cd15a54731a8b1deefe2a21de09fcb0147472bb3944"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_B_white",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_B_white.gltf",
+      "sha256": "588a57c0960da9ed6bfb52f79434c3b9ab954c0d734f8d4c7fd8e14cff2866f8"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "present_sphere_B_yellow",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/present_sphere_B_yellow.gltf",
+      "sha256": "2632dcc61db526be9c174a27dcc8238ae85c1e9d83fe090bd75e5714e11c5dee"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "snowball_cannon",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/snowball_cannon.gltf",
+      "sha256": "ac0d89aadeb4c501065c26f569c7fb74e4e45fb5174b8b3155a53385d80616a8"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "snowball_pile",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/snowball_pile.gltf",
+      "sha256": "49ace7ce9754d7117a4a58337ba4b453406df479a0840001dcce2faf6e40f2e1"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "snowball",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/snowball.gltf",
+      "sha256": "fd88d3ba92c751b03d7b98ae42e77f4d90e65669a0e23b8aaf54839261f2b941"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "snowman_A",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/snowman_A.gltf",
+      "sha256": "aca0688b4219fddcd40d79827535b81f503bf6c39c43db3cc7767bea493991cd"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "snowman_B",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/snowman_B.gltf",
+      "sha256": "4a3ebc4abe4a62fb4a7dd5b30ad1438a5c7ff8253c645560909dbee13b8ad095"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "stool",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/stool.gltf",
+      "sha256": "33cf49fbd564e0ceb52be45e23deca4fffae29e08807571c811752441bee6182"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_crossing",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_crossing.gltf",
+      "sha256": "29ef6a8de0a5f66ad3d399a8445062f025050a0543f29031a6b647f496422079"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_curve",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_curve.gltf",
+      "sha256": "1285b895eaa233b6a5c69dc305eb0f4f424ba17a41b7f6afc8bf0f369995293b"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_split_left",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_split_left.gltf",
+      "sha256": "1dca968fd2f4b306165d822ba42fe90693ae8f9a7a9783075e5695d3c4c158ab"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_split_right",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_split_right.gltf",
+      "sha256": "447d9bfa27ca84001314b5c6b2bab50073a69930e8abf92f997635a7ff9745bb"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_straight_station",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_straight_station.gltf",
+      "sha256": "41f3febe64854ec56f3473a224a0f34fb8a7add095be2661ef8fb7063a9a90a6"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "tracks_straight",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/tracks_straight.gltf",
+      "sha256": "67447fbe31b5d7877374f78241f140e91986aa22a67b6a34a450a4131545b385"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_locomotive",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_locomotive.gltf",
+      "sha256": "8b78a1aa598c8c6b791387d34c07bc8e73d77be43cfc7a7be6d6654ac9e106cf"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_tender_coal",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_tender_coal.gltf",
+      "sha256": "9e6299a1979aed2ead3f5e8531f97a53f6d41bf8d00f82d6a77a6cccab94df39"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_tender_empty",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_tender_empty.gltf",
+      "sha256": "40579063af8d90345ffd19d88dd6ea466670ab04f4c165b4eef9e1e13fd67bd8"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_tender_presents_A",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_tender_presents_A.gltf",
+      "sha256": "971326507c70d4cade17449097d581de8e64dac6cd4965b46dd8bdab7444aeff"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_tender_presents_B",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_tender_presents_B.gltf",
+      "sha256": "13d1e6b5ba6d11b8337af6cf603c1cc82ed307e642539e8b7559aee828c3951e"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "train_wagon",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/train_wagon.gltf",
+      "sha256": "31194afd726a35245a37785806b942ca86e407781e04a03a2973257987ecfb42"
+    },
+    {
+      "pack": "KayKitHoliday",
+      "name": "wreath",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KayKitHoliday/wreath.gltf",
+      "sha256": "b68e82719a6f425ec490b594a281043f83be73e461a19a18605a80cdaa627964"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cake-birthday",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cake-birthday.glb",
+      "sha256": "3102379c244fa77cdd4818c316037f576f3fb172d28f161ae9e8deead55dac69"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cake",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cake.glb",
+      "sha256": "9594766d701142c4f5ab1d36cc40957667cd966281757e887de4d40557e63e09"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "candy-bar-wrapper",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/candy-bar-wrapper.glb",
+      "sha256": "e3ab321ae95ee32f51f2997283fab26cb4d20d85bed346762d8d7bcfdb7eda4b"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "candy-bar",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/candy-bar.glb",
+      "sha256": "dbccb7d60b6deda5474728110517314002423fa7bd386c3b6370448b5d199158"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "chocolate-wrapper",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/chocolate-wrapper.glb",
+      "sha256": "9b64d2baccce76f9567dba15780d59d4378631acc200437e074b0498592cc3c7"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/chocolate.glb",
+      "sha256": "40087c3e876830cfcc0a2fbd47f97d3727a4bef450689834f49d971406e4e80e"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cookie-chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cookie-chocolate.glb",
+      "sha256": "bf7894020a6d0d0acd120a69d96a9088b226f5d557b7d7a3441e9fc8169d2fe6"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cookie",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cookie.glb",
+      "sha256": "7fa0d30c679f9abc9b884ab10509817d9f0ac813dbb1b36041f05118ca50a68a"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "croissant",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/croissant.glb",
+      "sha256": "f2f8ee64d7850b262a6af2492cd042fa8eb6506cde49d439360ad1a3df48fe9e"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cup-coffee",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cup-coffee.glb",
+      "sha256": "d74652ad1821bc5dedf1b2e1deb4e0ca0c498aa73880e7df5b91e5e729af6f81"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cup-saucer",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cup-saucer.glb",
+      "sha256": "0e8ff3b8e938739b0800a17a37f9a61ee5314ed74c6cb609a4defb5bd800ce59"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cup-tea",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cup-tea.glb",
+      "sha256": "c2d60aeca48197b75ddb9f1ba145bd5e9c9e66e720b8ab67947f0b2a49ee1edd"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cup",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cup.glb",
+      "sha256": "f9d6786fe9836f16ebb10cc1cb5a8ea8d512c7ae6cfa22394af653e5a5b05f09"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "cupcake",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/cupcake.glb",
+      "sha256": "84b2681793445607b846023f0314abe74f70a65ee51c999df4322348934fb2ce"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "donut-chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/donut-chocolate.glb",
+      "sha256": "857b6c73117598668db118378f6c801df9bb378af7292ff0b2ba919a4faa396c"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "donut-sprinkles",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/donut-sprinkles.glb",
+      "sha256": "f45946b7e81221e9d45fdfab45ee89eeb095ff0d7fb6a3ad9988919cf587d3b7"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "donut",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/donut.glb",
+      "sha256": "7dcd094f063efb215b2e1740c426f5b899776ce63e223ce1b1377af6c7d9ef2f"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ginger-bread-cutter",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ginger-bread-cutter.glb",
+      "sha256": "50610b28d92f27099db0b41168f681190bf0827e2d49f5bb944b12371d05abb8"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ginger-bread",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ginger-bread.glb",
+      "sha256": "6dfd0da43d778029b3d9d317bdda07fa4a9c2716ed3d54bd4cd98417f6140c7f"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ice-cream-cne",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ice-cream-cne.glb",
+      "sha256": "13500e2c169ecf113ff525a9d414bbf034e2103962da9b8195128ff960194b6c"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ice-cream-cup",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ice-cream-cup.glb",
+      "sha256": "615544b8be8d413ec307cc9d542ec45ec826519f2ba8e133a6817fb3d5d3a298"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ice-cream-scoop-chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ice-cream-scoop-chocolate.glb",
+      "sha256": "875c88628bb286744d7c17540fdff00fca0bfff7254a42326b32ec2bb9ffecd7"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ice-cream-scoop-mint",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ice-cream-scoop-mint.glb",
+      "sha256": "3b2f31984185c667ee680c99c6db521d90cec6ca80d00d420ec4c77a2f2bd18d"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "ice-cream",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/ice-cream.glb",
+      "sha256": "6258b20c40102ec4e86679e39a0618e1a025f302bf7bc8fdc618ebdd520cf83e"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "lollypop",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/lollypop.glb",
+      "sha256": "b7bc189eca2aedcfe24445de9ec01a2fd4812caafcbe2f718b6b7f10e031a1a3"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "mincemeat-pie",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/mincemeat-pie.glb",
+      "sha256": "b3685d53cdaca2d6110fe5569fdcf45a6d9e18c17e025f28c8477eada0af2a94"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "muffin",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/muffin.glb",
+      "sha256": "396184e9d82e79582858569d68ba5d05640838bc514e952556b9ee044a0e7f87"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "pancakes",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/pancakes.glb",
+      "sha256": "75550fb0eae1169ce4f59b054b0bbaa3de3be67765cd457a7e3e99488e93546e"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "pie",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/pie.glb",
+      "sha256": "f071e07f0751727aa5e6e05bd513b57e11af1e91acaf41cd7b1cb43b05de1c79"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "plate-deep",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/plate-deep.glb",
+      "sha256": "d9ace0385057e84115be1d7da082340b4563ffd6a4bb6693489e4e193eda9bb3"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "plate-dinner",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/plate-dinner.glb",
+      "sha256": "f6085c9caae201e0d2f0e6ea816ba3ed38e22df0eb08b10c0b9356b0212ad18f"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "plate-rectangle",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/plate-rectangle.glb",
+      "sha256": "fec4575a75106d7397c807296069034f65f7c50317c4177b5e03df84e969c8e8"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "plate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/plate.glb",
+      "sha256": "4c1de567b854264b2a9407ec221d33dfd13c7fc18563ea1f33cb8abe3a3d11be"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "popsicle-chocolate",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/popsicle-chocolate.glb",
+      "sha256": "9a45167a87be0d60f12719f1f95c1a19dd44ba9bb849f1e5c76c45d99c8bf1d6"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "popsicle-stick",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/popsicle-stick.glb",
+      "sha256": "0866c4dda26e1f481231fea1d4681b88f20d1d4933cfb57d2661fc3ea951572e"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "popsicle",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/popsicle.glb",
+      "sha256": "c599de8f09da9251563c660d5d2e41719e1654ea662b2a33f0da98d9501d6dff"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "pudding",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/pudding.glb",
+      "sha256": "c7a6b5f20d18d8b0540d914accd8d1cced02210d53901ad38d79d6661f71396c"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "sundae",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/sundae.glb",
+      "sha256": "3c2aee04e5a74225a4566dca7cfa80b97ef87673d3fdcd40703d06de80b68797"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "waffle",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/waffle.glb",
+      "sha256": "0d59883f629013b3e4c89dc4818755b4aaa968beaa8c8ec2a2e2bcbf9f52585b"
+    },
+    {
+      "pack": "KenneySweets",
+      "name": "whipped-cream",
+      "model": "Assets/Game/Art/ThirdParty/HolidayCandyLibrary/KenneySweets/whipped-cream.glb",
+      "sha256": "a15dff0a68a0d4d5780a41a14da09ef4d69976a00b092d5866e1ae5af4a3915f"
+    }
+  ]
+}

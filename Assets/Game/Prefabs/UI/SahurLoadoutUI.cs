@@ -95,7 +95,7 @@ namespace Mavis
         {
             if (active != this) return;
             RefreshVisibility();
-            if (PauseSettingsMenu.IsOpen || IslandMapUI.BlocksInput || PlayerDeathRespawn.IsOpen ||
+            if (PauseSettingsMenu.IsOpen || IslandMapUI.BlocksInput || PlayerDeathRespawn.IsOpen || SugarfordTrade.BlocksInput ||
                 movement == null || !movement.enabled || SecondIslandAwakening.BlocksInputFor(movement)) return;
             var keys = Keyboard.current;
             if (GameControls.Down(GameControls.Command.Gear)) SetOpen(!IsOpen);
@@ -391,8 +391,6 @@ namespace Mavis
 
         void RefreshLanguage()
         {
-            // The scene-owned canvas can be destroyed before the player's final loadout notification.
-            if (!root || !panel) return;
             if (pickupNotice != null)
             {
                 var names = recentPickups.ConvertAll(item => item ? item.LocalizedName : "");
@@ -400,7 +398,6 @@ namespace Mavis
             }
             for (int i = 0; i < equipmentNames.Length; i++)
             {
-                if (!equipmentLabels[i]) return;
                 int count = 0;
                 if (inventory != null) foreach (var pair in inventory.Items) if ((int)pair.Key.slot == i) count += pair.Value;
                 equipmentLabels[i].text = count > 0 ? GameLocalization.Format("gear.count", GameLocalization.Text(equipmentNames[i]), count) :
@@ -436,7 +433,7 @@ namespace Mavis
 
         public void SetOpen(bool open)
         {
-            if (active != this || panel == null || open == IsOpen || (open && (CandyHuntQuest.StyleSelectorOpen || PauseSettingsMenu.IsOpen || PlayerDeathRespawn.IsOpen || IslandMapUI.BlocksInput || SecondIslandAwakening.BlocksInputFor(movement)))) return;
+            if (active != this || panel == null || open == IsOpen || (open && (CandyHuntQuest.StyleSelectorOpen || PauseSettingsMenu.IsOpen || PlayerDeathRespawn.IsOpen || IslandMapUI.BlocksInput || SugarfordTrade.BlocksInput || SecondIslandAwakening.BlocksInputFor(movement)))) return;
             IsOpen = open;
             GameControls.ConsumeMenuInput();
             panel.SetActive(open);

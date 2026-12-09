@@ -13,7 +13,6 @@ using UnityEngine.UI;
 public sealed class PauseSettingsMenu : MonoBehaviour
 {
     const string Prefix = "DarkBrine.Settings.";
-    const string RecommendedDefaultsKey = Prefix + "RecommendedDefaultsV1";
     static readonly int[] FrameLimits = { 30, 60, 120, 144, -1 };
     static readonly int[] ShadowResolutions = { 1024, 2048, 4096 };
     static readonly string[] SectionNames =
@@ -83,7 +82,6 @@ public sealed class PauseSettingsMenu : MonoBehaviour
         public int shadowResolutionIndex;
         public int anisotropicFiltering;
         public int difficulty;
-        public int vfxQuality, cameraShake, screenEffects;
     }
 
     readonly List<Resolution> resolutions = new();
@@ -133,7 +131,6 @@ public sealed class PauseSettingsMenu : MonoBehaviour
         }
         options.RemoveAll(option => option.key == "language");
         EnsurePixel360Option();
-        EnsureVfxOptions();
         Mavis.VisualStyles.VisualStyleUIController.InstallGraphicsRow(this);
         LocalizedGameText.BindTree(transform);
         player = FindFirstObjectByType<ThirdPersonPlayerController>();
@@ -175,11 +172,6 @@ public sealed class PauseSettingsMenu : MonoBehaviour
         foreach (OptionControl option in options)
         {
             if (option.key == "shadowDistance" && option.slider != null) option.slider.maxValue = 800f;
-            if (option.key == "cameraDistance" && option.slider != null)
-            {
-                option.slider.minValue = ThirdPersonPlayerController.MinimumCameraDistance;
-                option.slider.maxValue = ThirdPersonPlayerController.MaximumCameraDistance;
-            }
             controlsByKey[option.key] = option;
         }
     }
@@ -256,30 +248,6 @@ public sealed class PauseSettingsMenu : MonoBehaviour
         options.Add(new OptionControl { key = "pixel360", button = button, value = button.GetComponentInChildren<TextMeshProUGUI>(true) });
     }
 
-    void EnsureVfxOptions()
-    {
-        AddFeedbackOption("vfxQuality", "VFX QUALITY", "Low / Medium / High; combat cues stay visible", "antialiasing");
-        AddFeedbackOption("cameraShake", "CAMERA SHAKE", "Off / Reduced / Full impact camera motion", "difficulty");
-        AddFeedbackOption("screenEffects", "INTENSE FEEDBACK", "Off / Reduced / Full heat distortion and impact light", "difficulty");
-    }
-
-    void AddFeedbackOption(string key,string label,string explanation,string templateKey)
-    {
-        if(options.Exists(o=>o.key==key))return;
-        var template=options.Find(o=>o.key==templateKey);
-        if(template?.button==null)return;
-        var source=template.button.transform.parent.parent as RectTransform;
-        var content=source.parent as RectTransform;
-        var row=Instantiate(source.gameObject,content,false).GetComponent<RectTransform>();
-        row.name=key+" row";
-        foreach(RectTransform existing in content)if(existing!=row)existing.anchoredPosition+=Vector2.down*76f;
-        row.SetAsFirstSibling();row.anchoredPosition=new Vector2(0,-36);content.sizeDelta+=Vector2.up*76f;
-        row.Find("Label").GetComponent<TextMeshProUGUI>().text=label;
-        row.Find("Explanation").GetComponent<TextMeshProUGUI>().text=explanation;
-        var button=row.GetComponentInChildren<Button>(true);button.onClick=new Button.ButtonClickedEvent();
-        options.Add(new OptionControl{key=key,button=button,value=button.GetComponentInChildren<TextMeshProUGUI>(true)});
-    }
-
     void ConfigureScrollHitAreas()
     {
         // Labels deliberately do not consume UI events. A transparent viewport
@@ -302,7 +270,7 @@ public sealed class PauseSettingsMenu : MonoBehaviour
     {
         if (SaveSlotMenu.BlocksInput) return;
         if (consumedFrame == Time.frameCount || (IsOpen && active != this)) return;
-        if (Mavis.VisualStyles.VisualStyleUIController.BlocksParentInput || SahurLoadoutUI.BlocksInput) return;
+        if (Mavis.VisualStyles.VisualStyleUIController.BlocksParentInput || SahurLoadoutUI.BlocksInput || SugarfordTrade.BlocksInput) return;
         if (pendingKey != null)
         {
             if (GameControls.Down(GameControls.Command.Cancel))
@@ -519,9 +487,6 @@ public sealed class PauseSettingsMenu : MonoBehaviour
             case "language":
                 GameLocalization.SetLanguage(GameLanguage.English);
                 break;
-            case "vfxQuality": draft.vfxQuality=(draft.vfxQuality+1)%3; break;
-            case "cameraShake": draft.cameraShake=(draft.cameraShake+1)%3; break;
-            case "screenEffects": draft.screenEffects=(draft.screenEffects+1)%3; break;
             case "difficulty": draft.difficulty = (draft.difficulty + 1) % 3; break;
             case "invertY": draft.invertY = !draft.invertY; break;
             case "resolution": draft.resolutionIndex = (draft.resolutionIndex + 1) % resolutions.Count; break;
@@ -580,28 +545,21 @@ public sealed class PauseSettingsMenu : MonoBehaviour
         for (int i = 0; i < savedKeys.Length; i++)
             GameInputSettings.Set((GameInputSettings.Action)i, savedKeys[i]);
 
-        SavePreferences(saved);
+        PlayerPrefs.SetFloat(Prefix + "MasterVolume", saved.masterVolume);
+        PlayerPrefs.SetFloat(Prefix + "Sensitivity", saved.sensitivity);
+        PlayerPrefs.SetFloat(Prefix + "FieldOfView", saved.fieldOfView);
+        PlayerPrefs.SetFloat(Prefix + "CameraDistance", saved.cameraDistance);
+        Put("InvertY", saved.invertY);
+        Put("Fullscreen", saved.fullscreen);
+        Put("VSync", saved.vsync);
+        PlayerPrefs.SetInt(Prefix + "ResolutionWidth", resolutions[saved.resolutionIndex].width);
+        PlayerPrefs.SetInt(Prefix + "ResolutionHeight", resolutions[saved.resolutionIndex].height);
+        PlayerPrefs.SetInt(Prefix + "FrameLimit", FrameLimits[saved.frameLimitIndex]);
+        SaveGraphicsPreferences(saved);
+        PlayerPrefs.SetInt(Prefix + "Difficulty", saved.difficulty);
         PlayerPrefs.Save();
         footerHint.text = "SETTINGS SAVED";
         Refresh();
-    }
-
-    void SavePreferences(Settings s)
-    {
-        PlayerPrefs.SetFloat(Prefix + "MasterVolume", s.masterVolume);
-        PlayerPrefs.SetFloat(Prefix + "Sensitivity", s.sensitivity);
-        PlayerPrefs.SetFloat(Prefix + "FieldOfView", s.fieldOfView);
-        PlayerPrefs.SetFloat(Prefix + "CameraDistance", s.cameraDistance);
-        Put("InvertY", s.invertY);
-        Put("Fullscreen", s.fullscreen);
-        Put("VSync", s.vsync);
-        PlayerPrefs.SetInt(Prefix + "ResolutionWidth", resolutions[s.resolutionIndex].width);
-        PlayerPrefs.SetInt(Prefix + "ResolutionHeight", resolutions[s.resolutionIndex].height);
-        PlayerPrefs.SetInt(Prefix + "FrameLimit", FrameLimits[s.frameLimitIndex]);
-        SaveGraphicsPreferences(s);
-        PlayerPrefs.SetInt(Prefix + "Difficulty", s.difficulty);
-        PlayerPrefs.SetInt(Prefix+"CameraShake",s.cameraShake);
-        PlayerPrefs.SetInt(Prefix+"ScreenEffects",s.screenEffects);
     }
 
     void RestoreDefaults()
@@ -622,50 +580,70 @@ public sealed class PauseSettingsMenu : MonoBehaviour
             masterVolume = 1f,
             sensitivity = 0.12f,
             fieldOfView = Camera.main != null ? Camera.main.fieldOfView : 60f,
-            cameraDistance = ThirdPersonPlayerController.DefaultCameraDistance,
-            // Spend the rendering budget on distant scenery. UI stays native;
-            // lower pixel/texture/shadow costs while retaining FXAA and color grading.
-            renderScale = 0.75f,
-            shadowDistance = 60f,
-            lodBias = 1.5f,
+            cameraDistance = player != null ? player.cameraDistance : 4.2f,
+            // Low-cost defaults, not visibility cuts. UI retains native resolution;
+            // keep nearby contact shadows, color grading, and inexpensive FXAA.
+            renderScale = 0.85f,
+            shadowDistance = 180f,
+            lodBias = 1f,
             invertY = false,
             fullscreen = Screen.fullScreen,
-            // VSync overrides targetFrameRate on desktop; use the 60 FPS cap by default.
-            vsync = false,
+            vsync = true,
             postProcessing = true,
             shadows = true,
             bloom = false,
             vignette = false,
             motionBlur = false,
             resolutionIndex = FindResolution(Screen.width, Screen.height),
-            textureMipmapLimit = 2,
+            textureMipmapLimit = 1,
             frameLimitIndex = 1,
             antialiasing = (int)AntialiasingMode.FastApproximateAntialiasing,
             shadowResolutionIndex = 0,
             anisotropicFiltering = (int)AnisotropicFiltering.Enable,
-            difficulty = 1,
-            vfxQuality = 2, cameraShake = 2, screenEffects = 2
+            difficulty = 1
         };
     }
 
     Settings ReadSettings()
     {
-        // Read existing preferences before first-run initialization so older installs
-        // retain custom settings even when they have no initialization marker yet.
+        // Migrate graphics once for existing installations. Audio, controls,
+        // display mode, language, difficulty, and subsequent graphics choices survive.
+        if (PlayerPrefs.GetInt(Prefix + "LowGraphicsDefaultV1", 0) == 0)
+        {
+            SaveGraphicsPreferences(factoryDefaults);
+            PlayerPrefs.SetInt(Prefix + "LowGraphicsDefaultV1", 1);
+            PlayerPrefs.Save();
+        }
         Settings s = factoryDefaults;
         s.masterVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(Prefix + "MasterVolume", s.masterVolume));
         s.sensitivity = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "Sensitivity", s.sensitivity), 0.03f, 0.5f);
         s.fieldOfView = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "FieldOfView", s.fieldOfView), 50f, 90f);
-        s.cameraDistance = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "CameraDistance", s.cameraDistance), ThirdPersonPlayerController.MinimumCameraDistance, ThirdPersonPlayerController.MaximumCameraDistance);
-        if (PlayerPrefs.GetInt(Prefix + "CameraDistanceV2", 0) == 0)
-        {
-            // The old slider stopped at 11 m. A saved value on that cap was as far back as the camera could sit.
-            if (s.cameraDistance >= 10.95f) s.cameraDistance = ThirdPersonPlayerController.DefaultCameraDistance;
-            PlayerPrefs.SetFloat(Prefix + "CameraDistance", s.cameraDistance);
-            PlayerPrefs.SetInt(Prefix + "CameraDistanceV2", 1);
-        }
+        s.cameraDistance = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "CameraDistance", s.cameraDistance), 2.5f, 11f);
         s.renderScale = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "RenderScale", s.renderScale), 0.6f, 1.2f);
-        s.shadowDistance = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "ShadowDistance", s.shadowDistance), 15f, 800f);
+        float storedShadowDistance = PlayerPrefs.GetFloat(Prefix + "ShadowDistance", s.shadowDistance);
+        if (PlayerPrefs.GetInt(Prefix + "ShadowDistanceV2", 0) == 0)
+        {
+            // The old 50 m default was saved by earlier menu versions. Let
+            // that default follow the new URP asset without overriding a
+            // player's deliberate non-default distance.
+            if (PlayerPrefs.HasKey(Prefix + "ShadowDistance") &&
+                Mathf.Approximately(storedShadowDistance, 50f) && factoryDefaults.shadowDistance > 50f)
+                storedShadowDistance = factoryDefaults.shadowDistance;
+            PlayerPrefs.SetFloat(Prefix + "ShadowDistance", storedShadowDistance);
+            PlayerPrefs.SetInt(Prefix + "ShadowDistanceV2", 1);
+            PlayerPrefs.Save();
+        }
+        if (PlayerPrefs.GetInt(Prefix + "ShadowDistanceV3", 0) == 0)
+        {
+            // Upgrade earlier factory defaults, but retain a deliberate custom range.
+            if (Mathf.Approximately(storedShadowDistance, 180f) ||
+                Mathf.Approximately(storedShadowDistance, 50f))
+                storedShadowDistance = factoryDefaults.shadowDistance;
+            PlayerPrefs.SetFloat(Prefix + "ShadowDistance", storedShadowDistance);
+            PlayerPrefs.SetInt(Prefix + "ShadowDistanceV3", 1);
+            PlayerPrefs.Save();
+        }
+        s.shadowDistance = Mathf.Clamp(storedShadowDistance, 15f, 800f);
         s.lodBias = Mathf.Clamp(PlayerPrefs.GetFloat(Prefix + "LodBias", s.lodBias), 0.5f, 3f);
         s.invertY = Get("InvertY", s.invertY);
         s.fullscreen = Get("Fullscreen", s.fullscreen);
@@ -687,23 +665,12 @@ public sealed class PauseSettingsMenu : MonoBehaviour
             PlayerPrefs.GetInt(Prefix + "ShadowResolution", ShadowResolutions[s.shadowResolutionIndex]));
         if (s.shadowResolutionIndex < 0) s.shadowResolutionIndex = factoryDefaults.shadowResolutionIndex;
         s.anisotropicFiltering = Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "AnisotropicFiltering", s.anisotropicFiltering), 0, 2);
-        s.vfxQuality = Mathf.Clamp(PlayerPrefs.GetInt(Prefix+"VfxQuality",2),0,2);
-        s.cameraShake = Mathf.Clamp(PlayerPrefs.GetInt(Prefix+"CameraShake",2),0,2);
-        s.screenEffects = Mathf.Clamp(PlayerPrefs.GetInt(Prefix+"ScreenEffects",2),0,2);
         s.difficulty = Mathf.Clamp(PlayerPrefs.GetInt(Prefix + "Difficulty", 1), 0, 2);
-        if (PlayerPrefs.GetInt(RecommendedDefaultsKey, 0) == 0)
-        {
-            // Awake applies this resolved configuration immediately, before the menu is opened.
-            SavePreferences(s);
-            PlayerPrefs.SetInt(RecommendedDefaultsKey, 1);
-            PlayerPrefs.Save();
-        }
         return s;
     }
 
     static void SaveGraphicsPreferences(Settings s)
     {
-        PlayerPrefs.SetInt(Prefix+"VfxQuality",s.vfxQuality);
         PlayerPrefs.SetFloat(Prefix + "RenderScale", s.renderScale);
         PlayerPrefs.SetFloat(Prefix + "ShadowDistance", s.shadowDistance);
         PlayerPrefs.SetFloat(Prefix + "LodBias", s.lodBias);
@@ -776,16 +743,12 @@ public sealed class PauseSettingsMenu : MonoBehaviour
 
     void ApplySettings(Settings s)
     {
-        CombatVfxSettings.Apply(s.vfxQuality,s.cameraShake,s.screenEffects);
         Pixel360Rendering.ReleaseCurrent();
         GameAudioPolicy.ApplyMasterVolume(s.masterVolume);
-        var camera = Camera.main;
-        // The title scene's presentation camera is not tagged MainCamera.
-        if (camera == null && mainMenuSettingsOnly) camera = FindFirstObjectByType<Camera>();
-        if (camera != null)
+        if (Camera.main != null)
         {
-            camera.fieldOfView = s.fieldOfView;
-            var urp = camera.GetUniversalAdditionalCameraData();
+            Camera.main.fieldOfView = s.fieldOfView;
+            var urp = Camera.main.GetComponent<UniversalAdditionalCameraData>();
             if (urp != null)
             {
                 urp.antialiasing = (AntialiasingMode)s.antialiasing;
@@ -877,11 +840,8 @@ public sealed class PauseSettingsMenu : MonoBehaviour
             return draftKeys[(int)action].ToString().ToUpperInvariant();
         switch (key)
         {
-            case "vfxQuality": return new[]{"LOW","MEDIUM","HIGH"}[draft.vfxQuality];
-            case "cameraShake": return new[]{"OFF","REDUCED","FULL"}[draft.cameraShake];
-            case "screenEffects": return new[]{"OFF","REDUCED","FULL"}[draft.screenEffects];
             case "difficulty": return new[] { "EASY", "NORMAL", "HARD" }[draft.difficulty];
-            case "cameraDistance": return WorldMeasurements.ToMetres(draft.cameraDistance).ToString("0.0") + " M";
+            case "cameraDistance": return draft.cameraDistance.ToString("0.0") + " M";
             case "masterVolume": return Mathf.RoundToInt(draft.masterVolume * 100f) + "%";
             case "sensitivity": return draft.sensitivity.ToString("0.00");
             case "fieldOfView": return Mathf.RoundToInt(draft.fieldOfView) + "°";
@@ -899,7 +859,7 @@ public sealed class PauseSettingsMenu : MonoBehaviour
             case "postProcessing": return OnOff(draft.postProcessing);
             case "shadows": return OnOff(draft.shadows);
             case "renderScale": return draft.pixel360 ? "PIXEL STYLE" : Mathf.RoundToInt(draft.renderScale * 100f) + "%";
-            case "shadowDistance": return Mathf.RoundToInt(WorldMeasurements.ToMetres(draft.shadowDistance)) + " M";
+            case "shadowDistance": return Mathf.RoundToInt(draft.shadowDistance) + " M";
             case "shadowResolution": return ShadowResolutions[draft.shadowResolutionIndex].ToString();
             case "anisotropic": return new[] { "OFF", "PER TEXTURE", "FORCED" }[draft.anisotropicFiltering];
             case "lodBias": return draft.lodBias.ToString("0.0") + "X";

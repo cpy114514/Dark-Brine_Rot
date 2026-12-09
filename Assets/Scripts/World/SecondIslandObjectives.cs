@@ -7,7 +7,7 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public sealed class SecondIslandObjectives : MonoBehaviour
 {
-    public enum Objective { Marshmallows, Wristband, ZhuBaJie, Course, Scrolls, Complete }
+    public enum Objective { Marshmallows, Wristband, ZhuBaJie, Course, Scrolls, Complete, Hollow, Rubbing, Relay }
     public Objective Current { get; private set; }
     public bool FinishedCourse { get; private set; }
     public bool LegacyRoninDefeated { get; private set; }
@@ -27,6 +27,7 @@ public sealed class SecondIslandObjectives : MonoBehaviour
     SecondIslandRoninCamp ridgeCamp;
     DriftingPathShortcut shortcut;
     ZhuBaJieBoss zhuBaJie;
+    MarshmallowHollowEntrance hollow;
     readonly List<Transform> rows = new List<Transform>(22);
     GameObject panel;
     Text label;
@@ -70,6 +71,7 @@ public sealed class SecondIslandObjectives : MonoBehaviour
             }
         }
         if (!zhuBaJie) zhuBaJie = FindFirstObjectByType<ZhuBaJieBoss>();
+        if (!hollow) hollow = FindFirstObjectByType<MarshmallowHollowEntrance>();
     }
 
     void Update()
@@ -97,17 +99,25 @@ public sealed class SecondIslandObjectives : MonoBehaviour
 
         Transform target = null;
         string description;
-        if (!wristband.Collected)
+        if (hollow && hollow.EntranceReady && hollow.RelayTarget && hollow.WaymarkCopied && !hollow.RelayCalibrated)
+        {
+            Current = hollow.RubbingReported ? Objective.Relay : Objective.Rubbing;
+            description = hollow.RubbingReported ?
+                "THE HOLLOW SIGNAL\nFollow the mint posts to Signal Terrace.\nCompare the marks on the receivers." :
+                "THE HOLLOW SIGNAL\nShow Pip the rubbing behind the cottage.";
+            target = hollow.RubbingReported ? hollow.RelayTarget : hollow.ReportTarget;
+        }
+        else if (!wristband.Collected)
         {
             Current = Objective.Wristband;
-            description = "1 / 5  ·  THE GRAVITY WRISTBAND\nWalk up to the wristband beside the awakening spot.";
+            description = "1 / 6  ·  THE GRAVITY WRISTBAND\nWalk up to the wristband beside the awakening spot.";
             target = wristband.transform;
         }
         else if (!wristband.MainCampsComplete && !RidgeCleared)
         {
             Current = Objective.Marshmallows;
             int camp = wristband.NextMainCamp;
-            description = "2 / 5  ·  FAIRY'S REQUEST\nClear " + wristband.CampName(camp) + "  ·  " + wristband.MainCampsCleared + " / " + wristband.MainCampCount + " camps";
+            description = "2 / 6  ·  FAIRY'S REQUEST\nClear " + wristband.CampName(camp) + "  ·  " + wristband.MainCampsCleared + " / " + wristband.MainCampCount + " camps";
             target = wristband.CampMapAnchor(camp);
         }
         else if (!RidgeCleared)
@@ -115,8 +125,8 @@ public sealed class SecondIslandObjectives : MonoBehaviour
             Current = Objective.ZhuBaJie;
             bool visitCamp = ridgeCamp && !ridgeCamp.IsCheckpoint && (!zhuBaJie || !zhuBaJie.FightActive);
             description = visitCamp
-                ? "3 / 5  ·  ZHU BAJIE\nVisit Ridge Rest Camp\nSet a checkpoint and try your wristband."
-                : "3 / 5  ·  ZHU BAJIE\nDefeat Zhu Bajie\n" + GameControls.Prompt(GameControls.Command.Gravity) + "  Switch gravity";
+                ? "3 / 6  ·  ZHU BAJIE\nVisit Ridge Rest Camp\nSet a checkpoint and try your wristband."
+                : "3 / 6  ·  ZHU BAJIE\nDefeat Zhu Bajie\n" + GameControls.Prompt(GameControls.Command.Gravity) + "  Switch gravity";
             target = visitCamp ? ridgeCamp.transform : zhuBaJie ? zhuBaJie.transform : null;
         }
         else if (!FinishedCourse)
@@ -124,12 +134,12 @@ public sealed class SecondIslandObjectives : MonoBehaviour
             Current = Objective.Course;
             int row = recovery ? Mathf.Clamp(recovery.CurrentRow, 0, rows.Count) : 0;
             description = row == 0 && courseGuide
-                ? "4 / 5  ·  THE DRIFTING PATH\nFind the fairy at the course entrance\nLow gravity helps on the moving platforms."
-                : "4 / 5  ·  THE DRIFTING PATH\nReach the final moving marshmallow\nRow: " + row + " / " + rows.Count + "  ·  Low gravity helps";
+                ? "4 / 6  ·  THE DRIFTING PATH\nFind the fairy at the course entrance\nLow gravity helps on the moving platforms."
+                : "4 / 6  ·  THE DRIFTING PATH\nReach the final moving marshmallow\nRow: " + row + " / " + rows.Count + "  ·  Low gravity helps";
             target = row == 0 && courseGuide ? courseGuide.transform : NextCourseTarget(row);
             if (row == 0 && shortcut && shortcut.Guides(player))
             {
-                description = "4 / 5  ·  THE DRIFTING PATH\nTake the hillside shortcut to the course\nLook for the lantern waypost.";
+                description = "4 / 6  ·  THE DRIFTING PATH\nTake the hillside shortcut to the course\nLook for the lantern waypost.";
                 target = shortcut.transform;
             }
         }
@@ -138,15 +148,21 @@ public sealed class SecondIslandObjectives : MonoBehaviour
             Current = Objective.Scrolls;
             bool needsBoard = skyboard && !skyboard.Owned;
             description = needsBoard
-                ? "5 / 5  ·  A GIFT FOR THE JOURNEY\nCollect the Skyboard at the finish"
-                : "5 / 5  ·  A GIFT FOR THE JOURNEY\nCollect the 10 speed scrolls at the finish";
+                ? "5 / 6  ·  A GIFT FOR THE JOURNEY\nCollect the Skyboard at the finish"
+                : "5 / 6  ·  A GIFT FOR THE JOURNEY\nCollect the 10 speed scrolls at the finish";
             int platform = needsBoard ? 0 : 1;
             target = rows.Count > 0 && rows[rows.Count - 1].childCount > platform ? rows[rows.Count - 1].GetChild(platform) : null;
+        }
+        else if (hollow && hollow.EntranceReady && !hollow.RelayCalibrated)
+        {
+            Current = Objective.Hollow;
+            description = "6 / 6  ·  MARSHMALLOW HOLLOW\nFind the cave behind Sugarford Cottage.\nLook for Pip by the arch.";
+            target = hollow.transform;
         }
         else
         {
             Current = Objective.Complete;
-            description = "MARSHMALLOW ISLAND\nAll island objectives complete!\nExplore, or use your Skyboard from Tools.";
+            description = "MARSHMALLOW ISLAND\nIsland story complete.\nExplore the rim or fly from the Tools menu.";
         }
         CurrentTarget = target;
         if (target) description += "\n" + DirectionTo(target.position);
@@ -174,6 +190,6 @@ public sealed class SecondIslandObjectives : MonoBehaviour
         Vector3 right = camera ? Vector3.ProjectOnPlane(camera.transform.right, Vector3.up).normalized : transform.right;
         float ahead = Vector3.Dot(forward, delta), side = Vector3.Dot(right, delta);
         string arrow = Mathf.Abs(side) > Mathf.Abs(ahead) * .45f ? (side > 0 ? "→" : "←") : ahead >= 0 ? "↑" : "↓";
-        return arrow + "  " + Mathf.RoundToInt(WorldMeasurements.ToMetres(delta.magnitude)) + " m";
+        return arrow + "  " + Mathf.RoundToInt(delta.magnitude) + " m";
     }
 }

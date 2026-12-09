@@ -157,14 +157,12 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
     int motionState;
     float airborneTime;
     float landingTimer;
-    float landingImpactSpeed;
     float splashTimer;
     float underwaterBubbleTimer;
     float underwaterBlend;
     bool wasAtSeaSurface;
     bool wasSwimming;
     OceanWorld swimmingOcean;
-    SahurMovementPose movementPose;
     float swimExitJumpTimer;
     float swimRippleTimer;
     readonly RaycastHit[] waterGroundHits = new RaycastHit[32];
@@ -178,8 +176,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         !(RequestedMoveDirection.sqrMagnitude > .01f && GameInputSettings.Pressed(GameInputSettings.Action.Sprint)) &&
         GameControls.Held(GameControls.Command.Charge) && Cursor.lockState == CursorLockMode.Locked &&
         !PauseSettingsMenu.IsOpen && !Mavis.SahurLoadoutUI.BlocksInput && RifleLocomotionAllowed;
-    Vector3 CombatPushVelocity => combatPush*Mathf.Clamp01((combatPushUntil-Time.time)/Mathf.Max(.05f,combatPushDuration));
-    public Vector3 WorldVelocity => planarVelocity+platformCarryVelocity+CombatPushVelocity+Vector3.up*verticalSpeed;
+    public Vector3 WorldVelocity => planarVelocity+platformCarryVelocity+Vector3.up*verticalSpeed;
     public Vector3 RequestedMoveDirection
     {
         get
@@ -190,20 +187,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         }
     }
     public bool FastSwimming { get; private set; }
-    internal bool CanPoseWaterTransition(SahurMovementPose.WaterTransition transition)
-    {
-        if (!characterController || !characterController.enabled || ExternalMovementLock ||
-            OnFloatingWreckDeck || Motion.Scripted || rollTimer > 0f || airFlipTimer > 0f ||
-            (combat != null && combat.IsCombatMotionActive)) return false;
-
-        return transition switch
-        {
-            SahurMovementPose.WaterTransition.Enter => wasSwimming,
-            SahurMovementPose.WaterTransition.WadeOut => !wasSwimming && motionState is 0 or 3 or 4,
-            SahurMovementPose.WaterTransition.Breach => swimExitJumpTimer > 0f && motionState is 2 or 3,
-            _ => false
-        };
-    }
     // Story cinematics can keep buoyancy, animation and the camera running while withholding input.
     bool externalControlLock;
     public bool NarrativeControlLock => externalControlLock || SecondIslandAwakening.BlocksInputFor(this);
@@ -245,7 +228,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
     public void NotifyPlatformLanding()
     {
         platformCarryVelocity=Vector3.zero;airborneTime=0;verticalSpeed=-groundStickSpeed;
-        landingImpactSpeed=0;landingTimer=.42f;SetMotion(4,"Land",.06f);
+        landingTimer=.42f;SetMotion(4,"Land",.06f);
     }
     // A candy spring uses the same gravity and airborne animation as a jump.
     public bool TryCandySpring(float height)
@@ -306,13 +289,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
     public bool CanUseAirAttack => characterController != null && rollTimer <= 0f && airFlipTimer <= 0f &&
                                    (verticalSpeed > 0f || !IsGroundedOrOnSea()) && !IsSwimming();
 
-    public void RestoreSavedPose(Vector3 position, Quaternion rotation) => RestorePose(position,rotation,false);
-
-    // A completed story blend already has a valid idle pose. Keep its phase
-    // instead of restarting that same idle on the control-handoff frame.
-    public void FinishCinematicPose(Vector3 position, Quaternion rotation) => RestorePose(position,rotation,true);
-
-    void RestorePose(Vector3 position, Quaternion rotation,bool preserveLocomotionPose)
+    public void RestoreSavedPose(Vector3 position, Quaternion rotation)
     {
         enemyLock?.Clear();
         if (marshmallow != null) marshmallow.CancelSpacewalk();
@@ -336,24 +313,15 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         rollTimer = 0f;
         dodgeBufferUntil = -1;
         rollCooldownTimer = 0f;
-        airFlipTimer = 0f;airFlipUsed=false;
+        airFlipTimer = 0f;
         cameraInitialized = false;
         continuingCinematicCamera=false;cinematicCameraVelocity=Vector3.zero;
         wasSwimming = FastSwimming = wasAtSeaSurface = false;
-        movementPose?.ClearWaterTransition();
         swimExitJumpTimer = swimRippleTimer = 0f;
-        airborneTime = landingTimer = landingImpactSpeed = 0f;
+        airborneTime = landingTimer = 0f;
         // Loading or respawning on land must not retain a previous swimming state.
         motionState = 0;
-        combatPush=Vector3.zero;combatPushUntil=combatPushDuration=0;
-        if (animator != null)
-        {
-            bool alreadyLocomotion=animator.GetCurrentAnimatorStateInfo(0).fullPathHash==LocomotionId ||
-                animator.IsInTransition(0)&&animator.GetNextAnimatorStateInfo(0).fullPathHash==LocomotionId;
-            if(!preserveLocomotionPose || !alreadyLocomotion)
-                animator.CrossFadeInFixedTime("Locomotion", .10f, 0, 0f);
-            if(preserveLocomotionPose)animator.SetFloat(SpeedId,0);
-        }
+        if (animator != null) animator.CrossFadeInFixedTime("Locomotion", .10f, 0, 0f);
         playerStamina?.StopSprinting();
     }
 
@@ -424,8 +392,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         if (GetComponent<Mavis.IslandMapUI>() == null) gameObject.AddComponent<Mavis.IslandMapUI>();
         enemyLock = GetComponent<Mavis.EnemyLockOn>();
         if (enemyLock == null) enemyLock = gameObject.AddComponent<Mavis.EnemyLockOn>();
-        movementPose = GetComponent<SahurMovementPose>();
-        if (movementPose == null) movementPose = gameObject.AddComponent<SahurMovementPose>();
+        if(GetComponent<SahurMovementPose>()==null)gameObject.AddComponent<SahurMovementPose>();
         if (GetComponent<Mavis.EquipmentInventory>() == null)
             gameObject.AddComponent<Mavis.EquipmentInventory>();
         if (GetComponent<Mavis.SahurWeaponLoadout>() == null)
@@ -483,7 +450,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             return;
 
         if (Time.timeScale <= 0 || PauseSettingsMenu.IsOpen || Mavis.SahurLoadoutUI.BlocksInput)
-        { dodgeBufferUntil=-1; jumpBufferTimer=0; return; }
+            return;
         if (swimmingOcean == null) swimmingOcean = FindFirstObjectByType<OceanWorld>();
         if (swimmingOcean != null) seaLevel = swimmingOcean.oceanHeight;
         swimExitJumpTimer = Mathf.Max(0f, swimExitJumpTimer - Time.deltaTime);
@@ -492,7 +459,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         bool acceptInput = Cursor.lockState == CursorLockMode.Locked && !ExternalControlLock;
 
         Vector2 look = acceptInput ? GameControls.LookDelta(mouseSensitivity,Time.deltaTime) * RifleAimLookScale() : Vector2.zero;
-        if(TunedControls && look.sqrMagnitude>.0001f)manualCameraLookUntil=Time.time+Response.manualLookGrace;
         yaw += look.x;
         pitch = Mathf.Clamp(pitch + (invertLookY ? look.y : -look.y), minPitch, maxPitch);
         if (acceptInput && Mouse.current!=null && !GameControls.UsingGamepad)
@@ -550,17 +516,12 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         Motion.Locomotion(IsSwimming(),IsGroundedOrOnSea());
         if (!acceptInput) dodgeBufferUntil = -1;
         else if (GameInputSettings.PressedThisFrame(GameInputSettings.Action.Dodge)) dodgeBufferUntil = Time.time + Mavis.CombatFeelProfile.Default.inputBuffer;
-        // Root-authored grounded cuts can leave a tiny capsule/floor gap for
-        // one frame. Reuse the existing bounded footing probe, so a ground
-        // dodge does not turn into an instantly-landed air flip.
-        bool dodgeGrounded=verticalSpeed<=0 && (IsGroundedOrOnSea() ||
-            combat!=null && combat.IsCombatMotionActive && HasChargeFooting());
-        bool dodgeReady = dodgeGrounded && rollCooldownTimer <= 0 &&
+        bool dodgeReady = verticalSpeed <= 0 && IsGroundedOrOnSea() && rollCooldownTimer <= 0 &&
                           (playerStamina == null || playerStamina.CanSpend(playerStamina.rollCost));
         // Authored attack steps can briefly lift both feet. Retain the press
         // through recovery and allow the existing once-per-jump flip, instead
         // of silently discarding Ctrl until the character lands.
-        bool airDodgeReady = !dodgeGrounded && !airFlipUsed && airFlipTimer<=0 && rollCooldownTimer<=0 &&
+        bool airDodgeReady = !(verticalSpeed<=0 && IsGroundedOrOnSea()) && !airFlipUsed && airFlipTimer<=0 && rollCooldownTimer<=0 &&
                             (playerStamina==null || playerStamina.CanSpend(playerStamina.airFlipCost));
         // Combat owns this press's lifetime; passing the movement buffer here
         // would renew its deadline every frame after the key was released.
@@ -613,18 +574,14 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             playerStamina?.StopSprinting();
             if (swimExitJumpTimer <= 0f) verticalSpeed = -groundStickSpeed;
             airborneTime = landingTimer = 0f;
-            if (swimExitJumpTimer <= 0f)
-            {
-                if (!OnFloatingWreckDeck) movementPose?.BeginWaterTransition(SahurMovementPose.WaterTransition.WadeOut);
-                SetMotion(0, "Locomotion", OnFloatingWreckDeck ? 0.10f : 0.22f);
-            }
+            if (swimExitJumpTimer <= 0f) SetMotion(0, "Locomotion", 0.10f);
         }
         float waterDepth = GetWaterDepth();
         bool wading = swimmingOcean != null && IsAtSeaSurface() && waterDepth > 0f && !exitedSwimming;
         if (wading)
             desiredVelocity *= Mathf.Lerp(1f, wadingSpeedMultiplier, Mathf.Clamp01(waterDepth / swimStartDepth));
 
-        bool grounded = verticalSpeed <= 0f && (IsGroundedOrOnSea() || combatDodge && dodgeGrounded);
+        bool grounded = verticalSpeed <= 0f && IsGroundedOrOnSea();
         if(grounded && coyoteTimer<=0)platformCarryVelocity=Vector3.zero;
         bool isRolling = rollTimer > 0f;
         bool dodgePressed = WalkingTutorialConstraint == null && acceptInput && !combatLocked && (combatDodge || Time.time <= dodgeBufferUntil);
@@ -645,24 +602,21 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             // never turn leftover braking momentum into a stationary boost.
             rollInheritedSpeed = GetRollInheritedSpeed(planarVelocity, desiredVelocity);
             TryStartPerfectDodge();
-            sampledRollDuration=ConfiguredRollDuration;
-            ConfigureDodgePlayback();
-            TraceControl("Dodge","Action started");
             rollTimer = ActiveDodgeDuration;
             DodgesPerformed++;
             dodgeBufferUntil = -1;
             Mavis.GameplayAudio.Play(Mavis.GameplayAudio.Cue.Dodge, transform.position);
             recoveringAttackFacing = false;
-            rollCooldownTimer = ActiveDodgeDuration*(perfectStep?1:Mathf.Clamp(rollAnimationExitPhase,.75f,.98f)) + rollCooldown;
+            rollCooldownTimer = ActiveDodgeDuration + rollCooldown;
             planarVelocity = rollDirection * (rollSpeed + rollInheritedSpeed);
             isRolling = true;
             jumpBufferTimer = 0f;
-            transform.rotation = perfectStep?perfectStepFacing:Quaternion.LookRotation(rollDirection, Vector3.up);
+            transform.rotation = Quaternion.LookRotation(rollDirection, Vector3.up);
             SetMotion(1, perfectStep ? "Perfect Step" : "Roll", perfectStep ? .04f : .075f);
         }
 
         coyoteTimer = grounded ? coyoteTime : Mathf.Max(0f, coyoteTimer - Time.deltaTime);
-        if (jumpPressed && (!isRolling || DodgeTimeRemaining<=jumpBufferTime))
+        if (jumpPressed && !isRolling)
             jumpBufferTimer = jumpBufferTime;
         else
             jumpBufferTimer = Mathf.Max(0f, jumpBufferTimer - Time.deltaTime);
@@ -688,7 +642,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
                 jumpBufferTimer = 0f;
                 grounded = false;
                 airborneTime = 0f;
-                TraceControl("Jump","Action started");
                 SetMotion(2, "Jump Start", 0.10f);
             }
         }
@@ -761,13 +714,13 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             float inheritedTarget = desiredVelocity.magnitude;
             float inheritedRate = inheritedTarget > rollInheritedSpeed ? acceleration : deceleration;
             rollInheritedSpeed = Mathf.MoveTowards(rollInheritedSpeed, inheritedTarget, inheritedRate * Time.deltaTime);
-            planarVelocity = rollDirection * (rollInheritedSpeed + rollSpeed * (perfectStep?1f:rollDuration/ActiveDodgeDuration) * rollWeight);
+            planarVelocity = rollDirection * (rollInheritedSpeed + rollSpeed * rollWeight);
             if(perfectStep)
             {
                 // Integrate the same 2m ease curve at every frame rate. World
                 // collision remains owned by the existing CharacterController.
                 float now=Mathf.Clamp01(phase),before=Mathf.Clamp01(1-previousRollTimer/ActiveDodgeDuration);
-                float a=Mathf.SmoothStep(0,1,before),b=Mathf.SmoothStep(0,1,now);
+                float a=1-Mathf.Pow(1-before,2),b=1-Mathf.Pow(1-now,2);
                 planarVelocity=rollDirection*(perfectStepDistance*(b-a)/Mathf.Max(.00001f,Time.deltaTime));
             }
 
@@ -777,12 +730,10 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             rollFinishedThisFrame = phase >= exitPhase || rollTimer <= 0f;
             if (rollFinishedThisFrame)
             {
-                Vector3 exitVelocity=rollDirection*rollInheritedSpeed;
                 rollTimer = 0f;
                 rollInheritedSpeed = 0f;
                 if(perfectStep&&perfectAttacker)perfectCounterUntil=Time.time+perfectCounterWindow;
-                if(!perfectStep)planarVelocity = TunedControls ? Vector3.MoveTowards(exitVelocity,
-                    desiredVelocity,acceleration*Response.acceleration*Response.redirect*Time.deltaTime) : desiredVelocity;
+                if(!perfectStep)planarVelocity = desiredVelocity;
             }
         }
         else
@@ -793,15 +744,16 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             // external control restore normal braking; gravity/collision stay live.
             else if (grounded || combat == null || !combat.IsJumpSlashActive || ExternalControlLock)
             {
-                planarVelocity = AdvanceLocomotion(desiredVelocity, grounded, Time.deltaTime);
+                float rate = desiredVelocity.sqrMagnitude > planarVelocity.sqrMagnitude ? acceleration : deceleration;
+                if (SoftTraversal && !grounded) rate *= marshmallow.airControl;
+                planarVelocity = Vector3.MoveTowards(planarVelocity, desiredVelocity, rate * Time.deltaTime);
             }
         }
-        // Hostile displacement is independent of voluntary locomotion. Adding it
-        // into planarVelocity every frame compounded one hit into lasting momentum.
-        float pushEnd=Mathf.Clamp(combatPushUntil-Time.time,0,combatPushDuration);
-        float pushStart=Mathf.Clamp(combatPushUntil-Time.time+Time.deltaTime,0,combatPushDuration);
-        Vector3 pushVelocity=combatPush*((pushStart*pushStart-pushEnd*pushEnd)/
-            Mathf.Max(.00001f,2*combatPushDuration*Time.deltaTime));
+        if (Time.time < combatPushUntil)
+        {
+            float fade = Mathf.Clamp01((combatPushUntil - Time.time) / Mathf.Max(.05f, combatPushDuration));
+            planarVelocity += combatPush * fade;
+        }
         float downwardSpeedBeforeMove = verticalSpeed;
         Vector3 movementStart=transform.position;
         float walkStrideScale = 1f;
@@ -831,10 +783,18 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
                 + Vector3.up * verticalDisplacement;
             movementDelta=FollowWalkableGround(movementDelta,grounded);
             if (WalkingTutorialConstraint != null) movementDelta = WalkingTutorialConstraint(movementDelta);
+            Vector3 beforeMove=transform.position;
             bool lowStep = grounded && verticalDisplacement <= 0f && motionState == 0 && !isRolling &&
                 airFlipTimer <= 0f && !ExternalControlLock && !OnFloatingWreckDeck && !SoftTraversal &&
                 (combat == null || !combat.IsCombatMotionActive);
             CollisionFlags collisions = MoveWithLowStep(characterController, movementDelta, lowStep);
+            if(playerStamina && acceptInput && !movementLocked && !sprinting && !isRolling && airFlipTimer<=0f &&
+                moveDirection.sqrMagnitude>.01f && groundMoveSpeed>.01f && Time.deltaTime>0f)
+            {
+                Vector3 travel=Vector3.ProjectOnPlane(transform.position-beforeMove,Vector3.up);
+                float directed=Mathf.Max(0f,Vector3.Dot(travel,moveDirection.normalized));
+                playerStamina.TickWalking(Time.deltaTime,directed/(groundMoveSpeed*Time.deltaTime));
+            }
             if ((collisions & CollisionFlags.Above) != 0 && verticalSpeed > 0f)
                 verticalSpeed = 0f;
             if ((collisions & CollisionFlags.Below) != 0 && verticalSpeed < 0f)
@@ -866,18 +826,10 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         {
             if (SoftTraversal) marshmallow.Land(Mathf.Max(0f,-downwardSpeedBeforeMove));
             landingTimer = 0.42f;
-            landingImpactSpeed=Mathf.Max(0,-downwardSpeedBeforeMove);
             SetMotion(4, "Land", 0.09f);
         }
-        float actualPlanarSpeed=attackRootMotion ? planarVelocity.magnitude :
-            Vector3.ProjectOnPlane((transform.position-movementStart)/Mathf.Max(.0001f,Time.deltaTime),Vector3.up).magnitude;
         if (motionState == 4)
         {
-            // Moving landings keep the contact compression but give the legs
-            // back before a planted recovery can skate several metres.
-            if(onGround && !movementLocked && desiredVelocity.sqrMagnitude>.01f && actualPlanarSpeed>moveSpeed*.15f)
-                landingTimer=Mathf.Min(landingTimer,Mathf.Lerp(TunedControls?Response.movingLanding:.14f,
-                    TunedControls?Response.movingLanding+.08f:.24f,Mathf.InverseLerp(14,24,landingImpactSpeed)));
             landingTimer -= Time.deltaTime;
             if (landingTimer <= 0f) SetMotion(0, "Locomotion", 0.12f);
         }
@@ -908,20 +860,15 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         if (!rifleCombat) rifleCombat = GetComponent<Mavis.SahurRifleCombat>();
         bool rifleFacing = rifleLoadout && rifleLoadout.UsesRifle && RifleLocomotionAllowed &&
             (!IsSprinting || rifleCombat && rifleCombat.FirePoseActive);
-        // A short sidestep displaces the capsule without turning away from the
-        // fight. Ordinary rolls retain their original direction-facing behavior.
-        if(perfectStep && isRolling)transform.rotation=perfectStepFacing;
-        else if (!movementLocked && !recoveringAttackFacing && (rifleFacing ||
-            TunedControls && enemyLock && enemyLock.IsLocked && !IsSprinting && rollTimer<=0 && onGround))
+        if (!movementLocked && !recoveringAttackFacing && rifleFacing)
         {
             Quaternion aim = enemyLock && enemyLock.IsLocked ? enemyLock.FacingRotation() : Quaternion.Euler(0, yaw, 0);
             transform.rotation = Quaternion.RotateTowards(transform.rotation, aim, turnSpeedDegrees * Time.deltaTime);
         }
         else if (!movementLocked && !recoveringAttackFacing && planarVelocity.sqrMagnitude > 0.01f)
         {
-            Vector3 facingIntent=TunedControls && !isRolling && moveDirection.sqrMagnitude>.01f ? moveDirection : planarVelocity;
-            Quaternion desired = Quaternion.LookRotation(new Vector3(facingIntent.x, 0f, facingIntent.z), Vector3.up);
-            float turnRate = isRolling ? turnSpeedDegrees * 1.8f : turnSpeedDegrees * (TunedControls ? Response.turning : 1f);
+            Quaternion desired = Quaternion.LookRotation(new Vector3(planarVelocity.x, 0f, planarVelocity.z), Vector3.up);
+            float turnRate = isRolling ? turnSpeedDegrees * 1.8f : turnSpeedDegrees;
             transform.rotation = Quaternion.RotateTowards(transform.rotation, desired, turnRate * Time.deltaTime);
         }
         if (armCombatMovementAllowed && hasAttackFacing)
@@ -1165,7 +1112,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
 
     void LateUpdate()
     {
-        SampleControlDiagnostics();
         UpdateAirFlipVisual();
         if (marshmallow != null && marshmallow.Active && Time.deltaTime > 0f && !PauseSettingsMenu.IsOpen) marshmallow.TickFeedback();
         if (marshmallow != null && Time.deltaTime > 0f && !PauseSettingsMenu.IsOpen)
@@ -1191,8 +1137,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             return;
 
         Quaternion cameraRotation = Quaternion.Euler(pitch, yaw, 0f);
-        // The calibrated offset is local; use its existing world-space accessor.
-        Vector3 focus = transform.position + Vector3.up * ((TunedControls?GetLowestFootOffset():visualBaseOffset) + cameraHeight);
+        Vector3 focus = transform.position + Vector3.up * (visualBaseOffset + cameraHeight);
         if (SoftTraversal) focus.y += marshmallow.CameraOffset;
         if (Swimming && animator != null && animator.isHuman)
         {
@@ -1214,7 +1159,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             if (toward.sqrMagnitude > .01f)
             {
                 var desiredRotation = Quaternion.LookRotation(toward).eulerAngles;
-                float blend = TunedControls && Time.time<manualCameraLookUntil ? 0 : 1f - Mathf.Exp(-8f * Time.deltaTime);
+                float blend = 1f - Mathf.Exp(-8f * Time.deltaTime);
                 yaw = Mathf.LerpAngle(yaw, desiredRotation.y, blend);
                 float targetPitch = Mathf.DeltaAngle(0f, desiredRotation.x);
                 pitch = Mathf.Lerp(pitch, Mathf.Clamp(targetPitch, minPitch, maxPitch), blend);
@@ -1272,7 +1217,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         {
             playerCamera.transform.SetPositionAndRotation(desiredPosition, cameraRotation);
             cameraInitialized = true;
-            smoothControlFocus=focus;controlCameraDistance=closest;controlFollowValid=true;
             UpdateUnderwaterPresentation(IsCameraUnderwater());
             enemyLock?.RefreshMarker();
             ApplyRifleAimZoom();
@@ -1284,11 +1228,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         // spending several frames inside the wall while the camera catches up.
         bool cinematicHandoff=continuingCinematicCamera;
         Vector3 followPosition=Vector3.Lerp(playerCamera.transform.position,desiredPosition,smoothFactor);
-        bool directControlCamera=TunedControls&&!continuingCinematicCamera&&!Swimming&&!SoftTraversal&&
-            !ExternalControlLock&&!ExternalMovementLock&&!ExternalCameraFocus&&!KeepCameraAboveWater;
-        if(directControlCamera)
-            followPosition=FollowControlCamera(focus,cameraRotation,closest);
-        else controlFollowValid=false;
         if(continuingCinematicCamera)
         {
             // Carry the cinematic's velocity into normal follow, then restore
@@ -1311,7 +1250,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             continuingCinematicCamera=false;
         playerCamera.transform.SetPositionAndRotation(
             followPosition,
-            directControlCamera ? cameraRotation : Quaternion.Slerp(playerCamera.transform.rotation, cameraRotation, smoothFactor));
+            Quaternion.Slerp(playerCamera.transform.rotation, cameraRotation, smoothFactor));
         UpdateUnderwaterPresentation(IsCameraUnderwater());
         enemyLock?.RefreshMarker();
         ApplyRifleAimZoom();
@@ -1510,7 +1449,7 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         int hash = Animator.StringToHash("Base Layer." + destination);
         if (!animator.HasState(0, hash)) return false;
         motionState = grounded ? moving ? 0 : 4 : 3;
-        if (grounded && !moving){landingTimer=.42f;landingImpactSpeed=Mathf.Max(0,-verticalSpeed);}
+        if (grounded && !moving) landingTimer = .42f;
         animator.CrossFadeInFixedTime(hash, Mathf.Max(.05f, blend), 0, 0f);
         return true;
     }
@@ -1636,8 +1575,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
 
     void UpdateSwimming(Vector3 input, Vector3 desiredVelocity, bool wantsFastSwim, bool jumpPressed)
     {
-        bool enteringWater = !wasSwimming;
-        float entryImpact = enteringWater ? Mathf.InverseLerp(1f, 12f, -verticalSpeed) : 0f;
         platformCarryVelocity=Vector3.zero;
         rollTimer = 0f;
         rollInheritedSpeed = 0f;
@@ -1682,9 +1619,8 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         characterController.Move((planarVelocity + Vector3.up * buoyancyVelocity) * Time.deltaTime);
 
         bool moving = planarVelocity.sqrMagnitude > 0.12f;
-        if (enteringWater)
+        if (!wasSwimming)
         {
-            movementPose?.BeginWaterTransition(SahurMovementPose.WaterTransition.Enter, entryImpact);
             if (waterSplashes)
             {
                 // One quiet breach ripple sells the waterline far better than a
@@ -1704,17 +1640,8 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
         bool blendedSwim=animator!=null && animator.HasState(0,Animator.StringToHash("Swimming"));
         if(blendedSwim)
         {
-            float strokeAmount = Mathf.Clamp01(planarVelocity.magnitude / Mathf.Max(.1f, swimSpeed));
-            if (enteringWater)
-            {
-                animator.SetFloat("SwimAmount", strokeAmount);
-                animator.SetFloat("SwimFastBlend", 0f);
-            }
-            else
-            {
-                animator.SetFloat("SwimAmount", strokeAmount, .18f, Time.deltaTime);
-                animator.SetFloat("SwimFastBlend", FastSwimming ? 1 : 0, .25f, Time.deltaTime);
-            }
+            animator.SetFloat("SwimAmount",Mathf.Clamp01(planarVelocity.magnitude/Mathf.Max(.1f,swimSpeed)),.18f,Time.deltaTime);
+            animator.SetFloat("SwimFastBlend",FastSwimming ? 1 : 0,.25f,Time.deltaTime);
             SetMotion(5,"Swimming",.18f);
         }
         else SetMotion(!moving ? 6 : FastSwimming ? 8 : 5,
@@ -1734,7 +1661,6 @@ public sealed partial class ThirdPersonPlayerController : MonoBehaviour
             verticalSpeed = Mathf.Sqrt(2f * gravity * (jumpHeight + Mathf.Min(swimSubmergeDepth, 0.8f)));
             playerStamina?.StopSprinting();
             FastSwimming = false;
-            movementPose?.BeginWaterTransition(SahurMovementPose.WaterTransition.Breach);
             SetMotion(2, "Jump Start", 0.10f);
         }
     }

@@ -12,7 +12,7 @@
   "stage": "BLOCKING",
   "design_status": "approved",
   "design_reference": "Documentation/JumpDiagonal-v266.md",
-  "approval_reference": "User requested upper-right to lower-left chop and rejected v266 artistic quality; approved a revised animation.",
+  "approval_reference": "User requested upper-right to lower-left chop and rejected v266 artistic quality; authorized AI animation revision.",
   "review_status": "accepted_for_stage",
   "review_reference": "ArtSource/Combat/v268/review.md",
   "gameplay": {
@@ -29,11 +29,12 @@
       52
     ]
   },
+  "source_tool": "Meshy Motion Prime",
   "source_candidate": "Sahur_Aerial_Diagonal_Chop_02",
   "avatar": "Assets/Game/Prefabs/Characters/Sahur/Models/PbrSahur.fbx",
   "format_version": 1,
   "duration_seconds": 0.85,
-  "source_blend": "ArtSource/Combat/v268/sahur-jump-v268-draft2.blend",
+  "source_blend": "D:\\indiegameDev\\unity\\Dark Brine_Rot\\ArtSource\\Combat\\v268\\sahur-meshy-jump-v268-draft2.blend",
   "blender_version": "5.2.2 LTS",
   "rig": "Armature",
   "slot": "OBArmature",

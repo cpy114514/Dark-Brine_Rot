@@ -10,6 +10,12 @@ Shader "DarkBrine/Marshmallow Surface"
         _FiberScale ("Fine sugar texture scale", Float) = 10
         _CloudMode ("Distant cloud mode", Float) = 0
         _SurfaceFinish ("Velvet sugar finish", Range(0,1)) = 0
+        _OpeningPalette ("Arrival palette", Range(0,1)) = 0
+        _RebuiltIsland ("Rebuilt island palette", Range(0,1)) = 0
+        _OpeningCream ("Arrival vanilla", Color) = (1,.94,.82,1)
+        _MintGateSugar ("Mint Gate sugar", Color) = (.63,.86,.74,1)
+        _OpeningCreamPatch ("Arrival patch (world XZ, radii)", Vector) = (-146,1610,20,20)
+        _MintGatePatch ("Mint Gate patch (world XZ, radii)", Vector) = (-166,1638,29,29)
         [Toggle] _CocoaShore ("Use baked chocolate shore", Float) = 0
     }
     SubShader
@@ -29,6 +35,46 @@ Shader "DarkBrine/Marshmallow Surface"
             #pragma multi_compile _ _MAIN_LIGHT_SHADOWS _MAIN_LIGHT_SHADOWS_CASCADE _MAIN_LIGHT_SHADOWS_SCREEN
             #pragma multi_compile_fragment _ _SHADOWS_SOFT _SHADOWS_SOFT_LOW _SHADOWS_SOFT_MEDIUM _SHADOWS_SOFT_HIGH
             #pragma multi_compile_fog
+
+            float TrailDistance(float2 worldXZ, float2 from, float2 to)
+            {
+                float2 leg = to - from;
+                float progress = saturate(dot(worldXZ - from, leg) / dot(leg, leg));
+                return length(worldXZ - from - progress * leg);
+            }
+
+            half3 LandscapeDetail(half3 crown, float2 worldXZ, float broad)
+            {
+                if (all(worldXZ > float2(-225,1540)) && all(worldXZ < float2(-22,1712)))
+                {
+                    float breakup = CandyNoise(worldXZ * .19);
+                    float orchard = 1 - smoothstep(.35, 1.1, length((worldXZ - float2(-102,1642)) / float2(55,49)) + (breakup - .5) * .27);
+                    float grove = 1 - smoothstep(.33, 1.1, length((worldXZ - float2(-158,1591)) / float2(48,27)) + (breakup - .5) * .34);
+                    half3 moss = lerp(half3(.55,.63,.42), half3(.72,.75,.50), breakup);
+                    crown = lerp(crown, moss, max(orchard * .6, grove * .50));
+
+                    float path = TrailDistance(worldXZ, float2(-115.7,1667.3), float2(-105.1,1640));
+                    path = min(path, TrailDistance(worldXZ, float2(-105.1,1640), float2(-79.2,1623.3)));
+                    float approach = TrailDistance(worldXZ, float2(-148,1610), float2(-143,1632));
+                    approach = min(approach, TrailDistance(worldXZ, float2(-143,1632), float2(-127,1650)));
+                    approach = min(approach, TrailDistance(worldXZ, float2(-127,1650), float2(-115.7,1667.3)));
+                    float worn = 1 - smoothstep(1.0, 4.2, min(path, approach) + (breakup - .5) * 2.0);
+                    crown = lerp(crown, lerp(half3(.53,.39,.27), half3(.73,.59,.42), breakup), worn * .64);
+                }
+                else if (all(worldXZ > float2(23,1890)) && all(worldXZ < float2(183,2030)))
+                {
+                    float breakup = CandyNoise(worldXZ * .17);
+                    float gardens = 1 - smoothstep(.31, 1.07, length((worldXZ - float2(103,1962)) / float2(79,61)) + (breakup - .5) * .38);
+                    crown = lerp(crown, lerp(half3(.67,.62,.42),half3(.79,.70,.51),breakup), gardens * .53);
+                    float street = TrailDistance(worldXZ,float2(41,1946),float2(76,1946));
+                    street = min(street, TrailDistance(worldXZ,float2(76,1946),float2(88,1957)));
+                    street = min(street, TrailDistance(worldXZ,float2(88,1957),float2(112,1968)));
+                    float worn = 1 - smoothstep(1.2, 5.2, street + (breakup - .5) * 2.4);
+                    crown = lerp(crown, half3(.63,.43,.30) * lerp(.9,1.1,broad), worn * .42);
+                }
+                return crown;
+            }
+
             half4 frag(CandyVaryings i) : SV_Target
             {
                 float3 response = CandyResponse(i.restWS);
@@ -37,6 +83,32 @@ Shader "DarkBrine/Marshmallow Surface"
                 float swirls = .5 + .5 * sin(p.x * .8 + p.y * .55 + broad * 5);
                 half3 albedo = lerp(_Vanilla.rgb, _Strawberry.rgb, smoothstep(.24, .8, broad) * .76);
                 albedo = lerp(albedo, _Lavender.rgb, smoothstep(.38, .9, swirls) * .42);
+                if (_RebuiltIsland > 0)
+                {
+                    float2 xz = i.restWS.xz;
+                    float pattern = (broad - .5) * .17;
+                    float west = 1 - smoothstep(.38,1.16,length((xz-float2(-655,1635))/float2(490,630))+pattern);
+                    float east = 1 - smoothstep(.42,1.18,length((xz-float2(390,1560))/float2(525,560))-pattern);
+                    float village = 1 - smoothstep(.42,1.18,length((xz-float2(94,1970))/float2(262,248))+pattern);
+                    float kiln = 1 - smoothstep(.28,1.14,length((xz-float2(-142,1815))/float2(114,126))-pattern);
+                    float coast = 1 - smoothstep(2370,2500,i.restWS.y);
+                    half3 crown = lerp(half3(.96,.89,.79),half3(.73,.87,.82),west*.83);
+                    crown = lerp(crown,half3(.78,.83,.94),east*.75);
+                    crown = lerp(crown,half3(.97,.78,.67),village*.80);
+                    crown = lerp(crown,half3(.71,.61,.60),kiln*.73);
+                    crown = lerp(crown,half3(.78,.69,.76),coast*.54);
+                    crown = LandscapeDetail(crown, xz, broad);
+                    albedo = lerp(albedo,crown*lerp(.93,1.08,broad),_RebuiltIsland);
+                }
+                if (_OpeningPalette > 0)
+                {
+                    // Broad areas keep their colour from the arrival camera and when seen from the skyboard.
+                    float breakup = (broad - .5) * .24;
+                    float arrival = 1 - smoothstep(.35,1.15,length((i.restWS.xz - _OpeningCreamPatch.xy) / _OpeningCreamPatch.zw) + breakup);
+                    float mint = 1 - smoothstep(.30,1.18,length((i.restWS.xz - _MintGatePatch.xy) / _MintGatePatch.zw) - breakup);
+                    albedo = lerp(albedo, _OpeningCream.rgb, arrival * _OpeningPalette);
+                    albedo = lerp(albedo, _MintGateSugar.rgb * lerp(.88,1.07,broad), mint * _OpeningPalette * .83);
+                }
                 // Stable fine fibres and tiny sugar highlights, softened with distance.
                 float fibre = CandyNoise(i.restWS.xz * _FiberScale + i.restWS.y * .13);
                 float detailFade = 1 - smoothstep(18, 65, distance(GetCameraPositionWS(), i.positionWS));

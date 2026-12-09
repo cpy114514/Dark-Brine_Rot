@@ -213,7 +213,8 @@ public sealed class SkyboardReward : MonoBehaviour, ICooldownTarget
                 var friends=FindFirstObjectByType<MarshmallowFriendsQuest>();
                 bool reserved=(!residents || !residents.ReservesInteraction) && (!melody || !melody.ReservesInteraction) && (!bounce || !bounce.ReservesInteraction) && (!friends || !friends.ReservesInteraction);
                 reserved=reserved && !SkyboardRingRally.ReservesInteractionFor(player) &&
-                    !SecondIslandRoninCamp.ReservesInteractionFor(player) && !DriftingPathShortcut.ReservesInteractionFor(player);
+                    !SecondIslandRoninCamp.ReservesInteractionFor(player) && !DriftingPathShortcut.ReservesInteractionFor(player) &&
+                    !WindwardSupplyRun.ReservesInteractionFor(player) && !SugarfordTrade.ReservesInteractionFor(player);
 #if UNITY_EDITOR
                 reserved=reserved && !SecondIslandTestStation.ReservesInteraction;
 #endif

@@ -30,7 +30,7 @@ public sealed class CandyHuntQuest : MonoBehaviour
         "Look west of me, in the pink valley.",
         "Search the northern meadow, beyond the valley.",
         "Look east of the moving marshmallow course.",
-        "Search the far northwest slope beyond the marshmallow course.",
+        "Look along the northwest ridge, where the sugarstone shelves break into the clouds.",
         "Look along the island's far western edge.",
         "Follow the western side south to the pink hillside.",
         "Search the southwest, near the island's southern edge.",

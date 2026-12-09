@@ -84,7 +84,7 @@ public static class VerifyGravityWristband
             Check(Flat(reward.transform.position-new Vector3(-147.47f,0,1610.31f)).magnitude<7,"The wristband is beside the spawn point.");
             Check(reward.MainCampCount==3 && reward.NextMainCamp==1,"Three trail camps begin at Mint Gate.");
             var counter=reward.GetComponentsInChildren<Text>(true).First(x=>x.name=="Count");
-            Check(counter.gameObject.activeInHierarchy && counter.text.Contains("Mint Gate") && counter.text.Contains("10") && reward.ActiveEnemyMarkers==0,"Initial camp counter.");
+            Check(!counter.gameObject.activeInHierarchy && reward.ActiveEnemyMarkers==0,"Camp counter stays out of the opening shot.");
             var arrival=UnityEngine.Object.FindFirstObjectByType<SecondIslandArrivalTrail>();
             Check(arrival && !arrival.GetComponentsInChildren<Transform>(true).Any(t=>t.name.StartsWith("Practice Marshmallow") || t.name=="PRACTICE MARSHMALLOWS"),
                 "The spawn practice pads and sign are absent.");
@@ -100,6 +100,7 @@ public static class VerifyGravityWristband
             var stamina=player.GetComponent<PlayerStamina>();
             stamina.currentStamina=stamina.maxStamina;
             await WalkNear(player,reward.CampMapAnchor(1).position,12f);
+            Check(counter.gameObject.activeInHierarchy && counter.text.Contains("Mint Gate") && counter.text.Contains("10"),"Mint Gate counter appears on approach.");
             Check(Mathf.Abs(stamina.currentStamina-stamina.maxStamina)<.01f,"Walking in low gravity does not cost SP.");
             var first=reward.enemyRoot.GetChild(1).GetComponentsInChildren<MarshmallowEnemyHealth>(true);
             foreach(var enemy in first.Take(4))enemy.Kill();

@@ -20,7 +20,7 @@ namespace Mavis
         public float WorldSpan { get; private set; } = 100f;
         float waterHeight;
         public int IslandCount => islands.Count;
-        public void Refresh(Vector3 player)
+        public void Refresh(Vector3 player, bool frameRim = false)
         {
             islands.Clear();
             Bounds bounds = new Bounds(player, Vector3.zero);
@@ -63,7 +63,7 @@ namespace Mavis
                 // The authored island mesh extends far beyond the playable
                 // camps. Frame actual destinations so nearby icons remain legible.
                 var reward=FindFirstObjectByType<GravityWristbandReward>();
-                if(reward && reward.CampCount>0)
+                if(!frameRim && reward && reward.CampCount>0)
                 {
                     bounds=new Bounds(player,Vector3.zero);
                     for(int i=0;i<reward.CampCount;i++)if(reward.CampMapAnchor(i))bounds.Encapsulate(reward.CampMapAnchor(i).position);
@@ -78,6 +78,10 @@ namespace Mavis
                     if(hunt && hunt.NextTarget)bounds.Encapsulate(hunt.NextTarget.position);
                     var cottage=FindFirstObjectByType<CandyHouseMarker>();
                     if(cottage)bounds.Encapsulate(cottage.transform.position);
+                    var hollow=FindFirstObjectByType<MarshmallowHollowEntrance>();
+                    if(hollow && hollow.EntranceReady) bounds.Encapsulate(hollow.transform.position);
+                    if(hollow && hollow.RubbingReported && hollow.RelayTarget)
+                        bounds.Encapsulate(hollow.RelayTarget.position);
                     var rally=FindFirstObjectByType<SkyboardRingRally>();
                     if(rally && rally.StartMarker)bounds.Encapsulate(rally.StartMarker.position);
                     var melody=FindFirstObjectByType<CandyMelodyGarden>();
@@ -86,6 +90,14 @@ namespace Mavis
                     if(bounce && bounce.MapAnchor)bounds.Encapsulate(bounce.MapAnchor.position);
                     var friends=FindFirstObjectByType<MarshmallowFriendsQuest>();
                     if(friends && friends.MapAnchor)bounds.Encapsulate(friends.MapAnchor.position);
+                    var delivery=FindFirstObjectByType<WindwardSupplyRun>();
+                    if(delivery && delivery.MapAnchor)bounds.Encapsulate(delivery.MapAnchor.position);
+                    var trade = FindFirstObjectByType<SugarfordTrade>();
+                    if (trade)
+                    {
+                        if (trade.Merchant) bounds.Encapsulate(trade.Merchant.position);
+                        if (trade.TrackedTarget) bounds.Encapsulate(trade.TrackedTarget.position);
+                    }
                 }
             }
             // Include an offshore player without changing the map's north-up orientation.

@@ -101,12 +101,14 @@ public sealed class GravityWristbandReward : MonoBehaviour
         }
         campMapAnchors=new Transform[campRemaining.Length];
         campSigns=new Transform[campRemaining.Length];campSignText=new Text[campRemaining.Length];
+        var opening=FindFirstObjectByType<SecondIslandArrivalTrail>();
         Color[] campColors={new Color(1f,.73f,.79f),new Color(.7f,.9f,1f),new Color(.73f,1f,.83f),new Color(1f,.9f,.62f),new Color(.88f,.76f,1f),new Color(1f,.78f,.63f),new Color(.79f,.98f,.66f)};
         for(int i=0;i<campMapAnchors.Length;i++)
         {
             var anchor=new GameObject("Camp map anchor").transform;anchor.SetParent(enemyRoot.GetChild(i),false);
             if(campPopulation[i]>0)anchor.position=campCenters[i]/campPopulation[i];
             campMapAnchors[i]=anchor;
+            if(i==MainCampRoute[0] && opening && opening.HasAuthoredOpening)continue;
             SkyboardReward.Label(anchor,CampName(i).ToUpperInvariant()+(CampCleared(i)?"\nCLEARED":""));
             var sign=anchor.Find("Pickup label");campSigns[i]=sign;
             if(sign)
@@ -186,6 +188,10 @@ public sealed class GravityWristbandReward : MonoBehaviour
         display.transform.localPosition=new Vector3(0,1.7f,0);display.transform.localScale=Vector3.one*1.8f;
         foreach(var c in display.GetComponentsInChildren<Collider>())c.enabled=false;
         var ringObject=new GameObject("Reward marker",typeof(LineRenderer));ringObject.transform.SetParent(presentation.transform,false);
+        var experience=player.GetComponent<MarshmallowIslandExperience>();
+        if(experience && experience.surface && experience.surface.TryGetComponent<Collider>(out var surface) &&
+            surface.Raycast(new Ray(transform.position+Vector3.up*2f,Vector3.down),out var ground,4f))
+            ringObject.transform.SetPositionAndRotation(ground.point+ground.normal*.15f,Quaternion.FromToRotation(Vector3.up,ground.normal));
         var ring=ringObject.GetComponent<LineRenderer>();ring.useWorldSpace=false;ring.loop=true;ring.positionCount=40;ring.widthMultiplier=.08f;
         ring.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.Off;ring.receiveShadows=false;
         var shader=Shader.Find("Universal Render Pipeline/Unlit");if(shader){var material=new Material(shader);material.SetColor("_BaseColor",new Color(.35f,.9f,1));ring.material=material;}
@@ -260,9 +266,10 @@ public sealed class GravityWristbandReward : MonoBehaviour
         {
             if(mainCamp>=0 && i!=mainCamp || CampEnemiesRemaining(i)==0)continue;
             var anchor=CampMapAnchor(i);
-            nearCamp=anchor && Vector3.ProjectOnPlane(anchor.position-player.transform.position,Vector3.up).sqrMagnitude<65f*65f;
+            float range=mainCamp>=0 ? 30f : 65f;
+            nearCamp=anchor && Vector3.ProjectOnPlane(anchor.position-player.transform.position,Vector3.up).sqrMagnitude<range*range;
         }
-        bool show=left>0 && (nearCamp || mainCamp<0 && left<=5) && !GameUITheme.ModalOpen && !MarshmallowHollowEntrance.Contains(player) && player.enabled &&
+        bool show=Collected && left>0 && (nearCamp || mainCamp<0 && left<=5) && !GameUITheme.ModalOpen && !MarshmallowHollowEntrance.Contains(player) && player.enabled &&
             !player.ExternalControlLock && !player.ExternalMovementLock && !SecondIslandAwakening.BlocksInputFor(player);
         if(remainingPanel)remainingPanel.SetActive(show);
         if(remainingLabel && show)remainingLabel.text=(mainCamp>=0 ? CampName(mainCamp) : "Island sweep")+"  ·  "+left+" left";

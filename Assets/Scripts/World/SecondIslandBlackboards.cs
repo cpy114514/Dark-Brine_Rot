@@ -54,7 +54,7 @@ public static class SecondIslandBlackboards
     {
         var obj=new GameObject("3D chalk lettering",typeof(RectTransform),typeof(TextMeshPro));obj.transform.SetParent(parent,false);
         var text=obj.GetComponent<TextMeshPro>();if(Font)text.font=Font;text.color=new Color(1f,.97f,.88f);
-        text.alignment=TextAlignmentOptions.Center;text.textWrappingMode=TextWrappingModes.NoWrap;text.overflowMode=TextOverflowModes.Overflow;
+        text.alignment=TextAlignmentOptions.Center;text.enableWordWrapping=false;text.overflowMode=TextOverflowModes.Overflow;
         text.enableAutoSizing=true;text.fontSizeMin=.1f;text.fontSizeMax=80;text.raycastTarget=false;
         var renderer=obj.GetComponent<Renderer>();if(renderer){renderer.shadowCastingMode=ShadowCastingMode.Off;renderer.receiveShadows=false;}
         return text;
@@ -66,7 +66,7 @@ public static class SecondIslandBlackboards
 public sealed class SecondIslandBlackboardUI : MonoBehaviour
 {
     static readonly System.Collections.Generic.HashSet<string> Panels=new System.Collections.Generic.HashSet<string>{
-        "Vitals surface","Objective card","Supply reminder","Marshmallows remaining","Encounter","Course card","Fairy clue","Bounce card","Melody card","Grove information","Discovery tip","Friends story card","Rally card","Fairy conversation","Flight controls card","Test mode card"
+        "Vitals surface","Objective card","Supply reminder","Marshmallows remaining","Encounter","Course card","Fairy clue","Bounce card","Melody card","Grove information","Discovery tip","Friends story card","Rally card","Rim trail card","Windward supply card","Fairy conversation","Flight controls card","Test mode card"
     };
     float nextScan;
     void Update()

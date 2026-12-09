@@ -34,7 +34,7 @@ public static class GameUITheme
         return label;
     }
     public static bool ModalOpen => SaveSlotMenu.IsOpen || PauseSettingsMenu.IsOpen || Mavis.SahurLoadoutUI.IsOpen ||
-        Mavis.IslandMapUI.BlocksInput || Mavis.PlayerDeathRespawn.IsOpen;
+        Mavis.IslandMapUI.BlocksInput || Mavis.PlayerDeathRespawn.IsOpen || SugarfordTrade.BlocksInput;
 
     public static void Scale(Canvas canvas)
     {

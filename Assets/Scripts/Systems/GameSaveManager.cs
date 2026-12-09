@@ -276,6 +276,12 @@ namespace Mavis
                     data.playerPosition = surfacePosition;
                     data.playerRotation = surfaceRotation;
                 }
+                else if (data.scenePath == SecondIslandScenePath && FindFirstObjectByType<RimExpedition>() is RimExpedition rim &&
+                    rim.SafeSavePose(player, out var rimPosition, out var rimRotation))
+                {
+                    data.playerPosition = rimPosition;
+                    data.playerRotation = rimRotation;
+                }
                 if (arrival != null)
                 {
                     data.hasArrivalState = true;
@@ -410,8 +416,10 @@ namespace Mavis
                 GameWorldProgress.Restore(data.world, player);
                 var chocolate = player.GetComponent<SecondIslandChocolateContact>();
                 Vector3 restoredPosition = chocolate ? chocolate.CorrectSavedPosition(data.playerPosition) : data.playerPosition;
-                player.RestoreSavedPose(restoredPosition, data.playerRotation);
-                player.GetComponent<SecondIslandSaveState>()?.RestoreCoursePosition();
+                var islandProgress = player.GetComponent<SecondIslandSaveState>();
+                var destination = islandProgress ? islandProgress.ResolveSavedPosition(restoredPosition, data.world?.secondIsland) : restoredPosition;
+                player.RestoreSavedPose(destination, data.playerRotation);
+                islandProgress?.RestoreCoursePosition();
                 player.GetComponent<WeaknessGlasses>()?.Restore(data.ownsWeaknessGlasses,data.weaknessGlassesEquipped,data.weaknessActiveRemaining,data.weaknessCooldownRemaining);
                 var arrival = player.GetComponent<FirstIslandArrival>();
                 if (arrival != null)

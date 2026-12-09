@@ -1,0 +1,36 @@
+if(!Application.isPlaying)throw new System.Exception("Play required");
+var p=UnityEngine.Object.FindFirstObjectByType<ThirdPersonPlayerController>();
+p.GetComponent<FirstIslandArrival>().RestoreProgress(true,true);p.enabled=true;p.ExternalControlLock=p.ExternalMovementLock=false;Time.timeScale=1;
+var health=p.GetComponent<Mavis.PlayerHealth>();health.GrantProtection(3600);
+var stamina=p.GetComponent<Mavis.PlayerStamina>();
+var loadout=p.GetComponent<Mavis.SahurWeaponLoadout>();
+var rifle=p.GetComponent<Mavis.SahurRifleCombat>();
+var shore=UnityEngine.Object.FindObjectsByType<Mavis.IslandSupplyCache>(FindObjectsSortMode.None).Single(c=>c.supportsMelee);
+var ammo=UnityEngine.Object.FindObjectsByType<Mavis.IslandSupplyCache>(FindObjectsSortMode.None).First(c=>!c.supportsMelee);
+var checks=new System.Collections.Generic.List<string>();
+void Check(bool ok,string name){if(!ok)throw new System.Exception(name);checks.Add(name);}
+void Stand(Mavis.IslandSupplyCache cache){var body=p.GetComponent<CharacterController>();float offset=body.bounds.min.y-p.transform.position.y; p.RestoreSavedPose(cache.transform.position+cache.transform.forward*2-Vector3.up*offset,Quaternion.identity);Physics.SyncTransforms();}
+Check(!loadout.HasM4A1,"Test starts as melee-only player");
+Stand(shore);shore.RestoreRemaining(0);health.currentHealth=health.maxHealth*.4f;stamina.currentStamina=stamina.maxStamina*.4f;
+float hp=health.currentHealth,sp=stamina.currentStamina;int packs=Mavis.HealingPackSupply.Remaining;
+Check(shore.TryRefill(p),"Melee player can use first camp without rifle");
+Check(Mathf.Approximately(health.currentHealth,hp+health.maxHealth*.35f) && Mathf.Approximately(stamina.currentStamina,sp+25),"Camp restores 35 percent HP and 25 SP");
+Check(!shore.TryRefill(p) && shore.Remaining>44,"Camp enforces shared 45 second cooldown");
+Check(Mavis.HealingPackSupply.Remaining==packs,"Camp does not replenish or consume campaign healing packs");
+shore.RestoreRemaining(17);var snapshot=Mavis.GameWorldProgress.Capture(p);shore.RestoreRemaining(0);Mavis.GameWorldProgress.Restore(snapshot,p);
+Check(shore.Remaining>16 && shore.Remaining<=17,"Recovery cooldown survives world save round trip");
+shore.RestoreRemaining(0);health.currentHealth=health.maxHealth;stamina.currentStamina=stamina.maxStamina;
+Check(!shore.TryRefill(p) && shore.IsAvailable,"Full melee player does not consume cooldown");
+Stand(ammo);ammo.RestoreRemaining(0);health.currentHealth=health.maxHealth*.5f;
+Check(!ammo.TryRefill(p),"Other caches remain ammo-only and require rifle");
+p.GetComponent<Mavis.EquipmentInventory>().Collect(Resources.Load<Mavis.EquipmentItem>(Mavis.SahurWeaponLoadout.M4ItemPath));
+rifle.RestoreAmmo(0,0);Check(ammo.TryRefill(p) && rifle.ReserveRounds==45,"Other ammo caches still replenish rifle ammo");
+Check(Mathf.Approximately(health.currentHealth,health.maxHealth*.5f),"Ammo-only cache does not heal");
+Stand(shore);shore.RestoreRemaining(0);rifle.RestoreAmmo(30,Mavis.SahurRifleCombat.ReserveCapacity);health.currentHealth=health.maxHealth*.5f;stamina.currentStamina=stamina.maxStamina;
+Check(shore.TryRefill(p),"Full rifle ammo does not block camp healing");
+shore.RestoreRemaining(0);health.currentHealth=health.maxHealth;stamina.currentStamina=stamina.maxStamina;
+Check(!shore.TryRefill(p) && shore.IsAvailable,"All resources full does not consume cooldown");
+health.currentHealth=0;Check(!shore.TryRefill(p),"Camp cannot revive dead actor");health.currentHealth=health.maxHealth*.5f;
+p.RestoreSavedPose(shore.transform.position+Vector3.forward*20,Quaternion.identity);Physics.SyncTransforms();Check(!shore.TryRefill(p),"Camp rejects remote use");
+Stand(shore);var ui=p.GetComponent<Mavis.SahurLoadoutUI>();ui.SetOpen(true);Check(!shore.TryRefill(p),"Camp rejects use while equipment pauses game");ui.SetOpen(false);
+System.IO.File.WriteAllText(System.IO.Path.GetFullPath("Temp/Onboarding-20261020/camp-verification.json"),Newtonsoft.Json.JsonConvert.SerializeObject(checks,Newtonsoft.Json.Formatting.Indented));return checks;

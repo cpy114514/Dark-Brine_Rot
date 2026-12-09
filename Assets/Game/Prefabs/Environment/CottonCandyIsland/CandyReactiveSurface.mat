@@ -27,9 +27,14 @@ Material:
     m_Floats:
     - _CloudMode: 0
     - _FiberScale: 10
+    - _OpeningPalette: 1
     - _PatchScale: 0.035
     - _SurfaceFinish: 1
     m_Colors:
+    - _OpeningCream: {r: 1, g: 0.95, b: 0.86, a: 1}
+    - _OpeningCreamPatch: {r: -146, g: 1610, b: 22, a: 20}
+    - _MintGatePatch: {r: -167, g: 1637, b: 29, a: 27}
+    - _MintGateSugar: {r: 0.66, g: 0.87, b: 0.77, a: 1}
     - _Lavender: {r: 0.81, g: 0.79, b: 0.94, a: 1}
     - _PressedColor: {r: 0.94, g: 0.53, b: 0.65, a: 1}
     - _Strawberry: {r: 0.99, g: 0.76, b: 0.82, a: 1}
