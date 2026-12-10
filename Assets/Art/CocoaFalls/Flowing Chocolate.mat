@@ -30,8 +30,8 @@ Material:
     - _Pool: 0
     - _Smoothness: 0.84
     m_Colors:
-    - _BaseColor: {r: 0.48, g: 0.245, b: 0.105, a: 1}
-    - _FoamColor: {r: 0.67, g: 0.43, b: 0.24, a: 1}
+    - _BaseColor: {r: 0.34, g: 0.155, b: 0.07, a: 1}
+    - _FoamColor: {r: 0.58, g: 0.36, b: 0.19, a: 1}
     - _Impact: {r: 0, g: 5.6, b: 0, a: 0}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

@@ -6,8 +6,15 @@ using UnityEngine;
 
 public static class BuildLatest
 {
+    // Runs asynchronously so the executeMethod 300s watchdog does not kill long builds.
     public static void Run()
     {
+        EditorApplication.update += BuildOnce;
+    }
+
+    static void BuildOnce()
+    {
+        EditorApplication.update -= BuildOnce;
         var scenes = EditorBuildSettings.scenes.Where(s => s.enabled).Select(s => s.path).ToArray();
         var folder = Path.GetFullPath("Builds/Latest-Windows64");
         Directory.CreateDirectory(folder);
@@ -22,7 +29,6 @@ public static class BuildLatest
         BuildReport report = BuildPipeline.BuildPlayer(options);
         var summary = report.summary;
         Debug.Log($"BUILD_RESULT: {summary.result} errors={summary.totalErrors} warnings={summary.totalWarnings} time={summary.totalTime} size={summary.totalSize}");
-        if (summary.result != BuildResult.Succeeded)
-            EditorApplication.Exit(1);
+        EditorApplication.Exit(summary.result == BuildResult.Succeeded ? 0 : 1);
     }
 }
